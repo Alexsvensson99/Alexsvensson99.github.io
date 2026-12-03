@@ -35,6 +35,7 @@
   },
   {
     "slug": "bokstavsbrus",
+    "factsChecked": "2 december 2026",
     "name": "Bokstavsbrus",
     "tagline": "Svenskt ordspel för alla",
     "description": "Bygg svenska ord från ett bokstavshjul och lös sammanhängande minikorsord i din egen takt.",
@@ -48,10 +49,10 @@
       "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d2/86/4c/d2864cc1-1e5b-c434-51fd-cfa199ca4b15/03-niva-klar.jpg/600x1300bb.webp"
     ],
     "benefits": [
-      "Bygg ord genom 700 svenska nivåer i fjorton kapitel med stigande svårighetsgrad.",
+      "Spela 2 500 svenska nivåer i 50 kapitel, vart och ett med sitt eget tema.",
       "Dra eller tryck mellan bokstäverna och hitta både målord och bonusord.",
       "Spela vidare med frivilliga specialmål, daglig streak och möjlighet att spela om klara nivåer.",
-      "Behåll dina framsteg lokalt utan reklam, konto eller tracking enligt App Store-beskrivningen."
+      "Spela offline utan reklam eller spårning. När iCloud är tillgängligt synkas dina spelframsteg automatiskt i ditt privata iCloud."
     ],
     "steps": [
       "Starta en nivå och se vilka bokstäver som finns tillgängliga.",
@@ -61,9 +62,9 @@
     ],
     "faq": [
       ["Är Bokstavsbrus ett svenskt ordspel?", "Ja. App Store beskriver spelet som ett ordspel där du bygger svenska ord genom nivåer och sammanhängande minikorsord."],
-      ["Måste jag skapa ett konto?", "Nej. App Store-beskrivningen säger att spelet fungerar utan konto och att framsteg sparas på enheten."],
-      ["Är spelet gratis?", "Grundspelet är gratis. App Store anger också ett valfritt köp i appen för 200 tipsmynt; aktuellt pris visas av App Store före godkännande."],
-      ["Hur många nivåer finns det?", "Den aktuella svenska App Store-listningen beskriver 700 nivåer i fjorton kapitel. Se App Store för den senaste uppgiften vid en framtida uppdatering."]
+      ["Måste jag skapa ett konto?", "Nej, inget separat spelkonto behövs. Själva ordspelet fungerar offline. För att återställa framstegen på en annan enhet behöver du använda samma iCloud-konto."],
+      ["Är spelet gratis?", "Ja. Alla nivåer går att lösa utan köp. Det finns fem valfria myntpaket för ledtrådar. App Store visar priset innan du godkänner ett köp."],
+      ["Hur många nivåer finns det?", "Det finns 2 500 svenska nivåer i 50 kapitel med olika visuella teman."]
     ],
     "guide": "/guider/svenskt-ordspel-utan-reklam/"
   }
