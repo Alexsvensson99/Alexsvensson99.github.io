@@ -26,6 +26,8 @@ function head(title, description, url, image, schema, article = false) {
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1523">
 <meta name="theme-color" content="#10233f"><meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
 <meta name="author" content="Alexander Svensson"><meta name="robots" content="index, follow">

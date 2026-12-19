@@ -1,6 +1,12 @@
 :root {
+    color-scheme: light dark;
     --ink: #10233f;
+    /* The hero, feature panels and footer keep their navy backgrounds. */
     --ink-deep: #09172b;
+    --navy: #10233f;
+    --on-navy: #ffffff;
+    --on-action: #ffffff;
+    --focus: #174fcb;
     --ink-soft: #29415f;
     --paper: #f5f7f4;
     --surface: #ffffff;
@@ -15,12 +21,67 @@
     --line-dark: rgba(255, 255, 255, 0.18);
     --success: #0b6b47;
     --error: #a63232;
+    --status-bg: #dff4e9;
+    --header-bg: rgba(255, 255, 255, 0.96);
+    --header-glass: rgba(255, 255, 255, 0.86);
+    --header-line: rgba(16, 35, 63, 0.1);
+    --history-bg: rgba(255, 255, 255, 0.52);
+    --field-bg: #fbfcfd;
+    --field-line: #7c8999;
+    --field-hover: #526880;
+    --panel-line: rgba(16, 35, 63, 0.15);
+    --skill-line: rgba(34, 86, 217, 0.12);
+    --media-bg: #edf1f7;
     --shadow-sm: 0 1px 2px rgba(9, 23, 43, 0.06), 0 8px 24px rgba(9, 23, 43, 0.06);
     --shadow-lg: 0 24px 70px rgba(6, 18, 36, 0.22);
     --radius-sm: 0.75rem;
     --radius-md: 1.25rem;
     --radius-lg: 2rem;
     --header-height: 5rem;
+}
+
+/* Screen only. Browsers without a system preference use the light palette. */
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        --paper: #0c1523;
+        --surface: #152335;
+        --surface-blue: #112036;
+        --ink: #f0f5ff;
+        --ink-soft: #c9d8ec;
+        --text: #e0e8f4;
+        --text-muted: #afc0d5;
+        --line: #33475e;
+        --accent: #94b9ff;
+        --accent-dark: #bed6ff;
+        --accent-soft: #23395a;
+        --on-action: var(--ink-deep);
+        --teal: #80dcd0;
+        --success: #8be4c0;
+        --status-bg: #123b33;
+        --error: #ffa8a8;
+        --focus: #ffbf47;
+        --header-bg: rgba(12, 21, 35, 0.97);
+        --header-glass: rgba(12, 21, 35, 0.92);
+        --header-line: var(--line);
+        --history-bg: var(--surface);
+        --field-bg: var(--paper);
+        --field-line: #7189a4;
+        --field-hover: #acc4e0;
+        --panel-line: var(--line);
+        --skill-line: var(--line);
+        --media-bg: #1b2c41;
+        --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.16);
+        --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.28);
+    }
+}
+
+.hero,
+.project-copy,
+.contact-copy,
+.site-footer,
+.featured-tool,
+.cta-row {
+    --focus: #ffbf47;
 }
 
 *,
@@ -77,7 +138,7 @@ button:focus,
 input:focus,
 textarea:focus,
 summary:focus {
-    outline: 3px solid #ffbf47;
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
 }
 
@@ -95,7 +156,7 @@ summary:focus {
     input:focus-visible,
     textarea:focus-visible,
     summary:focus-visible {
-        outline: 3px solid #ffbf47;
+        outline: 3px solid var(--focus);
         outline-offset: 3px;
     }
 }
@@ -123,14 +184,14 @@ summary:focus {
     top: 0.75rem;
     left: 0.75rem;
     padding: 0.75rem 1rem;
-    color: var(--surface);
+    color: var(--on-navy);
     background: var(--ink-deep);
     border-radius: var(--radius-sm);
     transform: translateY(-150%);
 }
 
 .skip-link:focus {
-    color: var(--surface);
+    color: var(--on-navy);
     transform: translateY(0);
 }
 
@@ -148,13 +209,13 @@ summary:focus {
     z-index: 1000;
     top: 0;
     color: var(--ink);
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid rgba(16, 35, 63, 0.1);
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--header-line);
 }
 
 @supports ((-webkit-backdrop-filter: blur(16px)) or (backdrop-filter: blur(16px))) {
     .site-header {
-        background: rgba(255, 255, 255, 0.86);
+        background: var(--header-glass);
         -webkit-backdrop-filter: blur(16px);
         backdrop-filter: blur(16px);
     }
@@ -219,12 +280,12 @@ summary:focus {
 .primary-navigation .nav-contact {
     margin-left: 0.45rem;
     padding-inline: 1rem;
-    color: var(--surface);
+    color: var(--on-action);
     background: var(--ink);
 }
 
 .primary-navigation .nav-contact:hover {
-    color: var(--surface);
+    color: var(--on-action);
     background: var(--accent-dark);
 }
 
@@ -271,8 +332,8 @@ summary:focus {
 .hero {
     position: relative;
     overflow: hidden;
-    color: var(--surface);
-    background: linear-gradient(135deg, var(--ink-deep) 0%, var(--ink) 58%, #183c75 100%);
+    color: var(--on-navy);
+    background: linear-gradient(135deg, var(--ink-deep) 0%, var(--navy) 58%, #183c75 100%);
 }
 
 .hero-grid {
@@ -322,7 +383,7 @@ h3 {
 h1 {
     max-width: 13ch;
     margin-bottom: 1.75rem;
-    color: var(--surface);
+    color: var(--on-navy);
     font-size: 3.25rem;
     font-size: clamp(3.25rem, 5.2vw, 5.7rem);
     font-weight: 800;
@@ -381,25 +442,25 @@ h3 {
 }
 
 .button-primary {
-    color: var(--surface);
+    color: var(--on-action);
     background: var(--accent);
     border-color: var(--accent);
 }
 
 .button-primary:hover {
-    color: var(--surface);
+    color: var(--on-action);
     background: var(--accent-dark);
     border-color: var(--accent-dark);
 }
 
 .button-secondary {
-    color: var(--surface);
+    color: var(--on-navy);
     background: transparent;
     border-color: rgba(255, 255, 255, 0.4);
 }
 
 .button-secondary:hover {
-    color: var(--surface);
+    color: var(--on-navy);
     background: rgba(255, 255, 255, 0.09);
     border-color: rgba(255, 255, 255, 0.72);
 }
@@ -420,7 +481,7 @@ h3 {
     width: min(100%, 23rem);
     justify-self: end;
     padding: 0.8rem;
-    color: var(--surface);
+    color: var(--on-navy);
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--line-dark);
     border-radius: var(--radius-lg);
@@ -481,8 +542,8 @@ h3 {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 0.55fr);
     overflow: hidden;
-    color: var(--surface);
-    background: var(--ink);
+    color: var(--on-navy);
+    background: var(--navy);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
 }
@@ -510,7 +571,7 @@ h3 {
 
 .project-card h3 {
     margin-bottom: 1rem;
-    color: var(--surface);
+    color: var(--on-navy);
     font-size: 2.5rem;
     font-size: clamp(2.5rem, 5vw, 4.8rem);
 }
@@ -535,7 +596,7 @@ h3 {
 }
 
 .project-links .text-link {
-    color: var(--surface);
+    color: var(--on-navy);
 }
 
 .project-links .text-link:hover {
@@ -573,7 +634,7 @@ h3 {
     align-items: center;
     gap: 0.85rem;
     padding-block: 0.95rem;
-    border-bottom: 1px solid rgba(16, 35, 63, 0.15);
+    border-bottom: 1px solid var(--panel-line);
     font-weight: 780;
 }
 
@@ -650,7 +711,7 @@ h3 {
     margin-bottom: 0.8rem;
     padding: 0.32rem 0.55rem;
     color: var(--success);
-    background: #dff4e9;
+    background: var(--status-bg);
     border-radius: 999px;
     letter-spacing: 0.08em;
 }
@@ -659,7 +720,7 @@ h3 {
     margin-top: 2rem;
     border: 1px solid var(--line);
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.52);
+    background: var(--history-bg);
 }
 
 .history-disclosure summary {
@@ -704,7 +765,7 @@ h3 {
     min-width: 0;
     padding: clamp(1.6rem, 3.5vw, 2.5rem);
     background: var(--surface);
-    border: 1px solid rgba(34, 86, 217, 0.12);
+    border: 1px solid var(--skill-line);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
 }
@@ -793,7 +854,7 @@ h3 {
 }
 
 .contact-section {
-    color: var(--surface);
+    color: var(--on-navy);
     background: var(--ink-deep);
 }
 
@@ -806,7 +867,7 @@ h3 {
 
 .contact-copy h2 {
     max-width: 12ch;
-    color: var(--surface);
+    color: var(--on-navy);
 }
 
 .contact-copy > p:not(.eyebrow) {
@@ -818,7 +879,7 @@ h3 {
 .contact-email {
     display: inline-block;
     margin-top: 1.2rem;
-    color: var(--surface);
+    color: var(--on-navy);
     font-size: 1.15rem;
     font-weight: 780;
 }
@@ -864,8 +925,8 @@ h3 {
     min-height: 3rem;
     padding: 0.75rem 0.85rem;
     color: var(--text);
-    background: #fbfcfd;
-    border: 1px solid #bbc5d0;
+    background: var(--field-bg);
+    border: 1px solid var(--field-line);
     border-radius: 0.65rem;
     font-size: 1rem;
 }
@@ -877,7 +938,7 @@ h3 {
 
 .field-group input:hover,
 .field-group textarea:hover {
-    border-color: #8796a6;
+    border-color: var(--field-hover);
 }
 
 .field-group input:focus,
@@ -935,7 +996,7 @@ h3 {
 }
 
 .site-footer strong {
-    color: var(--surface);
+    color: var(--on-navy);
 }
 
 .site-footer p {
@@ -961,7 +1022,7 @@ h3 {
 }
 
 .footer-button:hover {
-    color: var(--surface);
+    color: var(--on-navy);
 }
 
 .consent-banner {
@@ -1094,7 +1155,7 @@ h3 {
     }
 
     .project-method {
-        border-top: 1px solid rgba(16, 35, 63, 0.15);
+        border-top: 1px solid var(--panel-line);
     }
 
     .project-method ol {
@@ -1201,6 +1262,7 @@ h3 {
 
 @media print {
     :root {
+        color-scheme: light;
         --paper: #ffffff;
         --surface: #ffffff;
         --text: #000000;
@@ -1214,6 +1276,7 @@ h3 {
         font-size: 10.5pt;
     }
 
+    .skip-link,
     .site-header,
     .hero-actions,
     .project-links,
@@ -1223,6 +1286,7 @@ h3 {
         display: none !important;
     }
 
+    .site-footer,
     .hero,
     .contact-section,
     .project-card {
@@ -1236,8 +1300,20 @@ h3 {
         padding-block: 1.5rem;
     }
 
+    .site-footer strong,
     .hero h1,
+    .hero .eyebrow,
+    .hero .hero-product-links a,
     .hero-lead,
+    .portrait-card,
+    .portrait-caption span,
+    .project-kicker,
+    .project-points,
+    .project-links .text-link,
+    .contact-section .eyebrow,
+    .contact-copy > p:not(.eyebrow),
+    .contact-email,
+    .contact-links a,
     .project-card h3,
     .project-intro,
     .contact-copy h2 {
@@ -1261,6 +1337,18 @@ h3 {
         padding-block: 1.8rem;
     }
 
+    .timeline-item,
+    .discovery-card,
+    .skill-card,
+    .background-card,
+    .guide-card {
+        break-inside: avoid;
+    }
+
+    .history-disclosure::details-content {
+        content-visibility: visible;
+    }
+
     .history-disclosure > * {
         display: block !important;
     }
@@ -1280,5 +1368,7 @@ h3 {
 .consent-actions .button-secondary,
 .consent-actions .button-quiet{color:var(--ink);background:var(--surface);border-color:#8b99aa}
 .consent-actions .button:hover{color:var(--ink);background:var(--surface-blue);border-color:var(--ink)}
+.tools-footer .footer-button,
 .apps-footer .footer-button{color:var(--ink-soft);border-color:var(--line)}
+.tools-footer .footer-button:hover,
 .apps-footer .footer-button:hover{color:var(--accent)}
