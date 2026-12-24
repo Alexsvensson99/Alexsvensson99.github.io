@@ -9,6 +9,7 @@
         bokstavsbrus: true,
         overlayhearth: true,
         perfeggtion: true,
+        tintward: true,
         relayfolio: true,
         shotlattice: true,
         tendercairn: true
@@ -23,7 +24,8 @@
     };
     var appStoreProducts = {
         "6757083326": "bokstavsbrus",
-        "6757096463": "perfeggtion"
+        "6757096463": "perfeggtion",
+        "6825929603": "tintward"
     };
     var consent = null;
     var pageViewSent = false;
@@ -147,8 +149,82 @@
         }
     }
 
+    var consentCopy = {
+    "sv": {
+        "title": "Valfri besöksstatistik",
+        "body": "Google Analytics används endast om du godkänner det. Sidan fungerar likadant om du tackar nej.",
+        "accept": "Godkänn statistik",
+        "reject": "Nej tack",
+        "privacy": "Läs Googles integritetspolicy."
+    },
+    "en": {
+        "title": "Optional visitor statistics",
+        "body": "Google Analytics is used only if you accept. The site works the same if you decline.",
+        "accept": "Accept statistics",
+        "reject": "No thanks",
+        "privacy": "Read Google's privacy policy."
+    },
+    "de": {
+        "title": "Optionale Besucherstatistik",
+        "body": "Google Analytics wird nur mit deiner Zustimmung verwendet. Die Website funktioniert auch ohne Zustimmung.",
+        "accept": "Statistik akzeptieren",
+        "reject": "Nein, danke",
+        "privacy": "Datenschutzerklärung von Google lesen."
+    },
+    "fr": {
+        "title": "Statistiques de visite facultatives",
+        "body": "Google Analytics est utilisé uniquement avec votre accord. Le site fonctionne de la même façon si vous refusez.",
+        "accept": "Accepter les statistiques",
+        "reject": "Non merci",
+        "privacy": "Lire la politique de confidentialité de Google."
+    },
+    "es": {
+        "title": "Estadísticas de visitas opcionales",
+        "body": "Google Analytics solo se utiliza si das tu consentimiento. El sitio funciona igual si lo rechazas.",
+        "accept": "Aceptar estadísticas",
+        "reject": "No, gracias",
+        "privacy": "Leer la política de privacidad de Google."
+    },
+    "it": {
+        "title": "Statistiche di visita facoltative",
+        "body": "Google Analytics viene utilizzato solo con il tuo consenso. Il sito funziona allo stesso modo se rifiuti.",
+        "accept": "Accetta statistiche",
+        "reject": "No, grazie",
+        "privacy": "Leggi le norme sulla privacy di Google."
+    },
+    "pt": {
+        "title": "Estatísticas de visitas opcionais",
+        "body": "O Google Analytics só é usado se você aceitar. O site funciona da mesma forma se você recusar.",
+        "accept": "Aceitar estatísticas",
+        "reject": "Não, obrigado",
+        "privacy": "Leia a política de privacidade do Google."
+    },
+    "ja": {
+        "title": "任意のアクセス解析",
+        "body": "同意した場合にのみ Google Analytics が使用されます。同意しなくてもサイトは同じようにご利用いただけます。",
+        "accept": "解析に同意する",
+        "reject": "同意しない",
+        "privacy": "Google のプライバシーポリシーを読む。"
+    },
+    "ko": {
+        "title": "선택적 방문 통계",
+        "body": "동의한 경우에만 Google Analytics를 사용합니다. 거부해도 사이트는 동일하게 작동합니다.",
+        "accept": "통계 수락",
+        "reject": "거부",
+        "privacy": "Google 개인정보 처리방침 읽기."
+    },
+    "zh": {
+        "title": "可选的访问统计",
+        "body": "仅在你同意后才使用 Google Analytics。即使拒绝，网站也能正常使用。",
+        "accept": "接受统计",
+        "reject": "拒绝",
+        "privacy": "阅读 Google 隐私政策。"
+    }
+};
+
     function language() {
-        return String(document.documentElement.lang || "sv").toLowerCase().indexOf("en") === 0 ? "en" : "sv";
+        var prefix = String(document.documentElement.lang || "sv").toLowerCase().split("-")[0];
+        return Object.prototype.hasOwnProperty.call(consentCopy, prefix) ? prefix : "en";
     }
 
     function createBanner() {
@@ -157,17 +233,7 @@
         if (banner) {
             return banner;
         }
-        copy = language() === "en" ? {
-            title: "Optional visitor statistics",
-            body: "Google Analytics is used only if you accept. The site works the same if you decline.",
-            accept: "Accept statistics",
-            reject: "No thanks"
-        } : {
-            title: "Valfri besöksstatistik",
-            body: "Google Analytics används endast om du godkänner det. Sidan fungerar likadant om du tackar nej.",
-            accept: "Godkänn statistik",
-            reject: "Nej tack"
-        };
+        copy = consentCopy[language()];
         banner = document.createElement("div");
         banner.className = "consent-banner";
         banner.hidden = true;
@@ -185,7 +251,7 @@
         privacyLink.href = "https://policies.google.com/privacy";
         privacyLink.target = "_blank";
         privacyLink.rel = "noopener noreferrer";
-        privacyLink.textContent = language() === "en" ? "Read Google's privacy policy." : "Läs Googles integritetspolicy.";
+        privacyLink.textContent = copy.privacy;
         banner.querySelector("p").appendChild(document.createTextNode(" "));
         banner.querySelector("p").appendChild(privacyLink);
         banner.querySelector("[data-consent-accept]").textContent = copy.accept;

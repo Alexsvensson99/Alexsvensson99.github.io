@@ -26,3 +26,6 @@
         --code-tint: #322e4b;
     }
 }
+
+.discovery-top.tintward{background:var(--surface-blue)}
+@media(min-width:1101px){.discovery-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.discovery-grid .discovery-card{grid-column:span 2}.discovery-grid .discovery-card:nth-child(n+4){grid-column:span 3}}

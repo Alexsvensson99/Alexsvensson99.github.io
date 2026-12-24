@@ -19,3 +19,20 @@
         --related-bg: #123334;
     }
 }
+
+/* Tintward uses the same semantic app surfaces, including dark mode. */
+.app-release-status{display:inline-flex;align-items:center;padding:.75rem 1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface-blue);color:var(--ink);font-weight:700}
+.app-gallery{padding-bottom:3.5rem}.app-gallery h2{font-size:clamp(1.7rem,3vw,2.1rem);letter-spacing:-.04em}.app-gallery>p{color:var(--text-muted)}.app-gallery-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}.app-gallery-grid figure{margin:0;padding:.65rem;background:var(--app-frame);border:1px solid var(--line);border-radius:.85rem}.app-gallery-grid img{display:block;width:100%;height:auto;border-radius:.5rem}.app-gallery-grid figcaption{font-size:.84rem;line-height:1.35;color:var(--caption);padding:.6rem .1rem .1rem}
+@media(max-width:900px){.app-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:540px){.app-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app-gallery-grid figcaption{font-size:.78rem}.app-release-status{width:100%;justify-content:center;text-align:center}}
+
+@media(min-width:1000px){.app-grid-catalog{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.app-languages{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;padding-top:1rem}
+.app-languages>span{font-size:.85rem;font-weight:700;color:var(--text-muted)}
+.app-languages ul{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.app-languages a{display:block;font-size:.81rem;padding:.3rem .6rem;border:1px solid var(--line);border-radius:.5rem;color:var(--ink);text-decoration:none}
+.app-languages a[aria-current="page"]{background:var(--surface-blue);border-color:var(--teal);font-weight:750}
+.app-languages a:hover,.app-languages a:focus-visible{border-color:var(--teal);text-decoration:underline}
+.app-content h3{margin:1rem 0 .4rem;color:var(--ink)}
+.app-aside .button-secondary{color:var(--ink);background:var(--surface);border-color:#8b99aa}
+.app-aside .button-secondary:hover{color:var(--ink);background:var(--surface-blue);border-color:var(--ink)}
+.app-actions a span[lang="en"]{margin-inline-start:.25em}

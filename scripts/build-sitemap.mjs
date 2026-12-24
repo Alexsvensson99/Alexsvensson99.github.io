@@ -7,8 +7,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.svensson.design';
 const products = JSON.parse(fs.readFileSync(path.join(root, 'data/tools.json'), 'utf8'));
 const guides = loadGuides(root);
+const apps = JSON.parse(fs.readFileSync(path.join(root, 'data/apps.json'), 'utf8'));
 const external = JSON.parse(fs.readFileSync(path.join(root, 'data/external-pages.json'), 'utf8'));
-const local = ['/', '/apps/', '/apps/perfeggtion/', '/apps/bokstavsbrus/', '/guider/', '/guider/koka-agg-olika-konsistens/', '/guider/svenskt-ordspel-utan-reklam/', ...['tools','verktyg'].flatMap(prefix => [`/${prefix}/`, ...products.map(p=>`/${prefix}/${p.slug}/`)]), '/guides/', ...guides.map(g=>`/guides/${g.slug}/`)];
+const tintwardLocales = JSON.parse(fs.readFileSync(path.join(root, 'data/tintward-localizations.json'), 'utf8'));
+const local = ['/', '/apps/', ...tintwardLocales.filter(x=>x.route).map(x=>`/apps/tintward/${x.route}/`), ...apps.map(app=>`/apps/${app.slug}/`), '/guider/', '/guider/koka-agg-olika-konsistens/', '/guider/svenskt-ordspel-utan-reklam/', ...['tools','verktyg'].flatMap(prefix => [`/${prefix}/`, ...products.map(p=>`/${prefix}/${p.slug}/`)]), '/guides/', ...guides.map(g=>`/guides/${g.slug}/`)];
 for (const url of local) {
   const html = fs.readFileSync(path.join(root, url, 'index.html'), 'utf8');
   if (!html.includes(`rel="canonical" href="${origin}${url}"`) || /<meta[^>]+(?:name="robots"[^>]+content="[^"]*noindex|content="[^"]*noindex[^>]+name="robots")/i.test(html)) throw new Error(`Page is not self-canonical and indexable: ${url}`);

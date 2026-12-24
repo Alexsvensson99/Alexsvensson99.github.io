@@ -59,7 +59,9 @@ test('guide navigation, local images, downloads and fragments resolve without ex
 
 test('the single sitemap contains all local pages and reviewed project pages, with no duplicate or demo route',()=>{
   const products=JSON.parse(fs.readFileSync(path.join(root,'data/tools.json'),'utf8'));
-  const expected=['/',...['tools','verktyg'].flatMap(prefix=>[`/${prefix}/`,...products.map(p=>`/${prefix}/${p.slug}/`)]),...routes,'/apps/','/apps/perfeggtion/','/apps/bokstavsbrus/','/guider/','/guider/koka-agg-olika-konsistens/','/guider/svenskt-ordspel-utan-reklam/',...external].map(p=>origin+p);
+  const apps=JSON.parse(fs.readFileSync(path.join(root,'data/apps.json'),'utf8'));
+  const localized=JSON.parse(fs.readFileSync(path.join(root,'data/tintward-localizations.json'),'utf8')).filter(x=>x.route).map(x=>`/apps/tintward/${x.route}/`);
+  const expected=['/',...localized,...['tools','verktyg'].flatMap(prefix=>[`/${prefix}/`,...products.map(p=>`/${prefix}/${p.slug}/`)]),...routes,'/apps/',...apps.map(app=>`/apps/${app.slug}/`),'/guider/','/guider/koka-agg-olika-konsistens/','/guider/svenskt-ordspel-utan-reklam/',...external].map(p=>origin+p);
   const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
   const actual=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
   assert.deepEqual([...actual].sort(),[...expected].sort());

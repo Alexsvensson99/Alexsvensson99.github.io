@@ -67,5 +67,70 @@
       ["Hur många nivåer finns det?", "Det finns 2 500 svenska nivåer i 50 kapitel med olika visuella teman."]
     ],
     "guide": "/guider/svenskt-ordspel-utan-reklam/"
+  },
+  {
+    "slug": "tintward",
+    "name": "Tintward",
+    "tagline": "Från en färg till ett färdigt tema",
+    "description": "Plocka en färg från en bild eller skriv HEX, skapa paletter för ljust och mörkt läge och lämna över ett kontrollerat färgtema till ditt webb- eller iOS-projekt.",
+    "storeUrl": "https://apps.apple.com/se/app/tintward/id6825929603",
+    "availability": "coming-soon",
+    "category": "Design och utveckling",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "iOS, iPadOS",
+    "platforms": "iPhone och iPad",
+    "price": "Planerat pris: 9 kr",
+    "screenshots": [
+      "/apps/assets/tintward-pixel.jpg",
+      "/apps/assets/tintward-compare.jpg",
+      "/apps/assets/tintward-light.jpg",
+      "/apps/assets/tintward-dark.jpg",
+      "/apps/assets/tintward-kit.jpg"
+    ],
+    "screenshotCaptions": [
+      "Välj en färg direkt från bilden",
+      "Jämför kontrasten före och efter",
+      "Prova ett ljust tema i gränssnittet",
+      "Justera mörkt läge separat",
+      "Exportera de tillämpade färgerna som ett paket"
+    ],
+    "screenshotWidth": 660,
+    "screenshotHeight": 1434,
+    "supportUrl": "/tintward/",
+    "privacyUrl": "/tintward/privacy/",
+    "benefits": [
+      "Plocka en exakt pixel ur en bild eller ange en HEX-kod. Färgerna behandlas som sRGB.",
+      "Bygg ett tema med fem färgroller för ljust och mörkt läge, och lås originalfärgen när den måste behållas.",
+      "Kontrollera sex färgpar mot kontrastgränsen 4,5:1 för normal text och jämför ett förslag innan du tillämpar det.",
+      "Spara godkända paletter separat och exportera CSS-variabler, SwiftUI-kod eller en färgkatalog för Xcode. Exportpaketet innehåller även exempel och en lokal kontrastrapport."
+    ],
+    "steps": [
+      "Välj bilden du vill använda, plocka en pixel eller skriv in en HEX-kod.",
+      "Bestäm om färgen ska användas till accent, text eller bakgrund; prova temat i båda lägena.",
+      "Granska kontrasten, ändra en färgroll i taget och tillämpa det förslag du vill behålla.",
+      "Spara den godkända versionen och exportera rätt format för ditt projekt."
+    ],
+    "faq": [
+      [
+        "Vilka enheter stöds?",
+        "Tintward 1.0 är för iPhone och iPad. I ett tillräckligt brett iPad-fönster kan båda färglägena visas samtidigt."
+      ],
+      [
+        "Garanterar Tintward att mitt gränssnitt uppfyller WCAG?",
+        "Nej. Kontrastkontrollen bedömer specifika färgpar för normal text. Det färdiga gränssnittet behöver granskas separat, inklusive textstorlek, fokus och övrig tillgänglighet."
+      ],
+      [
+        "Vad ingår i exporten?",
+        "De tillämpade färgerna kan exporteras som CSS, SwiftUI och Xcode-färgkatalog. Paketet omfattar alla tre, två exempel och kontrastrapporten. Originalbilder eller säkerhetskopior ingår inte."
+      ],
+      [
+        "Behövs konto eller internet?",
+        "Tintward har inga konton, annonser eller analysverktyg. Paletterna ligger lokalt. Bilder och filer som du väljer från en molntjänst kan behöva hämtas via systemet."
+      ],
+      [
+        "När kan jag ladda ned appen?",
+        "Tintward 1.0 förbereds för App Store. Den planerade svenska prisnivån är 9 kr. Tillgänglighet och slutligt pris bekräftas när Apple har publicerat appen."
+      ]
+    ]
   }
 ]

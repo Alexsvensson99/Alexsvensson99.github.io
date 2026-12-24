@@ -1,0 +1,612 @@
+[
+  {
+    "route": "",
+    "locale": "sv",
+    "native": "Svenska",
+    "ogLocale": "sv_SE",
+    "labels": {
+      "skip": "Hoppa till innehållet",
+      "nav": "Huvudnavigation",
+      "apps": "Appar",
+      "tools": "Verktyg",
+      "guides": "Guider",
+      "languages": "Språk",
+      "cookies": "Cookieinställningar",
+      "category": "Design och utveckling",
+      "gallery": "Se Tintward i praktiken",
+      "screenshot": "Skärmbilder från den verifierade appversionen.",
+      "details": "Det här hjälper appen med",
+      "support": "Support",
+      "privacy": "Integritetspolicy",
+      "pending": "Appen förbereds för App Store.",
+      "platforms": "iPhone och iPad",
+      "download": "Hämta på App Store"
+    },
+    "consent": [
+      "Valfri besöksstatistik",
+      "Google Analytics används endast om du godkänner det. Sidan fungerar likadant om du tackar nej.",
+      "Godkänn statistik",
+      "Nej tack",
+      "Läs Googles integritetspolicy."
+    ],
+    "subtitle": "Färgteman för app och webb",
+    "paragraphs": [
+      "Utgå från kundens färg och bygg ett tema för ljust och mörkt läge. När kunden vill ha den sparade versionen kan du exportera den direkt från biblioteket och fortsätta arbeta med nästa utkast.",
+      "Välj en pixel eller skriv HEX\nBörja med ett foto, en bild i Filer eller exempelbilden. Zooma in och flytta förstoringsglaset till rätt pixel. Du kan också skriva en HEX-kod med tre eller sex tecken. Färgerna använder sRGB. Genomskinliga pixlar blandas mot vitt.",
+      "Se vad som ändras\nAnvänd färgen för en knapp, texten eller bakgrunden. Lås originalet om du vill behålla exakt samma värde. Justera de fem färgrollerna var för sig i ljust och mörkt läge och prova dem i ett gränssnitt. I ett brett iPad-fönster ser du båda lägena samtidigt.",
+      "Kontrollera kontrasten\nGranska text mot bakgrund, text mot yta och text på accent i båda lägena. AA-gränsen 4,5:1 gäller normal text i de här sex täckande färgparen. Kontrollera det färdiga gränssnittet separat. Jämför förslaget med temat innan du väljer att tillämpa det.",
+      "Leverera rätt version\nSpara varje godkänd version som en egen palett. Exportera CSS-variabler, SwiftUI-kod eller en färgkatalog för Xcode. Välj Paket för alla tre formaten, ett webbkort, ett SwiftUI-kort och en kontrastrapport som kan öppnas lokalt i en webbläsare. Bara tillämpade färger följer med. Palettnamn, originalbilder och säkerhetskopior ingår inte i paketet.",
+      "Behåll en säkerhetskopia\nBiblioteket finns på enheten. Tintward saknar konton, annonser och analysverktyg. Spara en JSON-kopia av dina sparade paletter utanför appens mapp. Originalbilder och osparade ändringar ingår inte. Import till ett läsbart bibliotek lägger till kopior. Bilder och Filer kan hämta det du väljer."
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/assets/tintward-pixel.jpg",
+        "caption": "Välj färg i bilden"
+      },
+      {
+        "src": "/apps/assets/tintward-compare.jpg",
+        "caption": "Jämför kontrasten före och efter"
+      },
+      {
+        "src": "/apps/assets/tintward-light.jpg",
+        "caption": "Se temat i ljust läge"
+      },
+      {
+        "src": "/apps/assets/tintward-dark.jpg",
+        "caption": "Se temat i mörkt läge"
+      },
+      {
+        "src": "/apps/assets/tintward-kit.jpg",
+        "caption": "Exportera den sparade versionen"
+      }
+    ]
+  },
+  {
+    "route": "en",
+    "locale": "en-US",
+    "native": "English",
+    "ogLocale": "en_US",
+    "labels": {
+      "skip": "Skip to content",
+      "nav": "Main navigation",
+      "apps": "Apps",
+      "tools": "Tools",
+      "guides": "Guides",
+      "languages": "Languages",
+      "cookies": "Cookie settings",
+      "category": "Design and development",
+      "gallery": "See Tintward in action",
+      "screenshot": "Screenshots from the verified app version.",
+      "details": "What Tintward helps you do",
+      "support": "Support",
+      "privacy": "Privacy policy",
+      "pending": "The app is being prepared for the App Store.",
+      "platforms": "iPhone and iPad",
+      "download": "Download on the App Store"
+    },
+    "consent": [
+      "Optional visitor statistics",
+      "Google Analytics is used only if you accept. The site works the same if you decline.",
+      "Accept statistics",
+      "No thanks",
+      "Read Google's privacy policy."
+    ],
+    "subtitle": "Color themes for apps and web",
+    "paragraphs": [
+      "Keep your client’s color. Build a light and dark theme around it, then export the saved version straight from your library while you keep working on the next draft.",
+      "Pick a pixel or enter HEX\nStart with a photo, an image in Files or the built-in example. Zoom in and move the magnifier to pick a pixel. You can also type a three- or six-digit HEX value. Colors use sRGB. Transparent pixels are blended onto white.",
+      "See what changes\nUse your color for a button, text or the background. Lock it to keep that exact value. Adjust the five color roles separately in light and dark mode and try them in a sample interface. On a wide iPad you can compare both modes side by side.",
+      "Read the contrast results\nCheck text on the background, text on a surface and text on the accent in both modes. The 4.5:1 AA threshold applies to normal text in these six opaque color pairs. Check the finished interface separately. Compare the suggestion with your current theme before applying it.",
+      "Hand over the right version\nSave each approved version as a separate palette. Export its CSS variables, SwiftUI code or Xcode color catalog. Choose the kit to include all three, a web card, a SwiftUI card and a contrast report that opens locally in a browser. Only applied colors are exported. The kit leaves out palette names, original images and library backups.",
+      "Keep a separate backup\nYour library stays on your device. No account, ads or analytics. Export a JSON backup of saved palettes and keep it outside the app’s folder. Backups exclude original images and unsaved changes. Importing into a readable library adds copies. Photos or Files may download the items you choose."
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/assets/tintward-en-pixel.jpg",
+        "caption": "Pick a color from the image"
+      },
+      {
+        "src": "/apps/assets/tintward-en-compare.jpg",
+        "caption": "Compare contrast before and after"
+      },
+      {
+        "src": "/apps/assets/tintward-en-light.jpg",
+        "caption": "Preview the light theme"
+      },
+      {
+        "src": "/apps/assets/tintward-en-dark.jpg",
+        "caption": "Preview the dark theme"
+      },
+      {
+        "src": "/apps/assets/tintward-en-kit.jpg",
+        "caption": "Export the saved version"
+      }
+    ]
+  },
+  {
+    "route": "de",
+    "locale": "de-DE",
+    "native": "Deutsch",
+    "ogLocale": "de_DE",
+    "labels": {
+      "skip": "Zum Inhalt springen",
+      "nav": "Hauptnavigation",
+      "apps": "Apps",
+      "tools": "Werkzeuge",
+      "guides": "Anleitungen",
+      "languages": "Sprachen",
+      "cookies": "Cookie-Einstellungen",
+      "category": "Design und Entwicklung",
+      "gallery": "Tintward in Aktion",
+      "screenshot": "Screenshots der geprüften App-Version.",
+      "details": "Was Tintward ermöglicht",
+      "support": "Support",
+      "privacy": "Datenschutzrichtlinie",
+      "pending": "Die App wird für den App Store vorbereitet.",
+      "platforms": "iPhone und iPad",
+      "download": "Im App Store laden"
+    },
+    "consent": [
+      "Optionale Besucherstatistik",
+      "Google Analytics wird nur mit deiner Zustimmung verwendet. Die Website funktioniert auch ohne Zustimmung.",
+      "Statistik akzeptieren",
+      "Nein, danke",
+      "Datenschutzerklärung von Google lesen."
+    ],
+    "subtitle": "Farbschema für Web und iOS",
+    "paragraphs": [
+      "Aus einer Farbe wird ein Farbschema für deine Website oder App. Gib einen HEX-Code ein oder wähle mit der Lupe ein Pixel aus einem Foto. Probiere die Farbe für eine Taste, für Text oder als Hintergrund aus.",
+      "Passe fünf Farbrollen für den hellen und den dunklen Modus an. Sperre die Originalfarbe und vergleiche die Vorschau mit den vorgeschlagenen Änderungen, bevor du sie übernimmst.",
+      "Tintward prüft sechs Farbpaare. In beiden Modi siehst du den Text auf dem Hintergrund, auf einer Fläche und auf der Akzentfarbe. Für normalen Text gilt die AA-Schwelle von 4,5:1 bei deckenden sRGB-Farben. Prüfe die fertige Oberfläche separat.",
+      "Du möchtest die Version von gestern weitergeben? Exportiere die gesicherte Palette direkt aus der Bibliothek. Dein aktueller Entwurf bleibt unverändert geöffnet. Kopiere eine HTML- oder SwiftUI-Karte oder exportiere CSS, SwiftUI und einen Xcode-Farbkatalog. Das ZIP-Paket enthält auch einen HTML-Bericht mit allen zehn Farbwerten, den Kontrastprüfungen und einer Anleitung, die du offline lesen kannst.",
+      "Tintward verarbeitet Bilder auf deinem Gerät und benötigt kein Konto. Die Bibliothek speichert die Paletten lokal. Über ein JSON-Backup kannst du sie als Kopien importieren. Originalbilder sind weder in der Bibliothek noch im Backup enthalten."
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/assets/tintward-de-pixel.jpg",
+        "caption": "Eine Farbe aus dem Bild wählen"
+      },
+      {
+        "src": "/apps/assets/tintward-de-compare.jpg",
+        "caption": "Den Kontrast vor und nach der Änderung vergleichen"
+      },
+      {
+        "src": "/apps/assets/tintward-de-light.jpg",
+        "caption": "Das helle Farbschema ansehen"
+      },
+      {
+        "src": "/apps/assets/tintward-de-dark.jpg",
+        "caption": "Das dunkle Farbschema ansehen"
+      },
+      {
+        "src": "/apps/assets/tintward-de-kit.jpg",
+        "caption": "Die gesicherte Version exportieren"
+      }
+    ]
+  },
+  {
+    "route": "fr",
+    "locale": "fr-FR",
+    "native": "Français",
+    "ogLocale": "fr_FR",
+    "labels": {
+      "skip": "Aller au contenu",
+      "nav": "Navigation principale",
+      "apps": "Apps",
+      "tools": "Outils",
+      "guides": "Guides",
+      "languages": "Langues",
+      "cookies": "Paramètres des cookies",
+      "category": "Design et développement",
+      "gallery": "Tintward en action",
+      "screenshot": "Captures de la version vérifiée de l’app.",
+      "details": "Ce que Tintward vous permet de faire",
+      "support": "Assistance",
+      "privacy": "Politique de confidentialité",
+      "pending": "La publication de l’app sur l’App Store est en préparation.",
+      "platforms": "iPhone et iPad",
+      "download": "Télécharger sur l’App Store"
+    },
+    "consent": [
+      "Statistiques de visite facultatives",
+      "Google Analytics est utilisé uniquement avec votre accord. Le site fonctionne de la même façon si vous refusez.",
+      "Accepter les statistiques",
+      "Non merci",
+      "Lire la politique de confidentialité de Google."
+    ],
+    "subtitle": "Thèmes pour le Web et iOS",
+    "paragraphs": [
+      "Une couleur suffit pour commencer le thème de votre site ou de votre app. Saisissez un code HEX ou prélevez une couleur sur une photo à l’aide de la loupe. Essayez-la sur un bouton, du texte ou un fond.",
+      "Ajustez les couleurs des cinq rôles en modes clair et sombre. Verrouillez la couleur d’origine si vous souhaitez la conserver. Comparez le résultat avant et après chaque suggestion, puis décidez si vous voulez l’appliquer.",
+      "Tintward vérifie six paires de couleurs. Dans chaque mode, vous voyez le contraste du texte sur le fond, sur une surface et sur la couleur d’accent. Le seuil AA de 4,5:1 concerne le texte normal en couleurs sRGB opaques. Vérifiez séparément l’interface finale.",
+      "Vous devez livrer la version d’hier ? Exportez la palette enregistrée depuis la bibliothèque. Votre brouillon reste ouvert et intact. Copiez une carte HTML ou SwiftUI, ou exportez une feuille de style CSS, du code SwiftUI et un catalogue de couleurs Xcode. Le kit ZIP comprend aussi un rapport HTML consultable hors ligne avec les dix valeurs, les vérifications de contraste et les instructions d’intégration.",
+      "Tintward traite les images sur votre appareil et fonctionne sans compte. Vos palettes sont enregistrées localement. Une sauvegarde JSON vous permet d’en importer des copies. La bibliothèque et les sauvegardes ne contiennent aucune image d’origine."
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/assets/tintward-fr-pixel.jpg",
+        "caption": "Prélever une couleur dans l’image"
+      },
+      {
+        "src": "/apps/assets/tintward-fr-compare.jpg",
+        "caption": "Comparer le contraste avant et après"
+      },
+      {
+        "src": "/apps/assets/tintward-fr-light.jpg",
+        "caption": "Prévisualiser le thème clair"
+      },
+      {
+        "src": "/apps/assets/tintward-fr-dark.jpg",
+        "caption": "Prévisualiser le thème sombre"
+      },
+      {
+        "src": "/apps/assets/tintward-fr-kit.jpg",
+        "caption": "Exporter la version enregistrée"
+      }
+    ]
+  },
+  {
+    "route": "es",
+    "locale": "es-ES",
+    "native": "Español",
+    "ogLocale": "es_ES",
+    "labels": {
+      "skip": "Saltar al contenido",
+      "nav": "Navegación principal",
+      "apps": "Apps",
+      "tools": "Herramientas",
+      "guides": "Guías",
+      "languages": "Idiomas",
+      "cookies": "Configuración de cookies",
+      "category": "Diseño y desarrollo",
+      "gallery": "Tintward en acción",
+      "screenshot": "Capturas de la versión verificada de la app.",
+      "details": "Qué puedes hacer con Tintward",
+      "support": "Soporte",
+      "privacy": "Política de privacidad",
+      "pending": "La app se está preparando para el App Store.",
+      "platforms": "iPhone y iPad",
+      "download": "Descargar en el App Store"
+    },
+    "consent": [
+      "Estadísticas de visitas opcionales",
+      "Google Analytics solo se utiliza si das tu consentimiento. El sitio funciona igual si lo rechazas.",
+      "Aceptar estadísticas",
+      "No, gracias",
+      "Leer la política de privacidad de Google."
+    ],
+    "subtitle": "Paletas para la web y apps",
+    "paragraphs": [
+      "Convierte un color de marca en un tema claro y oscuro para la web y para iOS. Introduce un código HEX o elige un píxel de una foto. Prueba ese color en un botón, en el texto o en el fondo y bloquéalo mientras ajustas los demás.",
+      "Trabaja con cinco roles de color en cada modo. Comprueba el contraste del texto sobre el fondo, la superficie y el color de acento. Tintward evalúa los seis pares de colores sRGB opacos con el umbral AA de 4,5:1 para texto normal. Revisa la interfaz final por separado.",
+      "¿Necesitas entregar la versión que guardaste ayer? Expórtala desde Biblioteca sin cerrar ni modificar el borrador de hoy. Exporta los colores a CSS, SwiftUI o Xcode. También puedes copiar una tarjeta HTML o SwiftUI. El kit ZIP reúne todos los formatos, dos componentes y un informe de contraste en HTML que se abre sin conexión.",
+      "Las imágenes se procesan en tu dispositivo. Puedes guardar una copia de seguridad de tus paletas locales en formato JSON. Ni la biblioteca ni la copia incluyen las imágenes originales. Tintward funciona sin cuentas, anuncios ni herramientas de análisis."
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/assets/tintward-es-pixel.jpg",
+        "caption": "Elegir un color de la imagen"
+      },
+      {
+        "src": "/apps/assets/tintward-es-compare.jpg",
+        "caption": "Comparar el contraste antes y después"
+      },
+      {
+        "src": "/apps/assets/tintward-es-light.jpg",
+        "caption": "Ver el tema claro"
+      },
+      {
+        "src": "/apps/assets/tintward-es-dark.jpg",
+        "caption": "Ver el tema oscuro"
+      },
+      {
+        "src": "/apps/assets/tintward-es-kit.jpg",
+        "caption": "Exportar la versión guardada"
+      }
+    ]
+  },
+  {
+    "route": "it",
+    "locale": "it",
+    "native": "Italiano",
+    "ogLocale": "it_IT",
+    "labels": {
+      "skip": "Vai al contenuto",
+      "nav": "Navigazione principale",
+      "apps": "App",
+      "tools": "Strumenti",
+      "guides": "Guide",
+      "languages": "Lingue",
+      "cookies": "Impostazioni cookie",
+      "category": "Design e sviluppo",
+      "gallery": "Tintward in azione",
+      "screenshot": "Schermate della versione verificata dell’app.",
+      "details": "Cosa puoi fare con Tintward",
+      "support": "Assistenza",
+      "privacy": "Informativa sulla privacy",
+      "pending": "L’app è in preparazione per l’App Store.",
+      "platforms": "iPhone e iPad",
+      "download": "Scarica su App Store"
+    },
+    "consent": [
+      "Statistiche di visita facoltative",
+      "Google Analytics viene utilizzato solo con il tuo consenso. Il sito funziona allo stesso modo se rifiuti.",
+      "Accetta statistiche",
+      "No, grazie",
+      "Leggi le norme sulla privacy di Google."
+    ],
+    "subtitle": "Temi colore per il web e iOS",
+    "paragraphs": [
+      "Basta un colore per impostare il tema di un sito o di un’app. Inserisci un codice HEX o usa la lente per scegliere un pixel da una foto. Prova il colore su un pulsante, sul testo o sullo sfondo.",
+      "Regola i cinque ruoli della palette in modalità chiara e scura. Puoi bloccare il colore di partenza e confrontare le modifiche suggerite con il tema attuale prima di applicarle.",
+      "Tintward verifica sei coppie di colori. In ogni modalità puoi controllare il contrasto del testo sullo sfondo, su una superficie e sul colore d’accento. La soglia AA di 4,5:1 vale per il testo normale con colori sRGB opachi. Verifica separatamente l’interfaccia finale.",
+      "Devi consegnare la versione di ieri? Esporta la palette salvata direttamente dalla libreria. La bozza su cui stai lavorando resta aperta e invariata. Copia una scheda HTML o SwiftUI oppure esporta un foglio di stile CSS, codice SwiftUI e un catalogo di colori per Xcode. Il kit ZIP comprende anche un rapporto HTML consultabile offline con i dieci valori, le verifiche del contrasto e le istruzioni per integrare il tema.",
+      "Tintward elabora le immagini sul dispositivo e non richiede un account. Le palette vengono salvate in locale. Con un backup JSON puoi importarne delle copie. La libreria e i backup non includono le immagini originali."
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/assets/tintward-it-pixel.jpg",
+        "caption": "Scegli un colore dall’immagine"
+      },
+      {
+        "src": "/apps/assets/tintward-it-compare.jpg",
+        "caption": "Confronta il contrasto prima e dopo"
+      },
+      {
+        "src": "/apps/assets/tintward-it-light.jpg",
+        "caption": "Guarda il tema chiaro"
+      },
+      {
+        "src": "/apps/assets/tintward-it-dark.jpg",
+        "caption": "Guarda il tema scuro"
+      },
+      {
+        "src": "/apps/assets/tintward-it-kit.jpg",
+        "caption": "Esporta la versione salvata"
+      }
+    ]
+  },
+  {
+    "route": "pt-br",
+    "locale": "pt-BR",
+    "native": "Português (Brasil)",
+    "ogLocale": "pt_BR",
+    "labels": {
+      "skip": "Ir para o conteúdo",
+      "nav": "Navegação principal",
+      "apps": "Apps",
+      "tools": "Ferramentas",
+      "guides": "Guias",
+      "languages": "Idiomas",
+      "cookies": "Configurações de cookies",
+      "category": "Design e desenvolvimento",
+      "gallery": "Veja o Tintward em ação",
+      "screenshot": "Capturas da versão verificada do app.",
+      "details": "O que você pode fazer com o Tintward",
+      "support": "Suporte",
+      "privacy": "Política de privacidade",
+      "pending": "O app está sendo preparado para a App Store.",
+      "platforms": "iPhone e iPad",
+      "download": "Baixe na App Store"
+    },
+    "consent": [
+      "Estatísticas de visitas opcionais",
+      "O Google Analytics só é usado se você aceitar. O site funciona da mesma forma se você recusar.",
+      "Aceitar estatísticas",
+      "Não, obrigado",
+      "Leia a política de privacidade do Google."
+    ],
+    "subtitle": "Paletas para sites e apps",
+    "paragraphs": [
+      "Transforme a cor de uma marca em um tema claro e escuro para a web e o iOS. Digite um código HEX ou escolha um pixel de uma foto. Teste essa cor em um botão, no texto ou no fundo e bloqueie a cor original enquanto ajusta as demais.",
+      "Ajuste cinco funções de cor em cada modo. Confira o contraste do texto sobre o fundo, a superfície e a cor de destaque. O Tintward verifica se os seis pares de cores sRGB opacas atingem o nível AA de 4,5:1 para texto normal. Avalie a interface final separadamente.",
+      "Precisa entregar a versão que salvou ontem? Exporte o tema pela aba Biblioteca sem fechar nem alterar o rascunho de hoje. Exporte as cores para CSS, SwiftUI ou Xcode. Você também pode copiar um cartão HTML ou SwiftUI. O kit ZIP reúne todos os formatos, dois componentes e um relatório de contraste em HTML que você pode abrir offline.",
+      "As imagens são processadas no dispositivo. Você pode fazer um backup das paletas locais em JSON. Nem a biblioteca nem o backup incluem as imagens originais. O Tintward funciona sem contas, anúncios ou ferramentas de análise."
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/assets/tintward-pt-br-pixel.jpg",
+        "caption": "Escolha uma cor da imagem"
+      },
+      {
+        "src": "/apps/assets/tintward-pt-br-compare.jpg",
+        "caption": "Compare o contraste antes e depois"
+      },
+      {
+        "src": "/apps/assets/tintward-pt-br-light.jpg",
+        "caption": "Veja o tema claro"
+      },
+      {
+        "src": "/apps/assets/tintward-pt-br-dark.jpg",
+        "caption": "Veja o tema escuro"
+      },
+      {
+        "src": "/apps/assets/tintward-pt-br-kit.jpg",
+        "caption": "Exporte a versão salva"
+      }
+    ]
+  },
+  {
+    "route": "ja",
+    "locale": "ja",
+    "native": "日本語",
+    "ogLocale": "ja_JP",
+    "labels": {
+      "skip": "コンテンツへ移動",
+      "nav": "メインナビゲーション",
+      "apps": "アプリ",
+      "tools": "ツール",
+      "guides": "ガイド",
+      "languages": "言語",
+      "cookies": "Cookie 設定",
+      "category": "デザインと開発",
+      "gallery": "Tintward の使い方を見る",
+      "screenshot": "検証済みアプリバージョンのスクリーンショット。",
+      "details": "Tintward でできること",
+      "support": "サポート",
+      "privacy": "プライバシーポリシー",
+      "pending": "App Store での公開に向けて準備中です。",
+      "platforms": "iPhone・iPad",
+      "download": "App Store からダウンロード"
+    },
+    "consent": [
+      "任意のアクセス解析",
+      "同意した場合にのみ Google Analytics が使用されます。同意しなくてもサイトは同じようにご利用いただけます。",
+      "解析に同意する",
+      "同意しない",
+      "Google のプライバシーポリシーを読む。"
+    ],
+    "subtitle": "1色から作るライトとダークの配色",
+    "paragraphs": [
+      "昨日決めた配色を開発チームに渡したい。今試している色も残したい。Tintwardなら、編集中のテーマを開いたまま、ライブラリから保存済みのテーマを直接書き出せます。",
+      "写真から1ピクセルの色を選ぶか、HEXコードを入力してください。その色をボタン、テキスト、背景のどこに使うか決めて、ライトとダークの両方で5つの役割の色を調整できます。基準色をロックして周りの色だけを変えたり、提案の適用前後を見比べたりできます。",
+      "文字色と背景色の組み合わせを各モードで3組、合計6組チェックします。不透明なsRGBの色を対象に、通常サイズの文字のコントラスト比がAA基準の4.5:1以上かどうかを判定します。完成した画面全体のアクセシビリティは別途ご確認ください。",
+      "CSS、SwiftUIコード、Xcode用のカラーセットを書き出せます。キットにはHTMLとSwiftUIのカードも付属。ZIPを展開してindex.htmlを開けば、10個の色の値、コントラストの判定結果、導入手順をオフラインで確認できます。",
+      "画像はデバイス上で処理します。パレットはローカルに保存され、JSON形式でバックアップできます。ライブラリにもバックアップにも元の画像は含まれません。アカウントは不要で、広告やアクセス解析もありません。"
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/assets/tintward-ja-pixel.jpg",
+        "caption": "画像から色を選択"
+      },
+      {
+        "src": "/apps/assets/tintward-ja-compare.jpg",
+        "caption": "変更前後のコントラストを比較"
+      },
+      {
+        "src": "/apps/assets/tintward-ja-light.jpg",
+        "caption": "ライトモードの配色を確認"
+      },
+      {
+        "src": "/apps/assets/tintward-ja-dark.jpg",
+        "caption": "ダークモードの配色を確認"
+      },
+      {
+        "src": "/apps/assets/tintward-ja-kit.jpg",
+        "caption": "保存したバージョンを書き出す"
+      }
+    ]
+  },
+  {
+    "route": "ko",
+    "locale": "ko",
+    "native": "한국어",
+    "ogLocale": "ko_KR",
+    "labels": {
+      "skip": "본문으로 건너뛰기",
+      "nav": "주 메뉴",
+      "apps": "앱",
+      "tools": "도구",
+      "guides": "가이드",
+      "languages": "언어",
+      "cookies": "쿠키 설정",
+      "category": "디자인 및 개발",
+      "gallery": "Tintward 사용 화면",
+      "screenshot": "검증된 앱 버전의 스크린샷입니다.",
+      "details": "Tintward로 할 수 있는 일",
+      "support": "지원",
+      "privacy": "개인정보 처리방침",
+      "pending": "App Store 출시를 준비 중입니다.",
+      "platforms": "iPhone 및 iPad",
+      "download": "App Store에서 다운로드"
+    },
+    "consent": [
+      "선택적 방문 통계",
+      "동의한 경우에만 Google Analytics를 사용합니다. 거부해도 사이트는 동일하게 작동합니다.",
+      "통계 수락",
+      "거부",
+      "Google 개인정보 처리방침 읽기."
+    ],
+    "subtitle": "색상 하나로 만드는 라이트·다크 테마",
+    "paragraphs": [
+      "어제 확정한 테마를 개발팀에 전달해야 하는데 벌써 다음 시안을 작업하고 있나요? Tintward에서는 작업 중인 테마를 열어 둔 채 보관함에서 원하는 버전을 바로 내보낼 수 있습니다.",
+      "사진에서 원하는 픽셀의 색상을 고르거나 HEX 코드를 입력하세요. 이 색상을 버튼, 텍스트, 배경 중 어디에 사용할지 정하고 라이트 모드와 다크 모드에서 각각 다섯 가지 역할의 색상을 조정하세요. 기준 색상을 잠그고 주변 색상만 바꾸거나 제안을 적용하기 전후의 모습을 비교할 수 있습니다.",
+      "텍스트와 배경의 색상 조합을 모드별로 세 쌍씩 총 여섯 쌍 검사합니다. 불투명한 sRGB 색상의 대비율이 일반 텍스트의 AA 기준인 4.5:1 이상인지 확인하세요. 완성된 화면 전체의 접근성은 별도로 확인해야 합니다.",
+      "CSS, SwiftUI 코드 또는 Xcode 색상 세트를 내보내세요. ZIP 키트에는 HTML과 SwiftUI 카드도 들어 있습니다. 압축을 풀고 index.html을 열면 색상 값 10개와 대비 검사 결과, 프로젝트 적용 방법을 오프라인에서도 확인할 수 있습니다.",
+      "이미지는 기기에서 처리됩니다. 팔레트는 기기에 저장되며 JSON 파일로 백업할 수 있습니다. 보관함과 백업에는 원본 이미지가 포함되지 않습니다. 계정이 필요 없고 광고나 사용 분석 기능도 없습니다."
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/assets/tintward-ko-pixel.jpg",
+        "caption": "이미지에서 색상 선택"
+      },
+      {
+        "src": "/apps/assets/tintward-ko-compare.jpg",
+        "caption": "변경 전후의 대비 비교"
+      },
+      {
+        "src": "/apps/assets/tintward-ko-light.jpg",
+        "caption": "라이트 테마 미리 보기"
+      },
+      {
+        "src": "/apps/assets/tintward-ko-dark.jpg",
+        "caption": "다크 테마 미리 보기"
+      },
+      {
+        "src": "/apps/assets/tintward-ko-kit.jpg",
+        "caption": "저장한 버전 내보내기"
+      }
+    ]
+  },
+  {
+    "route": "zh-hans",
+    "locale": "zh-Hans",
+    "native": "简体中文",
+    "ogLocale": "zh_CN",
+    "labels": {
+      "skip": "跳转至内容",
+      "nav": "主导航",
+      "apps": "应用",
+      "tools": "工具",
+      "guides": "指南",
+      "languages": "语言",
+      "cookies": "Cookie 设置",
+      "category": "设计与开发",
+      "gallery": "查看 Tintward 的实际效果",
+      "screenshot": "来自已验证应用版本的屏幕截图。",
+      "details": "Tintward 可以帮你做什么",
+      "support": "支持",
+      "privacy": "隐私政策",
+      "pending": "应用正在为 App Store 上架做准备。",
+      "platforms": "iPhone 和 iPad",
+      "download": "在 App Store 下载"
+    },
+    "consent": [
+      "可选的访问统计",
+      "仅在你同意后才使用 Google Analytics。即使拒绝，网站也能正常使用。",
+      "接受统计",
+      "拒绝",
+      "阅读 Google 隐私政策。"
+    ],
+    "subtitle": "从一种颜色到浅色和深色主题",
+    "paragraphs": [
+      "昨天选定的主题要交给开发同事，今天的新方案还在调整。用 Tintward，你可以从调色板库直接导出已存储的版本，当前草稿保持打开，内容也不会改变。",
+      "从照片中选取一个像素，或输入 HEX 颜色代码。决定把这种颜色用在按钮、文字还是背景上，再分别调整浅色和深色模式下 5 个角色的颜色。你可以锁定基准色，只调整周围的颜色，也可以先比较效果再决定是否应用建议。",
+      "每种模式检查 3 组文字色与背景色，共 6 组。对于不透明的 sRGB 颜色，Tintward 会判断对比度是否达到常规文本的 AA 标准 4.5:1。最终界面的整体辅助功能仍需另行检查。",
+      "按需导出 CSS、SwiftUI 代码或 Xcode 颜色集，也可以导出包含 HTML 和 SwiftUI 卡片的 ZIP 资源包。解压并打开 index.html，即可离线查看 10 个颜色值、对比度检查结果和使用说明。",
+      "图像在设备上处理。调色板存储在本机，可备份为 JSON 文件。调色板库和备份均不含原始图像。无需账户，没有广告或分析工具。"
+    ],
+    "screenshots": [
+      {
+        "src": "/apps/assets/tintward-zh-hans-pixel.jpg",
+        "caption": "从图像中取色"
+      },
+      {
+        "src": "/apps/assets/tintward-zh-hans-compare.jpg",
+        "caption": "比较调整前后的对比度"
+      },
+      {
+        "src": "/apps/assets/tintward-zh-hans-light.jpg",
+        "caption": "预览浅色主题"
+      },
+      {
+        "src": "/apps/assets/tintward-zh-hans-dark.jpg",
+        "caption": "预览深色主题"
+      },
+      {
+        "src": "/apps/assets/tintward-zh-hans-kit.jpg",
+        "caption": "导出已存储的版本"
+      }
+    ]
+  }
+]
