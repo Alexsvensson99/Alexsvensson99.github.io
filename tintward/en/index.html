@@ -39,19 +39,44 @@
   </script>
   <link rel="icon" type="image/png" href="/tintward/assets/icon.png">
   <link rel="stylesheet" href="/tintward/assets/styles.css">
+<!-- site-navigation-style -->
+<link rel="stylesheet" href="/css/navigation.css">
+<!-- /site-navigation-style -->
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
+  <!-- site-navigation -->
+<header class="site-header" data-site-header>
+  <div class="site-nav-inner">
+    <a class="brand" href="/">
+      <span dir="ltr">Alexander Svensson</span>
+      <small>IT lead &amp; developer</small>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="primary-navigation" popovertarget="primary-navigation" data-menu-toggle>
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation" data-navigation popover="auto">
+      <a href="/#experience">CV</a>
+      <a href="/apps/" aria-current="location">Apps</a>
+      <a href="/tools/">Tools</a>
+      <a href="/guides/">Guides</a>
+      <a href="/#projects">Open source</a>
+      <a class="nav-contact" href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<!-- /site-navigation -->
+<div class="header">
     <div class="shell header-inner">
-      <a class="brand" href="/tintward/en/" aria-label="Tintward support"><img src="/tintward/assets/icon.png" width="42" height="42" alt="">Tintward</a>
-      <nav class="navigation" aria-label="Main navigation">
+      <a class="support-brand" href="/tintward/en/" aria-label="Tintward support"><img src="/tintward/assets/icon.png" width="42" height="42" alt="">Tintward</a>
+      <nav class="navigation" aria-label="Tintward">
         <a href="/tintward/en/" aria-current="page">Support</a>
         <a href="/tintward/privacy/en/">Privacy</a>
         <a class="language" href="/tintward/" hreflang="sv" lang="sv">Svenska</a>
       </nav>
     </div>
-  </header>
+  </div>
   <main id="main" class="shell" tabindex="-1">
     <section class="hero" aria-labelledby="title">
       <div><p class="eyebrow">Tintward · iPhone and iPad</p><h1 id="title">Help with Tintward.</h1><p class="lead">From a color in an image to a theme for your interface. Find help with colors, palettes and your data here.</p><p class="status">In development</p><p class="muted">Tintward is not yet available on the App Store.</p></div>

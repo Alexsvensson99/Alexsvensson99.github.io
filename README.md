@@ -16,6 +16,14 @@ Sidan är statisk och har inga externa bygg- eller UI-beroenden. Datumintervall,
 
 GitHub Pages publicerar från roten på master. Kontrollera alltid desktop, mobil, formulärvalidering och att statistik inte laddas före samtycke innan en ändring pushas.
 
+## Gemensam huvudmeny
+
+Ändra struktur och mål i `scripts/navigation.mjs`, etiketter i `data/navigation.json` och utseende i `css/navigation.css`. De svenska sidorna länkar till de svenska katalogerna. Övriga språk använder de engelska katalogerna. CV, appar, öppen källkod och kontakt har gemensamma svenska mål. Språkval och sidans egna länkar ligger utanför huvudmenyn.
+
+App-, guide- och produktmallarna använder komponenten direkt. `scripts/build-navigation.mjs` fyller markerade platser på startsidan, Tintwards fyra stöd- och integritetssidor samt demovyerna. Den isolerade redigeraren bäddar in samma CSS och överlåter menyn till föräldersidan när den visas i en ram. Ingen ändring av säkerhetspolicyn behövs. Mobilmenyn använder webbläsarens popover-funktion. Äldre webbläsare visar länkarna direkt.
+
+Kör hela `npm run build` och `npm test` efter ändringar. `tests/navigation.test.mjs` kontrollerar alla lokala HTML-sidor även utanför webbplatskartan. Verifiera även tangenterna Tab, Enter och Escape samt minst ett höger-till-vänster-språk.
+
 ## Verktyg och produktsidor
 
 Svenska sidor finns under `/verktyg/` och engelska under `/tools/`. `data/tools.json` är den gemensamma katalogen. Den får bara innehålla offentligt publicerade produkter. Kundfiler och utkast hör aldrig hemma i repot.

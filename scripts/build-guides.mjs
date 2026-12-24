@@ -1,3 +1,4 @@
+import {navigation, navigationStyle} from './navigation.mjs';
 import {loadTools} from './tool-data.mjs';
 import {loadGuides} from './guide-data.mjs';
 import fs from 'node:fs';
@@ -36,14 +37,14 @@ function head(title, description, url, image, schema, article = false) {
 <meta property="og:type" content="${article ? 'article' : 'website'}"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Svensson.design">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${url}"><meta property="og:image" content="${origin}${image}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${origin}${image}">
-<link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/tools.css"><link rel="stylesheet" href="/css/guides.css">
+<link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/css/style.css">${navigationStyle}<link rel="stylesheet" href="/css/tools.css"><link rel="stylesheet" href="/css/guides.css">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 <script src="/js/analytics.js" defer></script>
 </head><body class="tools-page guides-page"><a class="skip-link" href="#main">Skip to content</a>
-<header class="tools-header"><div class="shell"><a class="tools-brand" href="/">Svensson<span>.design</span></a><nav aria-label="Main navigation"><a href="/apps/">Apps (Swedish)</a><a href="/guider/" lang="sv">Svenska guider</a><a href="/guides/">Guides</a><a href="/tools/">All tools</a><a href="/#about-tools">About Alexander</a></nav></div></header>`;
+${navigation(url,'en')}`;
 }
 
-const foot = `<footer class="tools-footer"><div class="shell"><p>Practical guides by Alexander Svensson · Tools sold as Voxlessa on Gumroad</p><a href="/guides/">All guides</a><a href="/tools/">Tools</a><a href="/">Svensson.design</a><button class="footer-button" type="button" data-consent-settings>Cookie settings</button></div></footer></body></html>\n`;
+const foot = `<footer class="tools-footer"><div class="shell"><p>Practical guides by Alexander Svensson · Tools sold as Voxlessa on Gumroad</p><a href="/guides/">All guides</a><a href="/tools/">Tools</a><a href="/guider/" lang="sv">Svenska guider</a><a href="/#about-tools">About Alexander</a><a href="/">Svensson.design</a><button class="footer-button" type="button" data-consent-settings>Cookie settings</button></div></footer></body></html>\n`;
 const card = g => `<article class="guide-card"><p class="eyebrow">${esc(products.find(p => p.slug === g.product).name)} workflow</p><h3><a href="${route(g)}">${esc(g.title)}</a></h3><p>${esc(g.summary)}</p><a class="text-link" href="${route(g)}">Read the guide<span class="visually-hidden">: ${esc(g.title)}</span> →</a></article>`;
 
 const hubTitle = 'Practical guides for app screenshots and website handovers';

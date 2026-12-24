@@ -1,5 +1,6 @@
 :root {
   color-scheme: light;
+  scroll-padding-top: 6rem;
   --paper: #faf9f6;
   --card: #ffffff;
   --ink: #282725;
@@ -25,12 +26,12 @@ h1 { margin: .85rem 0 1.3rem; font-size: clamp(2.5rem, 6vw, 4.75rem); max-width:
 h2 { font-size: clamp(1.65rem, 3.2vw, 2.1rem); margin: 0 0 1rem; }
 h3 { font-size: 1.2rem; margin: 0 0 .6rem; }
 .shell { width: min(72rem, 100% - 3rem); margin-inline: auto; }
-.skip { position: absolute; z-index: 10; top: -100px; left: 1rem; padding: .7rem 1rem; background: var(--ink); color: #fff; }
+.skip { position: absolute; z-index: 2000; top: -100px; left: 1rem; padding: .7rem 1rem; background: var(--ink); color: #fff; }
 .skip:focus { top: 1rem; }
 .header { border-bottom: 1px solid var(--line); }
 .header-inner { min-height: 6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1rem; }
-.brand { display: inline-flex; align-items: center; gap: .75rem; color: var(--ink); font-size: 1.4rem; font-weight: 750; text-decoration: none; letter-spacing: -.04em; }
-.brand img { width: 42px; height: 42px; border-radius: 11px; }
+.support-brand { display: inline-flex; align-items: center; gap: .75rem; color: var(--ink); font-size: 1.4rem; font-weight: 750; text-decoration: none; letter-spacing: -.04em; }
+.support-brand img { width: 42px; height: 42px; border-radius: 11px; }
 .navigation { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; align-items: center; }
 .navigation a { display: inline-flex; min-height: 44px; align-items: center; font-size: .95rem; color: var(--ink); text-decoration: none; }
 .navigation a[aria-current="page"] { color: var(--link); text-decoration: underline; font-weight: 650; }

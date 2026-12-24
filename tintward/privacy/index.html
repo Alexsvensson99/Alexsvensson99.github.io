@@ -39,19 +39,44 @@
   </script>
   <link rel="icon" type="image/png" href="/tintward/assets/icon.png">
   <link rel="stylesheet" href="/tintward/assets/styles.css">
+<!-- site-navigation-style -->
+<link rel="stylesheet" href="/css/navigation.css">
+<!-- /site-navigation-style -->
 </head>
 <body>
   <a class="skip" href="#main">Hoppa till innehållet</a>
-  <header class="header">
+  <!-- site-navigation -->
+<header class="site-header" data-site-header>
+  <div class="site-nav-inner">
+    <a class="brand" href="/">
+      <span dir="ltr">Alexander Svensson</span>
+      <small>IT-ledare &amp; utvecklare</small>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="primary-navigation" popovertarget="primary-navigation" data-menu-toggle>
+      <span class="menu-toggle-label">Meny</span>
+      <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Huvudnavigation" data-navigation popover="auto">
+      <a href="/#experience">CV</a>
+      <a href="/apps/" aria-current="location">Appar</a>
+      <a href="/verktyg/">Verktyg</a>
+      <a href="/guider/">Guider</a>
+      <a href="/#projects">Open source</a>
+      <a class="nav-contact" href="/#contact">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<!-- /site-navigation -->
+<div class="header">
     <div class="shell header-inner">
-      <a class="brand" href="/tintward/" aria-label="Tintward support"><img src="/tintward/assets/icon.png" width="42" height="42" alt="">Tintward</a>
-      <nav class="navigation" aria-label="Huvudnavigation">
+      <a class="support-brand" href="/tintward/" aria-label="Tintward support"><img src="/tintward/assets/icon.png" width="42" height="42" alt="">Tintward</a>
+      <nav class="navigation" aria-label="Tintward">
         <a href="/tintward/">Support</a>
         <a href="/tintward/privacy/" aria-current="page">Integritet</a>
         <a class="language" href="/tintward/privacy/en/" hreflang="en" lang="en">English</a>
       </nav>
     </div>
-  </header>
+  </div>
   <main id="main" class="shell" tabindex="-1">
     <div class="policy-heading"><p class="eyebrow">Tintward · Dina uppgifter</p><h1>Integritetspolicy</h1><p class="lead">Ditt färgarbete stannar på enheten. Här beskriver jag vad som sparas, vad du kan dela och hur webbplatsen fungerar.</p><p class="muted">Gäller från 17 oktober 2026 · Tintward 1.0</p></div>
     <div class="policy-layout"><nav class="contents" aria-label="På den här sidan"><p>På den här sidan</p><ol><li><a href="#ansvar">Ansvar och kontakt</a></li><li><a href="#bilder">Bilder och färger</a></li><li><a href="#bibliotek">Bibliotek och återställning</a></li><li><a href="#export">Urklipp, export och delning</a></li><li><a href="#system">Systemtjänster och molnfiler</a></li><li><a href="#radering">Radera och behålla uppgifter</a></li><li><a href="#support">När du kontaktar supporten</a></li><li><a href="#webbplats">Den här webbplatsen</a></li><li><a href="#andringar">Ändringar i policyn</a></li></ol></nav><article class="policy"><section id="ansvar" aria-labelledby="ansvar-title"><h2 id="ansvar-title">Ansvar och kontakt</h2><p>Tintward utvecklas av Alexander Svensson. Du kan kontakta mig om appen, den här policyn eller uppgifter du har skickat till supporten på <a href="mailto:alex@svensson.design">alex@svensson.design</a>.</p><p>Den här policyn beskriver Tintward 1.0 för iPhone och iPad samt denna supportwebbplats. Appen är under utveckling och är ännu inte publicerad på App Store.</p></section>

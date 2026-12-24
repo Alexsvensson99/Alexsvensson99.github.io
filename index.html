@@ -64,33 +64,37 @@
     <script src="js/date-utils.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="/js/analytics.js" defer></script>
+<!-- site-navigation-style -->
+<link rel="stylesheet" href="/css/navigation.css">
+<!-- /site-navigation-style -->
 </head>
 
 <body>
     <a class="skip-link" href="#main-content">Hoppa till innehållet</a>
 
-    <header class="site-header" data-site-header>
-        <div class="shell header-inner">
-            <a class="brand" href="#top" aria-label="Alexander Svensson, gå till sidans början">
-                <span>Alexander Svensson</span>
-                <small>IT-ledare &amp; utvecklare</small>
-            </a>
+    <!-- site-navigation -->
+<header class="site-header" data-site-header>
+  <div class="site-nav-inner">
+    <a class="brand" href="/">
+      <span dir="ltr">Alexander Svensson</span>
+      <small>IT-ledare &amp; utvecklare</small>
+    </a>
+    <button class="menu-toggle" type="button" aria-controls="primary-navigation" popovertarget="primary-navigation" data-menu-toggle>
+      <span class="menu-toggle-label">Meny</span>
+      <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    <nav class="primary-navigation" id="primary-navigation" aria-label="Huvudnavigation" data-navigation popover="auto">
+      <a href="/#experience">CV</a>
+      <a href="/apps/">Appar</a>
+      <a href="/verktyg/">Verktyg</a>
+      <a href="/guider/">Guider</a>
+      <a href="/#projects">Open source</a>
+      <a class="nav-contact" href="/#contact">Kontakt</a>
+    </nav>
+  </div>
+</header>
+<!-- /site-navigation -->
 
-            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" data-menu-toggle>
-                <span class="menu-toggle-label">Meny</span>
-                <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span></span>
-            </button>
-
-            <nav class="primary-navigation" id="primary-navigation" aria-label="Huvudnavigation" data-navigation>
-                <a href="#experience">CV</a>
-                <a href="/apps/">Appar</a>
-                <a href="/verktyg/">Verktyg</a>
-                <a href="#guides">Guider</a>
-                <a href="#projects">Open source</a>
-                <a class="nav-contact" href="#contact">Kontakt</a>
-            </nav>
-        </div>
-    </header>
 
     <main id="main-content">
         <section class="hero" id="top" aria-labelledby="hero-title">

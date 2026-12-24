@@ -1,53 +1,18 @@
 (function () {
     "use strict";
 
-    document.documentElement.classList.add("js");
-
     function forEachNode(nodes, callback) {
         Array.prototype.forEach.call(nodes, callback);
     }
 
     function setupNavigation() {
-        var button = document.querySelector("[data-menu-toggle]");
         var navigation = document.querySelector("[data-navigation]");
-        var links;
+        if (!navigation || !navigation.hidePopover) return;
 
-        if (!button || !navigation) {
-            return;
-        }
-
-        links = navigation.querySelectorAll("a");
-
-        function closeMenu(returnFocus) {
-            button.setAttribute("aria-expanded", "false");
-            navigation.classList.remove("is-open");
-
-            if (returnFocus) {
-                button.focus();
-            }
-        }
-
-        button.addEventListener("click", function () {
-            var shouldOpen = button.getAttribute("aria-expanded") !== "true";
-            button.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
-            navigation.classList.toggle("is-open", shouldOpen);
-        });
-
-        forEachNode(links, function (link) {
-            link.addEventListener("click", function () {
-                closeMenu(false);
-            });
-        });
-
-        document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
-                closeMenu(true);
-            }
-        });
-
-        window.addEventListener("resize", function () {
-            if (window.innerWidth > 860) {
-                closeMenu(false);
+        // Section links on the home page do not reload the document.
+        navigation.addEventListener("click", function (event) {
+            if (event.target.closest("a") && navigation.matches(":popover-open")) {
+                navigation.hidePopover();
             }
         });
     }

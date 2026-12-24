@@ -22,9 +22,6 @@
     --success: #0b6b47;
     --error: #a63232;
     --status-bg: #dff4e9;
-    --header-bg: rgba(255, 255, 255, 0.96);
-    --header-glass: rgba(255, 255, 255, 0.86);
-    --header-line: rgba(16, 35, 63, 0.1);
     --history-bg: rgba(255, 255, 255, 0.52);
     --field-bg: #fbfcfd;
     --field-line: #7c8999;
@@ -60,9 +57,6 @@
         --status-bg: #123b33;
         --error: #ffa8a8;
         --focus: #ffbf47;
-        --header-bg: rgba(12, 21, 35, 0.97);
-        --header-glass: rgba(12, 21, 35, 0.92);
-        --header-line: var(--line);
         --history-bg: var(--surface);
         --field-bg: var(--paper);
         --field-line: #7189a4;
@@ -202,131 +196,6 @@ summary:focus {
 
 .narrow-shell {
     width: min(100% - 2.5rem, 68rem);
-}
-
-.site-header {
-    position: sticky;
-    z-index: 1000;
-    top: 0;
-    color: var(--ink);
-    background: var(--header-bg);
-    border-bottom: 1px solid var(--header-line);
-}
-
-@supports ((-webkit-backdrop-filter: blur(16px)) or (backdrop-filter: blur(16px))) {
-    .site-header {
-        background: var(--header-glass);
-        -webkit-backdrop-filter: blur(16px);
-        backdrop-filter: blur(16px);
-    }
-}
-
-.header-inner {
-    display: flex;
-    min-height: var(--header-height);
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-}
-
-.brand {
-    display: inline-flex;
-    min-width: max-content;
-    flex-direction: column;
-    color: var(--ink);
-    line-height: 1.15;
-    text-decoration: none;
-}
-
-.brand:hover {
-    color: var(--ink);
-}
-
-.brand span {
-    font-size: 1.02rem;
-    font-weight: 800;
-    letter-spacing: -0.015em;
-}
-
-.brand small {
-    margin-top: 0.22rem;
-    color: var(--text-muted);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-}
-
-.primary-navigation {
-    display: flex;
-    align-items: center;
-    gap: 0.25rem;
-}
-
-.primary-navigation a {
-    padding: 0.6rem 0.8rem;
-    color: var(--ink-soft);
-    border-radius: 0.65rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.primary-navigation a:hover {
-    color: var(--ink);
-    background: var(--surface-blue);
-}
-
-.primary-navigation .nav-contact {
-    margin-left: 0.45rem;
-    padding-inline: 1rem;
-    color: var(--on-action);
-    background: var(--ink);
-}
-
-.primary-navigation .nav-contact:hover {
-    color: var(--on-action);
-    background: var(--accent-dark);
-}
-
-.menu-toggle {
-    display: none;
-    min-height: 2.75rem;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.55rem 0.75rem;
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 0.7rem;
-    cursor: pointer;
-}
-
-.menu-toggle-label {
-    font-size: 0.85rem;
-    font-weight: 750;
-}
-
-.menu-toggle-lines {
-    display: grid;
-    width: 1.15rem;
-    gap: 0.32rem;
-}
-
-.menu-toggle-lines span {
-    display: block;
-    height: 2px;
-    background: currentColor;
-    border-radius: 2px;
-    transition: transform 180ms ease;
-}
-
-.menu-toggle[aria-expanded="true"] .menu-toggle-lines span:first-child {
-    transform: translateY(0.16rem) rotate(45deg);
-}
-
-.menu-toggle[aria-expanded="true"] .menu-toggle-lines span:last-child {
-    transform: translateY(-0.16rem) rotate(-45deg);
 }
 
 .hero {
@@ -1091,40 +960,6 @@ h3 {
         --header-height: 4.5rem;
     }
 
-    .header-inner {
-        flex-wrap: wrap;
-        gap: 0;
-    }
-
-    .menu-toggle {
-        display: inline-flex;
-    }
-
-    .primary-navigation {
-        width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.25rem;
-        padding: 0.6rem 0 1rem;
-    }
-
-    html.js .primary-navigation {
-        display: none;
-    }
-
-    html.js .primary-navigation.is-open {
-        display: flex;
-    }
-
-    .primary-navigation a {
-        padding: 0.8rem;
-    }
-
-    .primary-navigation .nav-contact {
-        margin: 0.25rem 0 0;
-        text-align: center;
-    }
-
     .hero-grid,
     .project-card,
     .section-heading,
@@ -1172,10 +1007,6 @@ h3 {
     .shell,
     .narrow-shell {
         width: min(100% - 2rem, 75rem);
-    }
-
-    .brand small {
-        display: none;
     }
 
     .hero-grid {
@@ -1277,7 +1108,6 @@ h3 {
     }
 
     .skip-link,
-    .site-header,
     .hero-actions,
     .project-links,
     .contact-form,

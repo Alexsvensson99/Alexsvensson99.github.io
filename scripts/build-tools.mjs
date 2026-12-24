@@ -1,3 +1,4 @@
+import {navigation, navigationStyle} from './navigation.mjs';
 import {buildToolTracking} from './build-tool-tracking.mjs';
 import {categories, loadTools} from './tool-data.mjs';
 import {loadGuides} from './guide-data.mjs';
@@ -109,13 +110,14 @@ function head(lang, title, description, url, product, schema) {
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${origin}${url}"><meta property="og:image" content="${origin}${image}">
 <meta property="og:image:alt" content="${alt}"><meta property="og:image:width" content="${product.coverWidth}"><meta property="og:image:height" content="${product.coverHeight}">
 <meta name="twitter:image:alt" content="${alt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${origin}${image}">
-<link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/tools.css">
+<link rel="icon" href="/img/favicon.ico"><link rel="stylesheet" href="/css/style.css">${navigationStyle}<link rel="stylesheet" href="/css/tools.css">
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>
 <script src="/js/analytics.js" defer></script>
 </head><body class="tools-page"><a class="skip-link" href="#main">${lang==='sv'?'Hoppa till innehållet':'Skip to content'}</a>
-<header class="tools-header"><div class="shell"><a class="tools-brand" href="/">Svensson<span>.design</span></a><nav aria-label="${lang==='sv'?'Huvudnavigation':'Main navigation'}"><a href="/apps/">${lang==='sv'?'Appar':'Apps (Swedish)'}</a><a href="${route(lang)}">${text[lang].all}</a><a href="/guides/" lang="en">${lang==='sv'?'Guider (engelska)':'Guides'}</a><a href="/#about-tools">${text[lang].about}</a><a class="language-link" href="${alternate}" lang="${text[lang].other}" hreflang="${text[lang].other}">${text[lang].lang}</a></nav></div></header>`;
+${navigation(url,lang)}
+<div class="shell language-row"><a class="language-link" href="${alternate}" lang="${text[lang].other}" hreflang="${text[lang].other}">${text[lang].lang}</a></div>`;
 }
-const foot = lang => `<footer class="tools-footer"><div class="shell"><p>${text[lang].footer}</p><a href="${route(lang)}">${text[lang].all}</a><a href="/">Svensson.design</a><button class="footer-button" type="button" data-consent-settings>${lang==='sv'?'Cookieinställningar':'Cookie settings'}</button></div></footer></body></html>\n`;
+const foot = lang => `<footer class="tools-footer"><div class="shell"><p>${text[lang].footer}</p><a href="${route(lang)}">${text[lang].all}</a><a href="/#about-tools">${text[lang].about}</a>${lang==='sv'?`<a href="/guides/" lang="en">Guides in English</a>`:''}<a href="/">Svensson.design</a><button class="footer-button" type="button" data-consent-settings>${lang==='sv'?'Cookieinställningar':'Cookie settings'}</button></div></footer></body></html>\n`;
 function exportsExample(lang) {
  return `<figure class="shot-art"><div class="export-strip">${['headline','side','subtitle'].map(layout=>`<img src="/tools/assets/shotlattice-export-${layout}.png" alt="${lang==='sv'?'Exempel på exporterad skärmbild':'Exported screenshot example'}: ${layout}" width="1320" height="2868" loading="lazy" decoding="async">`).join('')}</div><figcaption>${text[lang].example}</figcaption></figure>`;
 }
