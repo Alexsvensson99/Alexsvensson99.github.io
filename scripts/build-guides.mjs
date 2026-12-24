@@ -1,3 +1,4 @@
+import {loadTools} from './tool-data.mjs';
 import {loadGuides} from './guide-data.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -7,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://www.svensson.design';
 const published = '2026-09-07';
 const guides = loadGuides(root);
-const products = JSON.parse(fs.readFileSync(path.join(root, 'data/tools.json'), 'utf8'));
+const products = loadTools(root);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const absolute = url => new URL(url, origin).href;
 const route = guide => `/guides/${guide.slug}/`;

@@ -3,30 +3,31 @@
 
     var measurementId = "G-HT5Y0FFG8L";
     var storageKey = "svensson-analytics-consent";
-    var allowedProducts = {
-        brieflattice: true,
-        captionweave: true,
-        bokstavsbrus: true,
-        overlayhearth: true,
-        perfeggtion: true,
-        tintward: true,
-        relayfolio: true,
-        shotlattice: true,
-        tendercairn: true
-    };
-    var gumroadProducts = {
-        brieflattice: "brieflattice",
-        captionweave: "captionweave",
-        overlayhearth: "overlayhearth",
-        relayfolio: "relayfolio",
-        shotlattice: "shotlattice",
-        tendercairn: "tendercairn"
-    };
+    // Generated from the public catalog by scripts/build-tool-tracking.mjs.
+    var toolSlugs = [
+        "bakery-day-planner",
+        "brieflattice",
+        "captionweave",
+        "elective-choice-matcher",
+        "gpx-journey-atlas",
+        "jacket-tile-studio",
+        "offcut-layout-planner",
+        "overlayhearth",
+        "puzzle-reset-lab",
+        "relayfolio",
+        "scene-continuity-check",
+        "seat-renewal-planner",
+        "shotlattice",
+        "stage-changeover-map",
+        "tendercairn",
+        "two-ink-trap-lab"
+    ];
     var appStoreProducts = {
         "6757083326": "bokstavsbrus",
         "6757096463": "perfeggtion",
         "6825929603": "tintward"
     };
+    var appSlugs = Object.keys(appStoreProducts).map(function (id) { return appStoreProducts[id]; });
     var consent = null;
     var pageViewSent = false;
     var demoStarted = false;
@@ -383,8 +384,10 @@
     }
 
     function productFromPath(pathname) {
-        var match = String(pathname || "").match(/^\/(?:tools|verktyg|apps)\/([a-z0-9-]+)\/?$/);
-        return match && allowedProducts[match[1]] ? match[1] : "";
+        var match = String(pathname || "").match(/^\/(tools|verktyg|apps)\/([a-z0-9-]+)\/?$/);
+        if (!match) return "";
+        var slugs = match[1] === "apps" ? appSlugs : toolSlugs;
+        return slugs.indexOf(match[2]) !== -1 ? match[2] : "";
     }
 
     function placementFor(link) {
@@ -419,14 +422,14 @@
             product = productFromPath(url.pathname);
             return product ? { name: "product_click", parameters: { product: product, placement: placement } } : null;
         }
-        if (url.hostname === "itsjustmeal3x.gumroad.com") {
+        if (url.origin === "https://itsjustmeal3x.gumroad.com") {
             var gumroadMatch = url.pathname.match(/^\/l\/([a-z0-9-]+)\/?$/);
-            product = gumroadMatch && gumroadProducts[gumroadMatch[1]];
-            return product ? { name: "outbound_click", parameters: { destination: "gumroad", product: product, placement: placement } } : null;
+            if (!gumroadMatch || toolSlugs.indexOf(gumroadMatch[1]) === -1) return null;
+            return { name: "outbound_click", parameters: { destination: "gumroad", product: gumroadMatch[1], placement: placement } };
         }
-        if (url.hostname === "apps.apple.com") {
+        if (url.origin === "https://apps.apple.com") {
             var appStoreMatch = url.pathname.match(/\/id(\d+)\/?$/);
-            product = appStoreMatch && appStoreProducts[appStoreMatch[1]];
+            product = appStoreMatch && Object.prototype.hasOwnProperty.call(appStoreProducts, appStoreMatch[1]) && appStoreProducts[appStoreMatch[1]];
             return product ? { name: "outbound_click", parameters: { destination: "app_store", product: product, placement: placement } } : null;
         }
         return null;

@@ -4,9 +4,11 @@ import path from "node:path";
 import test from "node:test";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { buildToolTracking } from "../scripts/build-tool-tracking.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const source = fs.readFileSync(path.join(root, "js/analytics.js"), "utf8");
+const products = JSON.parse(fs.readFileSync(path.join(root, "data/tools.json"), "utf8"));
 
 function eventTarget(extra = {}) {
   const listeners = {};
@@ -154,6 +156,75 @@ function link(href, closest = () => null, attributes = {}) {
     getAttribute(name) { return attributes[name] || null; }
   };
 }
+
+function click(h, href) {
+  const anchor = link(href, selector => selector === "a[href]" ? anchor : null);
+  h.document.dispatch("click", { target: anchor });
+}
+
+test("catalog clicks never load analytics or queue events before opt-in or after revocation", () => {
+  const h = harness();
+  delete h.window.__svenssonAnalyticsTestSink;
+  const clickCatalog = () => {
+    for (const { slug, gumroadUrl } of products) {
+      click(h, `/verktyg/${slug}/`);
+      click(h, `/tools/${slug}/`);
+      click(h, gumroadUrl);
+    }
+  };
+  clickCatalog();
+  h.reject.dispatch("click");
+  clickCatalog();
+  assert.equal(h.scripts.length, 0);
+  assert.equal(h.window.dataLayer, undefined);
+  h.accept.dispatch("click");
+  assert.equal(h.scripts.length, 1);
+  const eventNames = () => [...h.window.dataLayer].filter(args => args[0] === "event").map(args => args[1]);
+  assert.deepEqual(eventNames(), ["page_view"]);
+  click(h, products[0].gumroadUrl);
+  h.reject.dispatch("click");
+  clickCatalog();
+  assert.deepEqual(eventNames(), ["page_view", "outbound_click"]);
+});
+
+test("every published tool shares one analytics slug across both languages and Gumroad", () => {
+  const h = harness({ stored: "accepted" });
+  const expected = [];
+  for (const { slug, gumroadUrl } of products) {
+    for (const route of ["tools", "verktyg"]) {
+      click(h, `/${route}/${slug}/?secret=private#hidden`);
+      expected.push({ name: "product_click", parameters: { product: slug, placement: "other" } });
+    }
+    click(h, `${gumroadUrl}?utm_content=private#hidden`);
+    expected.push({ name: "outbound_click", parameters: { destination: "gumroad", product: slug, placement: "other" } });
+    click(h, `/apps/${slug}/`);
+  }
+  assert.deepEqual(JSON.parse(JSON.stringify(h.events.slice(1))), expected);
+});
+
+test("unknown, inherited, wrong-section and imitation destinations are ignored", () => {
+  const h = harness({ stored: "accepted" });
+  for (const slug of ["constructor", "__proto__", "toString", "unpublished-tool", "bokstavsbrus"]) {
+    click(h, `/tools/${slug}/`);
+    click(h, `/verktyg/${slug}/`);
+    click(h, `https://itsjustmeal3x.gumroad.com/l/${slug}`);
+  }
+  click(h, "/apps/constructor/");
+  click(h, "http://itsjustmeal3x.gumroad.com/l/shotlattice");
+  click(h, "https://itsjustmeal3x.gumroad.com.example.org/l/shotlattice");
+  click(h, "https://itsjustmeal3x.gumroad.com:444/l/shotlattice");
+  assert.deepEqual(h.events.map(e => e.name), ["page_view"]);
+});
+
+test("tracking generation rejects duplicate, unsafe or mismatched destinations before writing", () => {
+  const make = slug => ({ slug, gumroadUrl: `https://itsjustmeal3x.gumroad.com/l/${slug}` });
+  const item = make("sample-tool");
+  assert.throws(() => buildToolTracking(null, [item, item]), /duplicate tool/);
+  for (const invalid of [make("constructor"), make("__proto__"), make("wrong/slug"),
+    { ...item, gumroadUrl: products[0].gumroadUrl }]) {
+    assert.throws(() => buildToolTracking(null, [invalid]), /Invalid tool/);
+  }
+});
 
 test("click classification uses bounded products, destinations, and placements", () => {
   const h = harness({ stored: "rejected", href: "https://www.svensson.design/tools/shotlattice/" });

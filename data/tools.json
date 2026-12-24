@@ -1,9 +1,763 @@
 [
   {
+    "id": "muUNUE-lDD_BAzocdl_VVw==",
+    "slug": "two-ink-trap-lab",
+    "name": "Two Ink Trap Lab",
+    "category": "print",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:35.000Z",
+    "price": 8,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/two-ink-trap-lab",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "thumbnail": "/tools/assets/thumbnails/two-ink-trap-lab-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/two-ink-trap-lab-720.webp",
+    "cover": "/tools/assets/two-ink-trap-lab-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Passning och överlapp i tvåfärgstryck – Two Ink Trap Lab",
+      "description": "Prova olika överlapp med två PNG-masker. Se var papperet lyser igenom om färgerna hamnar ur pass och spara en provbild med mätvärden.",
+      "short": "Testa hur mycket två tryckfärger behöver överlappa för att undvika glipor vid felpassning.",
+      "headline": "Hitta gliporna före tryck.",
+      "intro": "Flytta den ena tryckplåten några pixlar i förhandsvisningen. Prova sedan att låta den ena färgen breda ut sig under den andra och se vilka glipor som finns kvar.",
+      "audience": "För dig som förbereder illustrationer eller affischer för tryck med två färger.",
+      "benefits": [
+        "Se var färgerna går isär när plåtarna förskjuts.",
+        "Jämför kanterna före och efter att du ökat överlappet.",
+        "Granska små glipor på en separat karta."
+      ],
+      "steps": [
+        "Öppna två lika stora PNG-masker, en per färg.",
+        "Ange förskjutning och överlapp i pixlar.",
+        "Granska provbilden och spara resultatet som en ZIP-fil."
+      ],
+      "included": [
+        "Export av färgmasker i PNG-format",
+        "Provbild och karta över glipor",
+        "Mätvärden i CSV-format"
+      ],
+      "limits": [
+        "Simuleringen bygger på pixlar. Gör ett provtryck för att kontrollera passningen i pressen och hur färgerna beter sig på papperet."
+      ],
+      "alt": "En tukan i mörkblått och orange bredvid reglagen för förskjutning och överlapp."
+    },
+    "en": {
+      "title": "Two-colour print registration proofs – Two Ink Trap Lab",
+      "description": "Test a spread on two PNG ink masks. See where paper shows through when the plates shift and export a proof, a gap map and CSV measurements.",
+      "short": "Shift two ink plates and test how much overlap closes the gaps in a print.",
+      "headline": "Spot gaps before you print.",
+      "intro": "Move one plate a few pixels in the preview. Then spread one ink under the other and see which gaps remain along the edges.",
+      "audience": "For illustrators and printmakers preparing two-colour artwork or posters.",
+      "benefits": [
+        "See where the inks pull apart when a plate shifts.",
+        "Compare edge coverage before and after applying a spread.",
+        "Inspect small gaps on a separate map."
+      ],
+      "steps": [
+        "Load two PNG masks with the same dimensions, one per ink.",
+        "Set the plate shift and spread in pixels.",
+        "Review the proof and save the results as a ZIP file."
+      ],
+      "included": [
+        "PNG mask export",
+        "Proof and gap map",
+        "Measurements in CSV format"
+      ],
+      "limits": [
+        "The simulation works in pixels. Run a physical proof to check press registration and how the inks behave on paper."
+      ],
+      "alt": "A navy and orange toucan beside controls for plate shift and ink spread."
+    }
+  },
+  {
+    "id": "mUIoCANaHYJsKSyXlAbkdQ==",
+    "slug": "gpx-journey-atlas",
+    "name": "GPX Journey Atlas",
+    "category": "print",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:35.000Z",
+    "price": 9,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/gpx-journey-atlas",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "thumbnail": "/tools/assets/thumbnails/gpx-journey-atlas-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/gpx-journey-atlas-720.webp",
+    "cover": "/tools/assets/gpx-journey-atlas-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Gör en affisch av dina GPX-spår – GPX Journey Atlas",
+      "description": "Samla upp till åtta GPX-filer på en affisch med höjdprofiler. Behåll avbrotten mellan etapperna och spara motivet som SVG eller PNG.",
+      "short": "Gör en affisch av flera GPX-spår med en egen höjdprofil för varje etapp.",
+      "headline": "Samla hela vandringen på en affisch.",
+      "intro": "Lägg in ett GPX-spår för varje etapp. Tog du färjan mellan två öar? Lämna ett avbrott mellan spåren så slipper du räkna färjeresan som vandrad sträcka.",
+      "audience": "För dig som har spelat in en tur i flera delar och vill skriva ut ett minne av resan.",
+      "benefits": [
+        "Visa flera dagars färd på samma affisch.",
+        "Jämför stigningarna längs varje etapp i separata höjdprofiler.",
+        "Håll isär spåren där inspelningen gjorde uppehåll."
+      ],
+      "steps": [
+        "Lägg till GPX-filerna för resan.",
+        "Kontrollera etappernas ordning och granska höjdprofilerna.",
+        "Spara affischen och ladda ned en sammanställning per etapp."
+      ],
+      "included": [
+        "SVG-export i A3-format",
+        "PNG-bild på 2 480 × 3 508 pixlar",
+        "Sammanställning per etapp i CSV-format"
+      ],
+      "limits": [
+        "Högst åtta GPX-filer och totalt 30 000 punkter.",
+        "Avstånden är ungefärliga. Affischen är avsedd för utskrift. Använd ett separat verktyg för navigering."
+      ],
+      "alt": "Affischen The Long Islands med fyra färgkodade spår och motsvarande höjdprofiler."
+    },
+    "en": {
+      "title": "Make a trail poster from GPX tracks – GPX Journey Atlas",
+      "description": "Turn up to eight GPX files into a trail poster with elevation profiles. Keep gaps between stages and export an A3 SVG or a high-resolution PNG.",
+      "short": "Turn separate GPX tracks into one trail poster with an elevation profile for each stage.",
+      "headline": "Put the whole hike on one poster.",
+      "intro": "Add a GPX track for each stage. Took a ferry between islands? Leave a gap between the two tracks to keep the crossing out of your hiking distance.",
+      "audience": "For walkers and hikers who recorded a trip in sections and want a print to remember it by.",
+      "benefits": [
+        "Show several days on the trail in a single print.",
+        "Compare climbs using a separate elevation profile for each stage.",
+        "Keep breaks between recordings visible on the route."
+      ],
+      "steps": [
+        "Add the GPX files from your trip.",
+        "Check the stage order and review the elevation profiles.",
+        "Save the poster and download the totals for each stage."
+      ],
+      "included": [
+        "A3 SVG export",
+        "2,480 × 3,508 pixel PNG",
+        "Stage totals in CSV format"
+      ],
+      "limits": [
+        "Up to eight GPX files and 30,000 points in total.",
+        "Distances are approximate. The poster is designed for print. Use a separate tool for navigation."
+      ],
+      "alt": "The Long Islands poster with four colour-coded tracks and their elevation profiles."
+    }
+  },
+  {
+    "id": "xWGOnSiOdzywuzL-Hu2HyA==",
+    "slug": "jacket-tile-studio",
+    "name": "Jacket Tile Studio",
+    "category": "print",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:36.000Z",
+    "price": 11,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/jacket-tile-studio",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "thumbnail": "/tools/assets/thumbnails/jacket-tile-studio-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/jacket-tile-studio-720.webp",
+    "cover": "/tools/assets/jacket-tile-studio-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Skriv ut ett skyddsomslag till en bok – Jacket Tile Studio",
+      "description": "Utgå från bokens mått och fördela skyddsomslaget över flera A4- eller Letter-ark. Flytta pappersskarvarna bort från ryggen och viklinjerna.",
+      "short": "Dela upp ett bokomslag på flera ark och flytta skarvarna bort från rygg och veck.",
+      "headline": "Flytta skarven från bokryggen.",
+      "intro": "Ett skyddsomslag med invikta flikar är ofta bredare än skrivarens papper. Se hur omslaget fördelas över arken och flytta skarvarna innan du skriver ut.",
+      "audience": "För bokbindare och dig som vill göra ett nytt skyddsomslag med en vanlig skrivare.",
+      "benefits": [
+        "Anpassa fram- och baksida, rygg och flikar efter bokens mått.",
+        "Se om en skarv hamnar där papperet ska vikas.",
+        "Planera hur arken ska sitta ihop runt boken."
+      ],
+      "steps": [
+        "Mät boken och ange hur breda flikarna ska vara.",
+        "Välj A4 eller US Letter och kontrollera skarvarna i förhandsvisningen.",
+        "Skriv ut arken, kontrollmät och följ monteringsanvisningarna."
+      ],
+      "included": [
+        "Export av hela omslaget som SVG",
+        "ZIP-fil med separata utskriftsark och monteringsanvisningar"
+      ],
+      "limits": [
+        "Omslaget delas bara upp i sidled på stående A4- eller US Letter-ark.",
+        "Mät kalibreringslinjen på utskriften innan du skär till papperet."
+      ],
+      "alt": "Skyddsomslaget till Night Ferry med flikar, rygg och en markerad skarv nära en viklinje."
+    },
+    "en": {
+      "title": "Printable book dust jackets – Jacket Tile Studio",
+      "description": "Lay out a dust jacket from your book measurements, split it across A4 or US Letter sheets and move paper joins clear of the spine and folds.",
+      "short": "Print a book jacket across several sheets with the joins clear of the spine and folds.",
+      "headline": "Keep paper joins off the spine.",
+      "intro": "A dust jacket with flaps can easily outgrow your printer paper. Preview the jacket across several sheets and move the joins before you print.",
+      "audience": "For bookbinders and anyone making a replacement dust jacket on a home printer.",
+      "benefits": [
+        "Size the front, back, spine and flaps to fit your book.",
+        "Spot joins that would land on a fold.",
+        "Plan how the printed sheets fit together around the book."
+      ],
+      "steps": [
+        "Measure the book and set the flap widths.",
+        "Choose A4 or US Letter and check the joins in the preview.",
+        "Print the sheets, check the scale and follow the assembly instructions."
+      ],
+      "included": [
+        "Full jacket SVG export",
+        "ZIP export with individual print sheets and assembly instructions"
+      ],
+      "limits": [
+        "The jacket splits horizontally across portrait A4 or US Letter sheets only.",
+        "Measure the printed calibration line before cutting."
+      ],
+      "alt": "The Night Ferry dust jacket with flaps, spine and a highlighted join near a fold."
+    }
+  },
+  {
+    "id": "J09lcm1lovPQjlAfSwqkhA==",
+    "slug": "offcut-layout-planner",
+    "name": "Offcut Layout Planner",
+    "category": "print",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:38.000Z",
+    "price": 9,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/offcut-layout-planner",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "thumbnail": "/tools/assets/thumbnails/offcut-layout-planner-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/offcut-layout-planner-720.webp",
+    "cover": "/tools/assets/offcut-layout-planner-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Kaplista med sparade restbitar – Offcut Layout Planner",
+      "description": "Jämför kaplistan med sparade restbitar och nya längder. Ta hänsyn till sågspår och skadade partier och skriv ut en plan med kapmått.",
+      "short": "Se vilka restbitar som räcker till kaplistan innan du tar en ny längd.",
+      "headline": "Hitta restbitarna som räcker.",
+      "intro": "Kan de sparade bitarna bli nästa omgång lister? Jämför dem med kaplistan och se hur många nya längder som behövs när sågspår och skador räknas in.",
+      "audience": "För dig som kapar lister, reglar eller andra raka längder och vill använda det som finns i verkstaden.",
+      "benefits": [
+        "Jämför materialåtgången med och utan sparade restbitar.",
+        "Ta höjd för sågspårets bredd och markera partier som inte går att använda.",
+        "Håll reda på vilka bitar som kan sparas till nästa jobb."
+      ],
+      "steps": [
+        "Ange önskade kapmått, standardlängd och sågspårets bredd.",
+        "Lägg in restbitar och markera skadade partier.",
+        "Jämför kapplanerna, skriv ut kapmåtten och spara listan över rester."
+      ],
+      "included": [
+        "CSV-rapporter över kapningar och restbitar",
+        "Utskrift som visar var varje längd ska kapas",
+        "Lista över restbitar att använda i nästa projekt"
+      ],
+      "limits": [
+        "För kapning i en dimension. Varje projekt använder en materialprofil, en måttenhet och en standardlängd."
+      ],
+      "alt": "Kapplan för valnötslister med färgade delar, sparbara rester och ett skrafferat parti som ska undvikas."
+    },
+    "en": {
+      "title": "Cut lists with saved offcuts – Offcut Layout Planner",
+      "description": "Compare a cut list with saved offcuts and fresh stock. Allow for blade width and damaged sections, print cut positions and keep a list of usable leftovers.",
+      "short": "Check which saved offcuts fit your cut list before you reach for fresh stock.",
+      "headline": "Find the offcuts that fit.",
+      "intro": "Can the pieces on the rack become your next set of rails? Check them against the cut list to see how much fresh stock you need after allowing for kerf and damage.",
+      "audience": "For makers cutting trim, rails or other straight lengths who want to use what is already in the workshop.",
+      "benefits": [
+        "Compare stock needs with and without saved offcuts.",
+        "Allow for the saw kerf and mark sections to avoid.",
+        "Keep track of pieces worth saving for the next job."
+      ],
+      "steps": [
+        "Enter the required lengths, standard stock length and cut width.",
+        "Add saved offcuts and mark damaged sections.",
+        "Compare layouts, print the cut positions and save the remaining inventory."
+      ],
+      "included": [
+        "CSV reports for cuts and remainders",
+        "Printable cut positions",
+        "Offcut inventory to reuse on the next project"
+      ],
+      "limits": [
+        "For one-dimensional cuts. Each project uses one material profile, one unit and one standard stock length."
+      ],
+      "alt": "A cutting plan for walnut rails with colour-coded parts, reusable pieces and a hatched section to avoid."
+    }
+  },
+  {
+    "id": "NsJ99z8dZhyecLv7KkfAKg==",
+    "slug": "bakery-day-planner",
+    "name": "Bakery Day Planner",
+    "category": "planning",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:38.000Z",
+    "price": 12,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/bakery-day-planner",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "thumbnail": "/tools/assets/thumbnails/bakery-day-planner-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/bakery-day-planner-720.webp",
+    "cover": "/tools/assets/bakery-day-planner-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Bakschema för beställningar – Bakery Day Planner",
+      "description": "Planera arbetstid och ugnstid bakåt från kundernas hämtningstider. Räkna om dagens återstående moment om baket blir försenat.",
+      "short": "Planera baket efter hämtningstiderna och räkna om schemat om du kommer igång sent.",
+      "headline": "Se vilka beställningar du hinner baka.",
+      "intro": "En kund kommer klockan nio och nästa en halvtimme senare. Räkna bakåt för att se när du behöver börja och vad som riskerar att bli försenat om du startar sent.",
+      "audience": "För dig som bakar på beställning och själv sköter dagens arbete vid bakbord och ugn.",
+      "benefits": [
+        "Hitta en starttid utifrån när kunderna hämtar.",
+        "Se när du behöver arbeta för hand och när ugnarna är upptagna.",
+        "Räkna om det som återstår efter en försening."
+      ],
+      "steps": [
+        "Ange dagens beställningar, arbetsmoment och hämtningstider.",
+        "Välj hur många ugnar du har och granska tidslinjen.",
+        "Justera planen vid behov och skriv ut dagens checklista."
+      ],
+      "included": [
+        "Schema i CSV-format",
+        "Lokal ICS-fil med schemat vid exporttillfället",
+        "Checklista för utskrift"
+      ],
+      "limits": [
+        "En arbetsdag, en person, en till tre ugnar och högst tolv beställningar."
+      ],
+      "alt": "Ett schema för tre beställningar med färgade tidsblock för arbete vid bakbordet och i två ugnar."
+    },
+    "en": {
+      "title": "Bakery pickup and oven schedule – Bakery Day Planner",
+      "description": "Plan hands-on work and oven time backwards from customer pickups. Recalculate the remaining stages after a delay and print a checklist for the day.",
+      "short": "Work backwards from bakery pickups and recalculate the schedule after a late start.",
+      "headline": "See which orders can be ready on time.",
+      "intro": "One customer arrives at nine and another half an hour later. Work backwards to find your start time and see which orders might run late if the morning slips.",
+      "audience": "For bakers who handle the day’s prep and baking on their own.",
+      "benefits": [
+        "Find a start time that accounts for customer pickups.",
+        "See when your hands are busy and when each oven is in use.",
+        "Recalculate the stages still to come after a delay."
+      ],
+      "steps": [
+        "Enter the day’s orders, work stages and pickup times.",
+        "Set the number of ovens and review the timeline.",
+        "Adjust the plan as needed and print the day’s checklist."
+      ],
+      "included": [
+        "Schedule export in CSV format",
+        "Local ICS calendar snapshot at the time of export",
+        "Printable checklist"
+      ],
+      "limits": [
+        "One work date, one person, one to three ovens and up to 12 orders."
+      ],
+      "alt": "A three-order schedule with colour-coded time blocks for hands-on work and two ovens."
+    }
+  },
+  {
+    "id": "FTL_eI3Hs39W8ju7hx6Vpg==",
+    "slug": "seat-renewal-planner",
+    "name": "Seat Renewal Planner",
+    "category": "planning",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:38.000Z",
+    "price": 12,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/seat-renewal-planner",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "thumbnail": "/tools/assets/thumbnails/seat-renewal-planner-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/seat-renewal-planner-720.webp",
+    "cover": "/tools/assets/seat-renewal-planner-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Planera licensförnyelser – Seat Renewal Planner",
+      "description": "Se hur licenspaket påverkar kostnaden när abonnemang förnyas. Planera in en genomgång med ansvarig före sista uppsägningsdag.",
+      "short": "Räkna på när en extra användare kräver ett helt nytt licenspaket inför förnyelsen.",
+      "headline": "Se när en plats till höjer priset.",
+      "intro": "När licenser säljs i paket kan en enda reservplats påverka kostnaden för hela nästa period. Jämför olika antal platser innan avtalet förnyas.",
+      "audience": "För dig som följer upp teamets abonnemang på programvara tillsammans med de avtalsansvariga.",
+      "benefits": [
+        "Hitta gränsen där nästa licenspaket behövs.",
+        "Jämför dagens kostnad med priset för ett annat antal platser.",
+        "Planera varje genomgång före sista uppsägningsdag."
+      ],
+      "steps": [
+        "Ange abonnemang, paketstorlekar, priser och datum.",
+        "Prova olika antal använda och reserverade platser.",
+        "Gå igenom skillnaden i kostnad och exportera datumen till kalendern."
+      ],
+      "included": [
+        "Åtgärdslista i CSV-format",
+        "Kalenderfil i ICS-format",
+        "Beslutsunderlag för utskrift"
+      ],
+      "limits": [
+        "Högst 250 abonnemang och en valuta per projekt.",
+        "Du fyller själv i priser och antal platser."
+      ],
+      "alt": "Staplar jämför betalda, planerade och debiterade platser bredvid en lista över kommande förnyelser."
+    },
+    "en": {
+      "title": "Subscription seat costs – Seat Renewal Planner",
+      "description": "Compare renewal costs for subscriptions sold in seat packs. See when an extra seat changes the bill and schedule owner reviews before notice deadlines.",
+      "short": "See when one extra seat triggers a whole new pack at renewal.",
+      "headline": "Find the seat that changes the bill.",
+      "intro": "When seats come in packs, a single seat held in reserve can raise the cost of the next term. Compare seat counts before the subscription renews.",
+      "audience": "For people managing software subscriptions who need to review renewals with each account owner.",
+      "benefits": [
+        "Find the point where another paid pack is required.",
+        "Compare today’s cost with the price for a different seat count.",
+        "Schedule each owner review ahead of the notice deadline."
+      ],
+      "steps": [
+        "Enter subscriptions, pack sizes, prices and dates.",
+        "Try different numbers of assigned and reserved seats.",
+        "Review the cost difference and export the dates to your calendar."
+      ],
+      "included": [
+        "Action list in CSV format",
+        "ICS calendar file",
+        "Printable decision brief"
+      ],
+      "limits": [
+        "Up to 250 subscriptions and one currency per project.",
+        "You enter prices and seat counts manually."
+      ],
+      "alt": "Bars compare paid, planned and billed seat counts beside a queue of upcoming renewals."
+    }
+  },
+  {
+    "id": "k7UdNhuPDu9Ksy4eHsc31g==",
+    "slug": "elective-choice-matcher",
+    "name": "Elective Choice Matcher",
+    "category": "planning",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:37.000Z",
+    "price": 15,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/elective-choice-matcher",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "thumbnail": "/tools/assets/thumbnails/elective-choice-matcher-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/elective-choice-matcher-720.webp",
+    "cover": "/tools/assets/elective-choice-matcher-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Fördela platser efter önskemål – Elective Choice Matcher",
+      "description": "Matcha anonyma, rangordnade val med lediga platser. Granska väntelistor och se vilka deltagare som berörs om du ändrar fördelningen.",
+      "short": "Fördela platser efter deltagarnas önskemål och se vem som påverkas av ett byte.",
+      "headline": "Se vem som får plats och vem som får vänta.",
+      "intro": "En populär aktivitet är full. Prova vad som händer om du ändrar antalet platser och granska vilka deltagare som skulle få en annan placering.",
+      "audience": "För dig som fördelar platser på en temadag, i föreningen eller på valbara kurser.",
+      "benefits": [
+        "Utgå från deltagarnas rangordnade val utan att ange namn.",
+        "Se vilka aktiviteter som är fulla och vilka som har kö.",
+        "Granska ett förslag innan du lämnar listorna till ledarna."
+      ],
+      "steps": [
+        "Ange aktiviteter och hur många platser varje pass har.",
+        "Lägg in anonyma önskemål i prioritetsordning.",
+        "Granska fördelningen och väntelistorna. Exportera deltagarlistorna till ledarna."
+      ],
+      "included": [
+        "Placeringar i CSV-format",
+        "Väntelistor och granskningslogg",
+        "ZIP-export med deltagarlistor för ledarna"
+      ],
+      "limits": [
+        "En fördelningsomgång med högst 24 pass och 250 anmälningar.",
+        "En person behöver granska förslaget innan platserna fastställs."
+      ],
+      "alt": "Fyra aktiviteter med antal platser och en väntelista för det fullbokade keramikpasset."
+    },
+    "en": {
+      "title": "Allocate activity places – Elective Choice Matcher",
+      "description": "Match anonymous ranked choices to activities with limited places. Review waitlists and see whose assignment would change before you make a decision.",
+      "short": "Match ranked choices to activity places and check who would move if you made a change.",
+      "headline": "See who gets a place and who waits.",
+      "intro": "A popular session is full. Try changing its capacity and check which participants would move to a different activity.",
+      "audience": "For organisers assigning places in school electives, club activities or workshops with limited capacity.",
+      "benefits": [
+        "Work from ranked choices without entering names.",
+        "See which activities are full and where a queue has formed.",
+        "Review proposed changes before handing lists to session leaders."
+      ],
+      "steps": [
+        "Add activities and set a capacity for each session.",
+        "Enter anonymous requests in order of preference.",
+        "Review placements and waitlists, then export the host rosters."
+      ],
+      "included": [
+        "Placement export in CSV format",
+        "Waitlists and review log",
+        "ZIP export of host rosters"
+      ],
+      "limits": [
+        "One round with up to 24 sessions and 250 requests.",
+        "An organiser needs to review the proposed assignments before confirming places."
+      ],
+      "alt": "Four activities with seat counts and a waitlist for the full ceramics session."
+    }
+  },
+  {
+    "id": "0ig1U3DHEowGjIqFYImIxw==",
+    "slug": "stage-changeover-map",
+    "name": "Stage Changeover Map",
+    "category": "production",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:37.000Z",
+    "price": 9,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/stage-changeover-map",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "thumbnail": "/tools/assets/thumbnails/stage-changeover-map-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/stage-changeover-map-720.webp",
+    "cover": "/tools/assets/stage-changeover-map-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Scenritningar och kanalbyten – Stage Changeover Map",
+      "description": "Jämför två scenritningar kanal för kanal. Se vilka ljudkällor som byts ut, vad som flyttas och vad som kan stå kvar till nästa akt.",
+      "short": "Jämför två scenritningar och se vilka ljudkanaler som behöver ändras inför nästa akt.",
+      "headline": "Planera bytet mellan två akter.",
+      "intro": "Kan basen ligga kvar på samma kanal när nästa band går på? Jämför båda akternas scenritningar och ge teknikerna en lista över vad som behöver ändras.",
+      "audience": "För ljudtekniker och scenpersonal som delar scen och ljudsystem mellan två akter.",
+      "benefits": [
+        "Se vilka ljudkällor som kan ligga kvar på samma kanal.",
+        "Skilj en flytt på scenen från ett byte av ljudkälla.",
+        "Samla ändringarna i anteckningar till scenpersonalen."
+      ],
+      "steps": [
+        "Ange hur många kanaler som finns på plats.",
+        "Placera ut ljudkällorna för båda akterna och koppla dem till kanaler.",
+        "Gå igenom skillnaderna kanal för kanal och exportera underlaget."
+      ],
+      "included": [
+        "Två scenritningar i SVG-format",
+        "Två CSV-filer",
+        "Anteckningar för scenbytet"
+      ],
+      "limits": [
+        "Två akter och mellan 2 och 64 kanaler i lokalens ljudsystem.",
+        "Ritningarna visar relativa positioner. Kontrollera placeringen på scenen med teknikerna."
+      ],
+      "alt": "Scenritning med färgkodade instrument och en lista över fyra kanaler som behöver granskas."
+    },
+    "en": {
+      "title": "Stage plots and channel changes – Stage Changeover Map",
+      "description": "Compare stage plots for two acts channel by channel. See which sources change, which positions move and what can stay in place for the next set.",
+      "short": "Compare two stage plots and see which channels need attention before the next act.",
+      "headline": "Plan the changeover between acts.",
+      "intro": "Can the bass stay on the same channel for the next band? Compare both stage plots and give the crew a list of changes to make between sets.",
+      "audience": "For sound engineers and stage crews working with two acts on the same house system.",
+      "benefits": [
+        "See which sources can keep their channels.",
+        "Check whether a source moves or a different source takes its channel.",
+        "Collect the changes in notes for the crew."
+      ],
+      "steps": [
+        "Set the number of available house channels.",
+        "Place the sources for both acts and assign their channels.",
+        "Review the differences channel by channel and export the plots and notes."
+      ],
+      "included": [
+        "Two stage plots in SVG format",
+        "Two CSV files",
+        "Crew notes for the changeover"
+      ],
+      "limits": [
+        "Two acts and 2 to 64 house channels.",
+        "Plot positions are relative. Check the placement on stage with the crew."
+      ],
+      "alt": "A stage plot with colour-coded instruments and a list of four channels to review."
+    }
+  },
+  {
+    "id": "QGjnU9ZdEc56kmbx8wPpAQ==",
+    "slug": "scene-continuity-check",
+    "name": "Scene Continuity Check",
+    "category": "production",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:37.000Z",
+    "price": 12,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/scene-continuity-check",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "thumbnail": "/tools/assets/thumbnails/scene-continuity-check-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/scene-continuity-check-720.webp",
+    "cover": "/tools/assets/scene-continuity-check-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Kontinuitet i filmproduktion – Scene Continuity Check",
+      "description": "Jämför rekvisita och kläder i berättelsens ordning. Gör en lista över kompletterande tagningar i inspelningsordning med valfria referensbilder.",
+      "short": "Följ rekvisita och kostym mellan scener och planera vilka tagningar som behöver kompletteras.",
+      "headline": "Upptäck när detaljerna ändras mellan klippen.",
+      "intro": "Väskan står öppen i en scen och är plötsligt stängd i nästa. Följ den genom berättelsen även när scenerna spelas in i en annan ordning.",
+      "audience": "För dig som ansvarar för kontinuiteten på en filminspelning och behöver samordna kostym och rekvisita.",
+      "benefits": [
+        "Jämför hur samma föremål eller plagg ser ut i olika scener.",
+        "Lägg till referensbilder för detaljer som är svåra att beskriva.",
+        "Ordna kompletterande tagningar efter inspelningsplanen."
+      ],
+      "steps": [
+        "Lägg in scenerna och de detaljer du vill följa.",
+        "Anteckna vad du ser och jämför scenerna i berättelsens ordning.",
+        "Välj vad som behöver kompletteras och skriv ut listan i inspelningsordning."
+      ],
+      "included": [
+        "Export av listan i CSV-format",
+        "Utskriftsunderlag för kompletterande tagningar med valfria referensbilder"
+      ],
+      "limits": [
+        "Högst 60 scener och totalt 24 föremål eller plagg.",
+        "Filmteamet registrerar och jämför observationerna manuellt."
+      ],
+      "alt": "Två referensbilder visar samma väska öppen i en scen och stängd i nästa."
+    },
+    "en": {
+      "title": "Prop and wardrobe continuity – Scene Continuity Check",
+      "description": "Compare props and wardrobe in story order, then prepare a pickup sheet in shooting order with optional reference photos for the crew.",
+      "short": "Track props and wardrobe across cuts and turn mismatches into a pickup sheet.",
+      "headline": "Catch details that change between cuts.",
+      "intro": "A case is open in one scene and suddenly latched in the next. Trace it through the story even when the crew shoots the scenes out of sequence.",
+      "audience": "For script supervisors and film crews tracking props and wardrobe on set.",
+      "benefits": [
+        "Compare the same prop or garment across scenes.",
+        "Add reference photos for details that are hard to describe.",
+        "Group pickups in the order the crew will shoot them."
+      ],
+      "steps": [
+        "Add the scenes and the items you want to track.",
+        "Record what you see and compare the scenes in story order.",
+        "Choose what needs a pickup and print the sheet in shooting order."
+      ],
+      "included": [
+        "CSV sheet export",
+        "Printable pickup sheets with optional reference photos"
+      ],
+      "limits": [
+        "Up to 60 scenes and 24 items in total.",
+        "The crew records and compares observations manually."
+      ],
+      "alt": "Two reference photos show the same case open in one scene and latched in the next."
+    }
+  },
+  {
+    "id": "cY6BiukBkbe6l163doF0EA==",
+    "slug": "puzzle-reset-lab",
+    "name": "Puzzle Reset Lab",
+    "category": "production",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:36.000Z",
+    "price": 13,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/puzzle-reset-lab",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "thumbnail": "/tools/assets/thumbnails/puzzle-reset-lab-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/puzzle-reset-lab-720.webp",
+    "cover": "/tools/assets/puzzle-reset-lab-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Återställ ditt escape room – Puzzle Reset Lab",
+      "description": "Koppla ihop ledtrådarna i ett escape room, se vilka saknade föremål som stoppar spelet och skriv ut en checklista inför nästa grupp.",
+      "short": "Se vilka saknade föremål som hindrar nästa grupp från att lösa ditt escape room.",
+      "headline": "Kontrollera att det går att lösa rummet.",
+      "intro": "En nyckel saknas efter förra gruppen. Vilka pussel går fortfarande att lösa? Följ vägen från första ledtråden till sista låset och se var det tar stopp.",
+      "audience": "För spelledare och konstruktörer som återställer ett escape room mellan grupper.",
+      "benefits": [
+        "Visa vilka ledtrådar som krävs för att gå vidare.",
+        "Se om ett saknat föremål blockerar vägen till målet.",
+        "Ge nästa spelledare en utskriven lista att gå igenom."
+      ],
+      "steps": [
+        "Lägg upp ledtrådar och föremål som kort.",
+        "Koppla ihop korten och markera vad som saknas.",
+        "Kontrollera vägen till målet och skriv ut återställningslistan."
+      ],
+      "included": [
+        "Separata CSV-filer för upplägg och logg",
+        "Översikt i HTML-format",
+        "Checklista för utskrift"
+      ],
+      "limits": [
+        "Ett rum med högst 48 återanvändbara kort.",
+        "Modellen tar inte hänsyn till tidtagare, elektronik eller nycklar som förbrukas när de används."
+      ],
+      "alt": "En karta över ledtrådarna i The Meridian Post visar hur en saknad klocknyckel blockerar vägen till målet."
+    },
+    "en": {
+      "title": "Escape room reset checklist – Puzzle Reset Lab",
+      "description": "Map the clues in an escape room, check which missing props stop players reaching the finish and print a reset sheet for the next group.",
+      "short": "Find the missing props that would stop the next group from finishing your escape room.",
+      "headline": "Check that players can still finish.",
+      "intro": "A key went missing during the last game. Which puzzles can players still solve? Follow the path from the opening clue to the final lock to see where they would get stuck.",
+      "audience": "For game hosts and designers who reset an escape room between groups.",
+      "benefits": [
+        "See which clues players need before they can move on.",
+        "Check whether a missing prop blocks the path to the finish.",
+        "Give the next host a printed list to work through."
+      ],
+      "steps": [
+        "Add a card for each clue or prop.",
+        "Link the cards and mark what is missing.",
+        "Check the route to the finish and print the reset sheet."
+      ],
+      "included": [
+        "Separate layout and log CSV exports",
+        "HTML review",
+        "Printable reset sheet"
+      ],
+      "limits": [
+        "One room with up to 48 reusable cards.",
+        "The model does not cover timers, electronics or keys that are used up during play."
+      ],
+      "alt": "A clue map for The Meridian Post shows how a missing clock key blocks the finish."
+    }
+  },
+  {
+    "id": "Yf7jJJaR7CfTl63HFaz9bw==",
     "slug": "shotlattice",
     "name": "ShotLattice",
+    "category": "mac",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:41.000Z",
     "price": 29,
+    "currency": "USD",
     "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/shotlattice",
+    "compatibility": "mac-chrome-safari",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "refundDays": 30,
+    "thumbnail": "/tools/assets/thumbnails/shotlattice-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/shotlattice-720.webp",
+    "cover": "/tools/assets/shotlattice-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
     "sv": {
       "title": "App Store-skärmbilder för Mac – ShotLattice",
       "description": "Bygg konsekventa appbildpaket lokalt från dina bilder och din butikstext. Granska språk och format innan du exporterar en ZIP.",
@@ -43,7 +797,9 @@
           "q": "Varför kan jag inte exportera?",
           "a": "Varje vald kombination behöver komplett copy som ryms i layouten. Rätta den rapporterade texten eller layouten och försök igen."
         }
-      ]
+      ],
+      "short": "Gör en serie App Store-skärmbilder för flera språk och exportera dem i en ZIP-fil.",
+      "alt": "Tre appskärmbilder som visar samma innehåll med olika placering av rubriken."
     },
     "en": {
       "title": "App Store Screenshot Builder for Mac – ShotLattice",
@@ -84,14 +840,30 @@
           "q": "Why is export blocked?",
           "a": "Each selected combination needs complete copy that fits its layout. Correct the reported copy or layout, then export again."
         }
-      ]
+      ],
+      "short": "Create matching App Store screenshots across languages and export a single ZIP.",
+      "alt": "Three app screenshots with different headline placements."
     }
   },
   {
+    "id": "3DaGRxk1lotxZsXzYpK1Zg==",
     "slug": "tendercairn",
     "name": "TenderCairn",
+    "category": "mac",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:40.000Z",
     "price": 19,
+    "currency": "USD",
     "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/tendercairn",
+    "compatibility": "mac-chrome-safari",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "refundDays": 30,
+    "thumbnail": "/tools/assets/thumbnails/tendercairn-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/tendercairn-720.webp",
+    "cover": "/tools/assets/tendercairn-cover.png",
+    "coverWidth": 1440,
+    "coverHeight": 1050,
     "sv": {
       "title": "Offertverktyg för frilansare på Mac – TenderCairn",
       "description": "Bygg upp till tre offertalternativ lokalt, jämför ändringar och extrajobb och exportera en kundsäker sammanfattning utan interna kalkyler.",
@@ -132,7 +904,9 @@
           "q": "Kan jag få en PDF?",
           "a": "Ja. Ladda ner kund-HTML, öppna den och använd webbläsarens Skriv ut eller Spara som PDF."
         }
-      ]
+      ],
+      "short": "Jämför pris och marginal för olika offerter och håll den interna kalkylen separat.",
+      "alt": "Två prisförslag och deras marginaler i samma offertkalkyl."
     },
     "en": {
       "title": "Freelance Quote Scenario Planner for Mac – TenderCairn",
@@ -174,14 +948,30 @@
           "q": "Can I make a PDF?",
           "a": "Yes. Download the customer HTML, open it, and use Print or Save as PDF in your browser."
         }
-      ]
+      ],
+      "short": "Compare prices and margins across quotes while keeping your internal estimates private.",
+      "alt": "Two pricing options and their margins in the same quote."
     }
   },
   {
+    "id": "HE8iqtNsNADPfg336b4fIA==",
     "slug": "brieflattice",
     "name": "BriefLattice",
+    "category": "mac",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:40.000Z",
     "price": 29,
+    "currency": "USD",
     "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/brieflattice",
+    "compatibility": "mac-chrome-safari",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "refundDays": 30,
+    "thumbnail": "/tools/assets/thumbnails/brieflattice-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/brieflattice-720.webp",
+    "cover": "/tools/assets/brieflattice-cover.png",
+    "coverWidth": 1440,
+    "coverHeight": 1050,
     "sv": {
       "title": "Kampanjbilder i flera format – BriefLattice för Mac",
       "description": "Gör kampanjbilder i fyra fasta format från lokala bilder och copy. Anpassa beskärning och text, granska kontaktbladet och exportera en ZIP.",
@@ -222,7 +1012,9 @@
           "q": "Är de angivna måtten godkända av alla plattformar?",
           "a": "Nej. De är produktens stödda pixelmått. Kontrollera alltid den aktuella plattformens egna krav."
         }
-      ]
+      ],
+      "short": "Anpassa en kampanjbild till fyra bildformat och se var texten behöver kortas.",
+      "alt": "En kaffekampanj i förhandsvisning bredvid fälten för rubrik, brödtext och knapp."
     },
     "en": {
       "title": "Campaign Image Template Tool for Mac – BriefLattice",
@@ -264,14 +1056,30 @@
           "q": "Are these dimensions approved by every platform?",
           "a": "No. They are the product's supported pixel dimensions. Always check the current platform requirements."
         }
-      ]
+      ],
+      "short": "Fit one campaign to four image sizes and spot copy that needs trimming.",
+      "alt": "A coffee campaign preview beside the fields for its headline, body copy and button."
     }
   },
   {
+    "id": "Z7v9MP2Y9YFyutZZLNMDfw==",
     "slug": "relayfolio",
     "name": "Relayfolio",
+    "category": "mac",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:39.000Z",
     "price": 19,
+    "currency": "USD",
     "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/relayfolio",
+    "compatibility": "mac-chrome-safari",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "refundDays": 30,
+    "thumbnail": "/tools/assets/thumbnails/relayfolio-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/relayfolio-720.webp",
+    "cover": "/tools/assets/relayfolio-cover.png",
+    "coverWidth": 1440,
+    "coverHeight": 1050,
     "sv": {
       "title": "Kundhandbok för webböverlämning – Relayfolio",
       "description": "Samla webbprojektets instruktioner, ansvar och checklistor lokalt. Välj exakt vad kunden får i ett fristående överlämningspaket.",
@@ -312,7 +1120,9 @@
           "q": "Kan jag skapa en PDF-handbok?",
           "a": "Ja. Öppna START-HANDBOOK.html från paketet och använd Skriv ut eller Spara som PDF."
         }
-      ]
+      ],
+      "short": "Samla webbplatsens instruktioner, bilder och checklista i en handbok till kunden.",
+      "alt": "En kundhandbok med projektöversikt och instruktioner för en webbplats."
     },
     "en": {
       "title": "Website Handover Builder for Mac – Relayfolio",
@@ -354,14 +1164,30 @@
           "q": "Can I create a PDF handbook?",
           "a": "Yes. Open START-HANDBOOK.html from the package and use Print or Save as PDF."
         }
-      ]
+      ],
+      "short": "Package website instructions, images and a checklist in a handbook for your client.",
+      "alt": "A client handbook with a project overview and instructions for a website."
     }
   },
   {
+    "id": "RTTvFlTbqRsMSU8B_OzQnA==",
     "slug": "overlayhearth",
     "name": "OverlayHearth",
+    "category": "mac",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:39.000Z",
     "price": 12,
+    "currency": "USD",
     "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/overlayhearth",
+    "compatibility": "mac-chrome-safari",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "refundDays": 30,
+    "thumbnail": "/tools/assets/thumbnails/overlayhearth-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/overlayhearth-720.webp",
+    "cover": "/tools/assets/overlayhearth-cover.png",
+    "coverWidth": 1440,
+    "coverHeight": 1050,
     "sv": {
       "title": "OBS-overlays för stream och workshop – OverlayHearth",
       "description": "Bygg lokala OBS Browser Source-överlägg för agenda, talare, paus och start. Förhandsgranska och ladda ner HTML-filer för din produktion.",
@@ -402,7 +1228,9 @@
           "q": "Stoppar Static nedräkningen?",
           "a": "Nej. Nedräkningen fortsätter att uppdateras; Static stänger bara av den dekorativa rörelsen."
         }
-      ]
+      ],
+      "short": "Bygg grafik för OBS med namnskyltar och nedräkning i stående och liggande format.",
+      "alt": "Förhandsvisning av en nedräkning inför en workshop i OBS."
     },
     "en": {
       "title": "Local OBS Overlay Kit for Mac – OverlayHearth",
@@ -444,14 +1272,30 @@
           "q": "Does Static stop the countdown?",
           "a": "No. The countdown continues to update; Static only stops decorative motion."
         }
-      ]
+      ],
+      "short": "Prepare OBS graphics with titles and countdowns for portrait and landscape streams.",
+      "alt": "Preview of an OBS countdown for a workshop."
     }
   },
   {
+    "id": "iw6e6yn_UaQB83NNHKoLsg==",
     "slug": "captionweave",
     "name": "CaptionWeave",
+    "category": "mac",
+    "status": "Published",
+    "verifiedAt": "2026-12-24T12:53:39.000Z",
     "price": 15,
+    "currency": "USD",
     "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/captionweave",
+    "compatibility": "mac-chrome-safari",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "refundDays": 30,
+    "thumbnail": "/tools/assets/thumbnails/captionweave-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/captionweave-720.webp",
+    "cover": "/tools/assets/captionweave-cover.png",
+    "coverWidth": 1440,
+    "coverHeight": 1050,
     "sv": {
       "title": "Granska SRT- och WebVTT-undertexter – CaptionWeave",
       "description": "Granska befintliga SRT- och WebVTT-undertexter lokalt med fokus på timing, läsbarhet och ändringar i enskilda textblock, utan att ersätta originalet.",
@@ -492,7 +1336,9 @@
           "q": "Kan varje WebVTT-fil konverteras till SRT?",
           "a": "Nej. Verktyget förhindrar konvertering när den skulle förlora information som det bevarar."
         }
-      ]
+      ],
+      "short": "Hitta tidskrockar och svårlästa rader i SRT- och WebVTT-filer innan du exporterar.",
+      "alt": "Två undertexter med tidskoder och en varning om läshastighet."
     },
     "en": {
       "title": "SRT & WebVTT Subtitle Review for Mac – CaptionWeave",
@@ -534,7 +1380,9 @@
           "q": "Can every WebVTT file be converted to SRT?",
           "a": "No. The tool prevents a conversion when it would lose information it is preserving."
         }
-      ]
+      ],
+      "short": "Find overlapping timestamps and hard-to-read subtitles in SRT and WebVTT files.",
+      "alt": "Two subtitle cues with timestamps and a reading speed warning."
     }
   }
 ]

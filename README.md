@@ -18,9 +18,12 @@ GitHub Pages publicerar från roten på master. Kontrollera alltid desktop, mobi
 
 ## Verktyg och produktsidor
 
-Sex Gumroad-produkter har statiska svenska sidor under `/verktyg/` och engelska under `/tools/`. Redigera det publika innehållet i `data/tools.json` och kör `npm run build`. Bygget uppdaterar guider, kataloger, produktsidor och den gemensamma sitemapen. Startsidan länkar till alla svenska produktsidor.
+Svenska sidor finns under `/verktyg/` och engelska under `/tools/`. `data/tools.json` är den gemensamma katalogen. Den får bara innehålla offentligt publicerade produkter. Kundfiler och utkast hör aldrig hemma i repot.
 
-Priser och produktlöften kommer från de publicerade Gumroad-sidorna (verifierade 7 september 2026). Priser, licens och 30 dagars återbetalningspolicy ska kontrolleras på nytt om erbjudandet ändras. Köp sker hos Voxlessa på Gumroad. UTM-parametrarna skiljer sida, språk och placering; Gumroads särskilda länkanalys kräver även skapade länkar i Analytics → Links.
+1. Jämför butikskort och produktsida på Gumroad. Kontrollera stabilt offentligt Gumroad-ID, slug, namn, status, grundpris i USD, köp-URL, filer, testmiljö och eventuella återbetalningsvillkor. Ange när kontrollen gjordes i `verifiedAt` (UTC). Skriv båda språkversionerna utifrån paketet. Den 24 december 2026 bekräftades 16 erbjudanden. Bara de sex i Mac-kategorin visade en 30-dagarsgaranti.
+2. Spara egna kvadratiska miniatyrer som `tools/assets/thumbnails/<slug>-360.webp` och `-720.webp`. Omslaget är en separat `tools/assets/<slug>-cover.png` med verklig bredd och höjd. Registrera nya kategorier och eventuella nya filformat med sina faktiska krav i `scripts/tool-data.mjs` och `scripts/build-tools.mjs`.
+3. Uppdatera den oberoende listan över kontrollerade erbjudanden i `tests/tools.test.mjs`. Kör `npm run build` och `npm test`. Bygget validerar posterna och genererar startsidans markerade delar, kataloger, produktsidor, guider, tillåtna produktlänkar för mätning samt webbplatskartan. Kontrollera diffen så att borttagna eller omdöpta produkter inte lämnar gamla sidor eller brutna länkar.
+4. Prova navigering och språkbyte i båda teman. Granska pris, bilder samt båda köpknapparnas destination för varje produkt. Köp sker hos Voxlessa på Gumroad. Priset kan räknas om till kundens valuta. UTM-parametrarna skiljer sida, språk och placering. Gumroads särskilda länkanalys kräver även skapade länkar i Analytics → Links.
 
 ShotLattices offentliga demo är den befintliga begränsade utvärderingsversionen: en bild, ett språk och ett porträttformat. Den är märkt noindex och dess CSP blockerar nätverksanrop. Fullproduktens START.html, källprojekt och kund-ZIP publiceras inte här. Exempelpaketet innehåller bara tre faktiska PNG-exporter från ett fiktivt projekt och en kort README. Genomgången är en 40 sekunder lång stegvis video med verkliga demobilder och svenska/engelska undertexter.
 
@@ -39,23 +42,23 @@ De fyra guiderna är på engelska och har inga påhittade svenska språkvariante
 
 ## Sitemap och separata projekt
 
-`scripts/build-sitemap.mjs` äger hela sitemapen. `data/external-pages.json` listar de åtta PkgLift-adresser som publiceras av det separata PkgLift-projektet på samma domän. Samtliga kontrollerades 7 september 2026: HTTP 200, självrefererande canonical, ingen noindex. Kontrollera dem igen när projektets sidstruktur ändras. Ändra PkgLifts innehåll i rätt projekt, inte i denna webbplats.
+`scripts/build-sitemap.mjs` äger hela sitemapen. `data/external-pages.json` listar de åtta PkgLift-adresser som publiceras av det separata PkgLift-projektet på samma domän. Samtliga svarade med HTTP 200 och hade egen canonical utan noindex den 24 december 2026. Kontrollera dem igen när projektets sidstruktur ändras. Ändra PkgLifts innehåll i rätt projekt, inte i denna webbplats.
 
-Sitemapen har 34 adresser och inkluderar inga demos, resursfiler eller lokala QA-sidor. Det valfria `lastmod` utelämnas för att ett nytt bygge inte ska påstå att oförändrat innehåll har uppdaterats.
+Sitemapen omfattar indexerbara sidor, inklusive stöd och integritet för Tintward. Demovyer, resursfiler och lokala QA-sidor är undantagna. Det valfria `lastmod` utelämnas för att ett nytt bygge inte ska påstå att oförändrat innehåll har uppdaterats.
 
 
 ## CV, appar och upptäckt
 
 Startsidan behåller CV och IT-ledarskap som central presentation. Hero-knappen leder till erfarenheten, och korta produktingångar gör det möjligt att nå apparna direkt. Erfarenhet, kompetens och bakgrund ligger samlat före de längre verktygs- och guidesektionerna.
 
-`node scripts/build-apps.mjs` genererar `/apps/`, två appsidor och `/guider/` med två svenska guider. Innehåll och verifierade App Store-bildadresser finns i `data/apps.json`; guider och mallar finns i byggaren. App Store-fakta kontrollerades 9 september 2026. Vid pris-, funktions- eller bildändring kontrolleras listningarna på nytt. Publiceringsdatum läggs inte till innan publicering faktiskt har skett.
+`node scripts/build-apps.mjs` genererar `/apps/`, lokaliserade appsidor och `/guider/` med två svenska guider. Innehåll och verifierade App Store-bildadresser finns i `data/apps.json`; guider och mallar finns i byggaren. App Store-fakta kontrollerades 9 september 2026. Vid pris-, funktions- eller bildändring kontrolleras listningarna på nytt. Publiceringsdatum läggs inte till innan publicering faktiskt har skett.
 
 ## Samtycke och mätning
 
-Alla redaktionella sidor använder `js/analytics.js`. Google Analytics laddas bara efter ett aktivt godkännande på den skarpa HTTPS-domänen. Samtycke delas mellan sidorna och kan återkallas via sidfoten. Lokala förhandsvisningar skickar ingen statistik. Query-parametrar och fragment tas bort från de sid- och referensadresser som den egna integrationen skickar. Annonssignaler är avstängda.
+Mätningen på huvudsajten använder `js/analytics.js`. Tintwards fristående support- och integritetssidor saknar mätning. Google Analytics laddas bara efter ett aktivt godkännande på den skarpa HTTPS-domänen. Samtycke delas mellan sidorna och kan återkallas via sidfoten. Lokala förhandsvisningar skickar ingen statistik. Query-parametrar och fragment tas bort från de sid- och referensadresser som den egna integrationen skickar. Annonssignaler är avstängda.
 
 - `page_view`: sidvisning efter godkännande.
-- `product_click`: klick till en av de åtta enskilda produktsidorna eller PkgLifts projektsida.
+- `product_click`: klick till en enskild produktsida eller PkgLifts projektsida.
 - `outbound_click`: klick till en verifierad Gumroad-produkt eller en av de två App Store-apparna; parametrarna `product`, `destination` och `placement` skiljer mål och placering.
 - `demo_open`: klick för att öppna demon.
 - `demo_start`: första redigering eller klick på Load example i demon efter att statistiken godkänts. Att bara öppna eller fokusera ett fält räknas inte. Händelser före godkännande spelas inte upp i efterhand.
