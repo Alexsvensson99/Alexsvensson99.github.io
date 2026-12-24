@@ -45,3 +45,38 @@ test('all ten Tintward Store locales have reciprocal links, localized copy, veri
     assert.ok(html.includes('data-consent-settings'));
   }
 });
+
+test('Perfeggtion has every published language variant and Bokstavsbrus does not misrepresent gameplay language or availability',()=>{
+  const sv={locale:'sv',route:''};
+  const expected={perfeggtion:['sv','en','de','fr','es','it','pt-BR','pt-PT','ja','ko','zh-Hans','zh-Hant','da','nb','fi','ar','cs','id','nl','pl','th','tr','vi'],bokstavsbrus:['sv','fi','nb','da']};
+  const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+  for(const [slug,languages] of Object.entries(expected)){
+    const locales=[sv,...JSON.parse(fs.readFileSync(path.join(root,'data',slug+'-localizations.json'),'utf8'))];
+    const route=l=>'/apps/'+slug+'/'+(l.route?l.route+'/':'');
+    assert.deepEqual(locales.map(l=>l.locale),languages);
+    for(const locale of locales){
+      const url=route(locale),html=read(url);
+      assert.ok(html.includes('<html lang="'+locale.locale+'"'+(locale.locale==='ar'?' dir="rtl"':'')+'>'),url);
+      assert.ok(html.includes('rel="canonical" href="'+origin+url+'"'),url);
+      assert.ok(sitemap.includes('<loc>'+origin+url+'</loc>'),url);
+      assert.equal((html.match(/<h1\b/g)||[]).length,1,url);
+      assert.equal((html.match(/rel="alternate" hreflang=/g)||[]).length,languages.length+1,url);
+      for(const other of locales) assert.ok(html.includes('rel="alternate" hreflang="'+other.locale+'" href="'+origin+route(other)+'"'),url);
+      assert.ok(html.includes('href="'+url+'" lang="'+locale.locale+'" hreflang="'+locale.locale+'" aria-current="page"'),url);
+      assert.ok(html.includes('data-consent-settings'),url);
+      const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+      const application=schema['@graph'].find(x=>x['@type']==='SoftwareApplication');
+      assert.ok(application.downloadUrl.includes(slug==='perfeggtion'?'6757096463':'6757083326'),url);
+      assert.doesNotMatch(html,/Coming Soon|aggregateRating|ratingValue/);
+      if(slug==='bokstavsbrus'){
+        assert.equal(application.inLanguage,'sv');
+        assert.ok(html.includes('app-language-notice'));
+        if(locale.route){assert.ok(html.includes(locale.disclosure));assert.ok(html.includes(locale.availabilityNotice));assert.ok(locale.storeUrl.includes('/se/'));}
+      }
+      if(locale.route){
+        assert.ok(html.includes(locale.screenshots[0]));assert.ok(html.includes(locale.caption));
+        for(const shot of locale.screenshots){assert.ok(fs.existsSync(path.join(root,shot)),shot);assert.ok(html.includes(shot));}
+      }
+    }
+  }
+});

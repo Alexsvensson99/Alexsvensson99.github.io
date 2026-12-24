@@ -9,9 +9,12 @@
     "platforms": "iPhone, iPad, Mac och Apple Watch",
     "price": "9,00 kr",
     "screenshots": [
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/55/46/8b/55468b2b-c7dd-99bd-f9b0-0d1fc049d539/01-one-tap.jpg/600x1300bb.webp",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/33/a7/70/33a770d6-4da0-13e7-c94e-78aa9e6b9066/02-yolk-choices.jpg/600x1300bb.webp",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4f/ed/64/4fed6491-3929-2d7e-5a24-21f3c816542d/03-smart-batch.jpg/600x1300bb.webp"
+      "/apps/assets/perfeggtion-sv-01.webp",
+      "/apps/assets/perfeggtion-sv-02.webp",
+      "/apps/assets/perfeggtion-sv-03.webp",
+      "/apps/assets/perfeggtion-sv-04.webp",
+      "/apps/assets/perfeggtion-sv-05.webp",
+      "/apps/assets/perfeggtion-sv-06.webp"
     ],
     "benefits": [
       "Välj mellan fyra utgångslägen för gulan och starta med ett tryck.",
@@ -26,16 +29,39 @@
       "Använd resultatet som återkoppling och spara din favorit när den känns rätt för dig."
     ],
     "faq": [
-      ["Ger appen en universell koktid?", "Nej. Ägg, kastruller, spisar och önskad konsistens skiljer sig åt. Perfeggtion använder dina val som utgångspunkt och låter dig kalibrera efter din egen rutin."],
-      ["Kan flera personer vilja ha olika ägg?", "Ja. Smart batchkokning kan planera upp till fyra grupper med egna uttag, så att en kastrull kan rymma olika konsistensönskemål."],
-      ["Finns det reklam eller konto?", "App Store-beskrivningen anger ett engångsköp utan reklam, abonnemang, konton eller spårning."],
-      ["Vilka enheter stöds?", "Den svenska App Store-listningen anger iPhone, iPad, Mac och Apple Watch. Kontrollera alltid aktuell kompatibilitet på App Store före köp."]
+      [
+        "Ger appen en universell koktid?",
+        "Nej. Ägg, kastruller, spisar och önskad konsistens skiljer sig åt. Perfeggtion använder dina val som utgångspunkt och låter dig kalibrera efter din egen rutin."
+      ],
+      [
+        "Kan flera personer vilja ha olika ägg?",
+        "Ja. Smart batchkokning kan planera upp till fyra grupper med egna uttag, så att en kastrull kan rymma olika konsistensönskemål."
+      ],
+      [
+        "Finns det reklam eller konto?",
+        "App Store-beskrivningen anger ett engångsköp utan reklam, abonnemang, konton eller spårning."
+      ],
+      [
+        "Vilka enheter stöds?",
+        "Den svenska App Store-listningen anger iPhone, iPad, Mac och Apple Watch. Kontrollera alltid aktuell kompatibilitet på App Store före köp."
+      ]
     ],
-    "guide": "/guider/koka-agg-olika-konsistens/"
+    "guide": "/guider/koka-agg-olika-konsistens/",
+    "screenshotCaptions": [
+      "Starta med ett tryck",
+      "Välj konsistens på gulan",
+      "Koka flera olika konsistenser tillsammans",
+      "Få vägledning om värmen på spisen",
+      "Finjustera kokningen efter köket",
+      "Följ timern medan äggen kokar"
+    ],
+    "screenshotWidth": 598,
+    "screenshotHeight": 1300,
+    "factsChecked": "24 december 2026"
   },
   {
     "slug": "bokstavsbrus",
-    "factsChecked": "2 december 2026",
+    "factsChecked": "24 december 2026",
     "name": "Bokstavsbrus",
     "tagline": "Svenskt ordspel för alla",
     "description": "Bygg svenska ord från ett bokstavshjul och lös sammanhängande minikorsord i din egen takt.",
@@ -44,9 +70,9 @@
     "platforms": "iPhone och iPad",
     "price": "Gratis · köp inuti app",
     "screenshots": [
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d2/f2/65/d2f2659c-01d4-4882-43e3-31172c42382a/01-spelhubben.png/600x1300bb.webp",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bd/59/0a/bd590a00-a86d-a258-a227-13ed89904a5a/02-minikorsord.jpg/600x1300bb.webp",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d2/86/4c/d2864cc1-1e5b-c434-51fd-cfa199ca4b15/03-niva-klar.jpg/600x1300bb.webp"
+      "/apps/assets/bokstavsbrus-sv-01.webp",
+      "/apps/assets/bokstavsbrus-sv-02.webp",
+      "/apps/assets/bokstavsbrus-sv-03.webp"
     ],
     "benefits": [
       "Spela 2 500 svenska nivåer i 50 kapitel, vart och ett med sitt eget tema.",
@@ -61,12 +87,32 @@
       "Fortsätt i din egen takt och spela om en klar nivå om du vill förbättra resultatet."
     ],
     "faq": [
-      ["Är Bokstavsbrus ett svenskt ordspel?", "Ja. App Store beskriver spelet som ett ordspel där du bygger svenska ord genom nivåer och sammanhängande minikorsord."],
-      ["Måste jag skapa ett konto?", "Nej, inget separat spelkonto behövs. Själva ordspelet fungerar offline. För att återställa framstegen på en annan enhet behöver du använda samma iCloud-konto."],
-      ["Är spelet gratis?", "Ja. Alla nivåer går att lösa utan köp. Det finns fem valfria myntpaket för ledtrådar. App Store visar priset innan du godkänner ett köp."],
-      ["Hur många nivåer finns det?", "Det finns 2 500 svenska nivåer i 50 kapitel med olika visuella teman."]
+      [
+        "Är Bokstavsbrus ett svenskt ordspel?",
+        "Ja. App Store beskriver spelet som ett ordspel där du bygger svenska ord genom nivåer och sammanhängande minikorsord."
+      ],
+      [
+        "Måste jag skapa ett konto?",
+        "Nej, inget separat spelkonto behövs. Själva ordspelet fungerar offline. För att återställa framstegen på en annan enhet behöver du använda samma iCloud-konto."
+      ],
+      [
+        "Är spelet gratis?",
+        "Ja. Alla nivåer går att lösa utan köp. Det finns fem valfria myntpaket för ledtrådar. App Store visar priset innan du godkänner ett köp."
+      ],
+      [
+        "Hur många nivåer finns det?",
+        "Det finns 2 500 svenska nivåer i 50 kapitel med olika visuella teman."
+      ]
     ],
-    "guide": "/guider/svenskt-ordspel-utan-reklam/"
+    "guide": "/guider/svenskt-ordspel-utan-reklam/",
+    "screenshotCaptions": [
+      "Spelöversikten på svenska",
+      "Ett svenskt minikorsord",
+      "En klar svensk nivå"
+    ],
+    "screenshotWidth": 598,
+    "screenshotHeight": 1300,
+    "disclosure": "Spelet finns just nu endast på svenska. De finska, norska och danska texterna gäller enbart webbplatsen."
   },
   {
     "slug": "tintward",

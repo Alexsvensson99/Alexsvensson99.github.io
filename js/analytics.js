@@ -219,12 +219,104 @@
         "accept": "接受统计",
         "reject": "拒绝",
         "privacy": "阅读 Google 隐私政策。"
+    },
+    "fi": {
+        "title": "Valinnaiset kävijätilastot",
+        "body": "Google Analyticsia käytetään vain, jos annat siihen suostumuksesi. Sivusto toimii samalla tavalla, vaikka kieltäytyisit.",
+        "accept": "Hyväksy tilastointi",
+        "reject": "Ei kiitos",
+        "privacy": "Lue Googlen tietosuojakäytäntö."
+    },
+    "nb": {
+        "title": "Valgfri besøksstatistikk",
+        "body": "Google Analytics brukes bare hvis du godkjenner det. Nettstedet fungerer på samme måte hvis du takker nei.",
+        "accept": "Godkjenn statistikk",
+        "reject": "Nei takk",
+        "privacy": "Les Googles personvernregler."
+    },
+    "da": {
+        "title": "Valgfri besøgsstatistik",
+        "body": "Google Analytics bruges kun, hvis du accepterer det. Hjemmesiden fungerer på samme måde, hvis du takker nej.",
+        "accept": "Acceptér statistik",
+        "reject": "Nej tak",
+        "privacy": "Læs Googles privatlivspolitik."
+    },
+    "pt-pt": {
+        "title": "Estatísticas de visitas opcionais",
+        "body": "O Google Analytics só é utilizado se aceitar. O site funciona da mesma forma se recusar.",
+        "accept": "Aceitar estatísticas",
+        "reject": "Não, obrigado",
+        "privacy": "Leia a política de privacidade da Google."
+    },
+    "zh-hant": {
+        "title": "選用的訪客統計",
+        "body": "僅在你同意後才使用 Google Analytics。即使拒絕，網站也能正常運作。",
+        "accept": "接受統計",
+        "reject": "拒絕",
+        "privacy": "閱讀 Google 隱私權政策。"
+    },
+    "ar": {
+        "title": "إحصاءات الزيارات الاختيارية",
+        "body": "لا تُستخدم Google Analytics إلا بموافقتك. يعمل الموقع بالطريقة نفسها إذا رفضت.",
+        "accept": "قبول الإحصاءات",
+        "reject": "لا، شكرًا",
+        "privacy": "اقرأ سياسة خصوصية Google."
+    },
+    "cs": {
+        "title": "Volitelné statistiky návštěvnosti",
+        "body": "Google Analytics používáme pouze s vaším souhlasem. Pokud odmítnete, web bude fungovat stejně.",
+        "accept": "Přijmout statistiky",
+        "reject": "Ne, děkuji",
+        "privacy": "Přečtěte si zásady ochrany soukromí Google."
+    },
+    "id": {
+        "title": "Statistik kunjungan opsional",
+        "body": "Google Analytics hanya digunakan jika Anda menyetujuinya. Situs tetap berfungsi sama jika Anda menolak.",
+        "accept": "Terima statistik",
+        "reject": "Tidak, terima kasih",
+        "privacy": "Baca kebijakan privasi Google."
+    },
+    "nl": {
+        "title": "Optionele bezoekersstatistieken",
+        "body": "Google Analytics wordt alleen gebruikt als je akkoord gaat. De website werkt hetzelfde als je weigert.",
+        "accept": "Statistieken accepteren",
+        "reject": "Nee, bedankt",
+        "privacy": "Lees het privacybeleid van Google."
+    },
+    "pl": {
+        "title": "Opcjonalne statystyki odwiedzin",
+        "body": "Google Analytics jest używany tylko za twoją zgodą. Strona działa tak samo, jeśli odmówisz.",
+        "accept": "Akceptuję statystyki",
+        "reject": "Nie, dziękuję",
+        "privacy": "Przeczytaj politykę prywatności Google."
+    },
+    "th": {
+        "title": "สถิติการเข้าชมแบบเลือกได้",
+        "body": "Google Analytics จะทำงานก็ต่อเมื่อคุณยินยอม เว็บไซต์จะยังใช้งานได้เหมือนเดิมหากคุณปฏิเสธ",
+        "accept": "ยอมรับสถิติ",
+        "reject": "ไม่ ขอบคุณ",
+        "privacy": "อ่านนโยบายความเป็นส่วนตัวของ Google"
+    },
+    "tr": {
+        "title": "İsteğe bağlı ziyaret istatistikleri",
+        "body": "Google Analytics yalnızca kabul ederseniz kullanılır. Reddetseniz de site aynı şekilde çalışır.",
+        "accept": "İstatistikleri kabul et",
+        "reject": "Hayır, teşekkürler",
+        "privacy": "Google’ın gizlilik politikasını okuyun."
+    },
+    "vi": {
+        "title": "Thống kê lượt truy cập tùy chọn",
+        "body": "Google Analytics chỉ được sử dụng nếu bạn đồng ý. Trang web vẫn hoạt động bình thường nếu bạn từ chối.",
+        "accept": "Chấp nhận thống kê",
+        "reject": "Không, cảm ơn",
+        "privacy": "Đọc chính sách quyền riêng tư của Google."
     }
 };
 
     function language() {
-        var prefix = String(document.documentElement.lang || "sv").toLowerCase().split("-")[0];
-        return Object.prototype.hasOwnProperty.call(consentCopy, prefix) ? prefix : "en";
+        var exact = String(document.documentElement.lang || "sv").toLowerCase();
+        var prefix = exact.split("-")[0];
+        return Object.prototype.hasOwnProperty.call(consentCopy, exact) ? exact : Object.prototype.hasOwnProperty.call(consentCopy, prefix) ? prefix : "en";
     }
 
     function createBanner() {

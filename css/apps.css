@@ -36,3 +36,13 @@
 .app-aside .button-secondary{color:var(--ink);background:var(--surface);border-color:#8b99aa}
 .app-aside .button-secondary:hover{color:var(--ink);background:var(--surface-blue);border-color:var(--ink)}
 .app-actions a span[lang="en"]{margin-inline-start:.25em}
+.app-language-notice{margin:1rem 0;padding:.85rem 1rem;border:1px solid var(--teal);border-radius:.7rem;background:var(--related-bg);color:var(--ink);font-size:.96rem;line-height:1.55}
+.app-gallery-grid:has(figure:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:1000px){.app-gallery-grid:has(figure:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:540px){.app-gallery-grid:has(figure:nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+html[dir="rtl"] .apps-footer p{margin-right:0;margin-inline-end:auto}
+html[dir="rtl"] .eyebrow,html[dir="rtl"] .apps-lead{letter-spacing:normal}
+html[dir="rtl"] .app-meta li::before{margin-right:0;margin-inline-end:.4rem}
+.app-language-notice p{margin:.5rem 0 0;color:var(--ink)}
+.app-gallery-grid:has(figure:nth-child(3)):not(:has(figure:nth-child(4))){grid-template-columns:repeat(3,minmax(0,1fr));max-width:48rem}
+@media(max-width:540px){.app-gallery-grid:has(figure:nth-child(3)):not(:has(figure:nth-child(4))){grid-template-columns:repeat(2,minmax(0,1fr))}}

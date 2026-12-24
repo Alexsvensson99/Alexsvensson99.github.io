@@ -1,0 +1,230 @@
+[
+  {
+    "route": "fi",
+    "locale": "fi",
+    "native": "Suomi",
+    "ogLocale": "fi_FI",
+    "tagline": "Ruotsinkielinen sanapeli kaikille",
+    "description": "Muodosta ruotsinkielisiä sanoja kirjainympyrän kirjaimista ja ratkaise toisiinsa liittyviä pienoisristikoita omaan tahtiisi.",
+    "category": "Sanapelit",
+    "platforms": "iPhone ja iPad",
+    "price": "Ilmainen · sovelluksen sisäisiä ostoja",
+    "benefits": [
+      "Pelaa 2 500 ruotsinkielistä tasoa 50 luvussa, joista jokaisella on oma visuaalinen teemansa.",
+      "Yhdistä kirjaimia pyyhkäisemällä tai napauttamalla. Löydä tehtävän sanat ja bonussanat.",
+      "Pelaa vapaaehtoisia erikoistehtäviä, seuraa peräkkäisiä pelipäiviä ja palaa jo ratkaistuille tasoille.",
+      "Pelaa ilman verkkoyhteyttä, mainoksia tai seurantaa. Kun iCloud on käytettävissä, edistymisesi synkronoidaan automaattisesti henkilökohtaiseen iCloudiisi."
+    ],
+    "steps": [
+      "Aloita taso ja katso, mitkä kirjaimet ovat käytettävissä.",
+      "Muodosta sana pyyhkäisemällä tai napauttamalla kirjaimia. Jos sana kuuluu tehtävään, se ilmestyy pienoisristikkoon.",
+      "Kokeile muita mahdollisia sanoja löytääksesi bonussanoja tai käytä vihjettä, jos tarvitset apua.",
+      "Jatka omaan tahtiisi ja pelaa ratkaistu taso uudelleen, jos haluat parantaa tulostasi."
+    ],
+    "faq": [
+      [
+        "Onko Bokstavsbrus ruotsinkielinen sanapeli?",
+        "Kyllä. Muodostat ruotsinkielisiä sanoja ja ratkaiset toisiinsa liittyviä pienoisristikoita. Peli on saatavilla vain ruotsiksi."
+      ],
+      [
+        "Tarvitseeko minun luoda tili?",
+        "Ei. Peli ei vaadi erillistä pelitiliä, ja itse sanapeli toimii ilman verkkoyhteyttä. Edistymisen palauttaminen toisella laitteella edellyttää samaa iCloud-tiliä."
+      ],
+      [
+        "Onko peli ilmainen?",
+        "Kyllä. Kaikki tasot voi ratkaista ilman ostoja. Vihjeitä varten on saatavilla viisi valinnaista kolikkopakettia. Hinta näkyy App Storessa ennen oston hyväksymistä."
+      ],
+      [
+        "Kuinka monta tasoa pelissä on?",
+        "Pelissä on 2 500 ruotsinkielistä tasoa ja 50 lukua, joilla on eri visuaaliset teemat."
+      ]
+    ],
+    "disclosure": "Peli on tällä hetkellä saatavilla vain ruotsiksi. Ainoastaan tämä verkkosivu on käännetty suomeksi.",
+    "caption": "Kuvakaappaus ruotsinkielisestä pelistä.",
+    "labels": {
+      "skip": "Siirry sisältöön",
+      "nav": "Päävalikko",
+      "apps": "Sovellukset",
+      "tools": "Työkalut",
+      "guides": "Oppaat",
+      "languages": "Kielet",
+      "cookies": "Evästeasetukset",
+      "gallery": "Tutustu peliin",
+      "details": "Pelin ominaisuudet",
+      "steps": "Näin pelaat",
+      "faq": "Usein kysytyt kysymykset",
+      "download": "Näytä Ruotsin App Storessa",
+      "storeInfo": "Peliä ei tällä hetkellä ole Suomen App Storen valikoimassa. Linkki vie Ruotsin App Storeen. Tarkista saatavuus omalla Apple-tililläsi.",
+      "source": "Tietojen lähde: App Store",
+      "guide": "Lue opas (ruotsiksi)",
+      "home": "Etusivu",
+      "footer": "Sovelluksia ja oppaita, Alexander Svensson"
+    },
+    "consent": {
+      "title": "Valinnaiset kävijätilastot",
+      "body": "Google Analyticsia käytetään vain, jos annat siihen suostumuksesi. Sivusto toimii samalla tavalla, vaikka kieltäytyisit.",
+      "accept": "Hyväksy tilastointi",
+      "reject": "Ei kiitos",
+      "privacy": "Lue Googlen tietosuojakäytäntö."
+    },
+    "screenshots": [
+      "/apps/assets/bokstavsbrus-sv-01.webp",
+      "/apps/assets/bokstavsbrus-sv-02.webp",
+      "/apps/assets/bokstavsbrus-sv-03.webp"
+    ],
+    "storeUrl": "https://apps.apple.com/se/app/bokstavsbrus/id6757083326",
+    "availabilityNotice": "Peliä ei tällä hetkellä ole Suomen App Storen valikoimassa. Linkki vie Ruotsin App Storeen. Tarkista saatavuus omalla Apple-tililläsi."
+  },
+  {
+    "route": "nb",
+    "locale": "nb",
+    "native": "Norsk bokmål",
+    "ogLocale": "nb_NO",
+    "tagline": "Svensk ordspill for alle",
+    "description": "Lag svenske ord av bokstavene i et bokstavhjul og løs sammenhengende minikryssord i ditt eget tempo.",
+    "category": "Ordspill",
+    "platforms": "iPhone og iPad",
+    "price": "Gratis · kjøp i appen",
+    "benefits": [
+      "Spill 2 500 svenskspråklige nivåer i 50 kapitler med hvert sitt visuelle tema.",
+      "Dra mellom bokstavene eller trykk på dem, og finn både målord og bonusord.",
+      "Fortsett med valgfrie spesialmål, en oversikt over hvor mange dager på rad du har spilt, og mulighet til å spille ferdige nivåer på nytt.",
+      "Spill uten internett, reklame eller sporing. Når iCloud er tilgjengelig, synkroniseres spillfremdriften automatisk i din private iCloud."
+    ],
+    "steps": [
+      "Start et nivå og se hvilke bokstaver du har tilgjengelig.",
+      "Lag et ord ved å dra mellom bokstavene eller trykke på dem. Hvis ordet er et målord, fylles det inn i minikryssordet.",
+      "Prøv andre ord for å finne bonusord, eller bruk et hint hvis du trenger hjelp.",
+      "Fortsett i ditt eget tempo og spill et fullført nivå på nytt hvis du vil forbedre resultatet."
+    ],
+    "faq": [
+      [
+        "Er Bokstavsbrus et svensk ordspill?",
+        "Ja. Du lager svenske ord og løser sammenhengende minikryssord. Selve spillet er kun tilgjengelig på svensk."
+      ],
+      [
+        "Må jeg opprette en konto?",
+        "Nei, du trenger ingen egen spillkonto. Ordspillet fungerer uten internett. For å gjenopprette fremdriften på en annen enhet må du bruke samme iCloud-konto."
+      ],
+      [
+        "Er spillet gratis?",
+        "Ja. Alle nivåene kan løses uten kjøp. Du kan velge mellom fem valgfrie myntpakker til hint. Prisen vises i App Store før du godkjenner et kjøp."
+      ],
+      [
+        "Hvor mange nivåer er det?",
+        "Det finnes 2 500 svenskspråklige nivåer i 50 kapitler med ulike visuelle temaer."
+      ]
+    ],
+    "disclosure": "Spillet er for tiden kun tilgjengelig på svensk. Det er bare denne nettsiden som er oversatt til norsk.",
+    "caption": "Skjermbilde fra spillet på svensk.",
+    "labels": {
+      "skip": "Hopp til innholdet",
+      "nav": "Hovedmeny",
+      "apps": "Apper",
+      "tools": "Verktøy",
+      "guides": "Veiledninger",
+      "languages": "Språk",
+      "cookies": "Innstillinger for informasjonskapsler",
+      "gallery": "Se spillet",
+      "details": "Dette kan du gjøre",
+      "steps": "Slik spiller du",
+      "faq": "Ofte stilte spørsmål",
+      "download": "Se i svenske App Store",
+      "storeInfo": "Spillet er for tiden ikke oppført i norske App Store. Lenken går til svenske App Store. Sjekk tilgjengeligheten med Apple-kontoen din.",
+      "source": "Kilde: App Store",
+      "guide": "Les veiledningen (på svensk)",
+      "home": "Forside",
+      "footer": "Apper og veiledninger av Alexander Svensson"
+    },
+    "consent": {
+      "title": "Valgfri besøksstatistikk",
+      "body": "Google Analytics brukes bare hvis du godkjenner det. Nettstedet fungerer på samme måte hvis du takker nei.",
+      "accept": "Godkjenn statistikk",
+      "reject": "Nei takk",
+      "privacy": "Les Googles personvernregler."
+    },
+    "screenshots": [
+      "/apps/assets/bokstavsbrus-sv-01.webp",
+      "/apps/assets/bokstavsbrus-sv-02.webp",
+      "/apps/assets/bokstavsbrus-sv-03.webp"
+    ],
+    "storeUrl": "https://apps.apple.com/se/app/bokstavsbrus/id6757083326",
+    "availabilityNotice": "Spillet er for tiden ikke oppført i norske App Store. Lenken går til svenske App Store. Sjekk tilgjengeligheten med Apple-kontoen din."
+  },
+  {
+    "route": "da",
+    "locale": "da",
+    "native": "Dansk",
+    "ogLocale": "da_DK",
+    "tagline": "Svensk ordspil for alle",
+    "description": "Dan svenske ord af bogstaverne i et bogstavhjul, og løs sammenhængende minikrydsord i dit eget tempo.",
+    "category": "Ordspil",
+    "platforms": "iPhone og iPad",
+    "price": "Gratis · køb i appen",
+    "benefits": [
+      "Spil 2 500 svensksprogede baner fordelt på 50 kapitler, der hver har sit eget visuelle tema.",
+      "Træk fingeren mellem bogstaverne eller tryk på dem, og find både målord og bonusord.",
+      "Fortsæt med valgfrie specialmål, se hvor mange dage i træk du har spillet, og spil gennemførte baner igen.",
+      "Spil uden internet, reklamer eller sporing. Når iCloud er tilgængelig, synkroniseres dine spilfremskridt automatisk i din private iCloud."
+    ],
+    "steps": [
+      "Start en bane, og se, hvilke bogstaver du har til rådighed.",
+      "Dan et ord ved at trække fingeren mellem bogstaverne eller trykke på dem. Hvis ordet er et målord, bliver det udfyldt i minikrydsordet.",
+      "Prøv andre ord for at finde bonusord, eller brug et tip, hvis du har brug for hjælp.",
+      "Fortsæt i dit eget tempo, og spil en gennemført bane igen, hvis du vil forbedre resultatet."
+    ],
+    "faq": [
+      [
+        "Er Bokstavsbrus et svensk ordspil?",
+        "Ja. Du danner svenske ord og løser sammenhængende minikrydsord. Selve spillet er kun tilgængeligt på svensk."
+      ],
+      [
+        "Skal jeg oprette en konto?",
+        "Nej. Du behøver ikke en separat spilkonto, og selve ordspillet fungerer uden internet. Hvis du vil gendanne dine fremskridt på en anden enhed, skal du bruge den samme iCloud-konto."
+      ],
+      [
+        "Er spillet gratis?",
+        "Ja. Alle baner kan løses uden køb. Der er fem valgfrie møntpakker til tips. Prisen vises i App Store, inden du godkender et køb."
+      ],
+      [
+        "Hvor mange baner er der?",
+        "Der er 2 500 svensksprogede baner i 50 kapitler med forskellige visuelle temaer."
+      ]
+    ],
+    "disclosure": "Spillet er i øjeblikket kun tilgængeligt på svensk. Det er kun denne hjemmeside, der er oversat til dansk.",
+    "caption": "Skærmbillede fra det svensksprogede spil.",
+    "labels": {
+      "skip": "Gå til indhold",
+      "nav": "Hovedmenu",
+      "apps": "Apps",
+      "tools": "Værktøjer",
+      "guides": "Vejledninger",
+      "languages": "Sprog",
+      "cookies": "Cookieindstillinger",
+      "gallery": "Se spillet",
+      "details": "Spillets funktioner",
+      "steps": "Sådan spiller du",
+      "faq": "Ofte stillede spørgsmål",
+      "download": "Se i den svenske App Store",
+      "storeInfo": "Spillet er i øjeblikket ikke opført i den danske App Store. Linket fører til den svenske App Store. Tjek tilgængeligheden med din Apple-konto.",
+      "source": "Kilde: App Store",
+      "guide": "Læs vejledningen (på svensk)",
+      "home": "Forside",
+      "footer": "Apps og vejledninger af Alexander Svensson"
+    },
+    "consent": {
+      "title": "Valgfri besøgsstatistik",
+      "body": "Google Analytics bruges kun, hvis du accepterer det. Hjemmesiden fungerer på samme måde, hvis du takker nej.",
+      "accept": "Acceptér statistik",
+      "reject": "Nej tak",
+      "privacy": "Læs Googles privatlivspolitik."
+    },
+    "screenshots": [
+      "/apps/assets/bokstavsbrus-sv-01.webp",
+      "/apps/assets/bokstavsbrus-sv-02.webp",
+      "/apps/assets/bokstavsbrus-sv-03.webp"
+    ],
+    "storeUrl": "https://apps.apple.com/se/app/bokstavsbrus/id6757083326",
+    "availabilityNotice": "Spillet er i øjeblikket ikke opført i den danske App Store. Linket fører til den svenske App Store. Tjek tilgængeligheden med din Apple-konto."
+  }
+]
