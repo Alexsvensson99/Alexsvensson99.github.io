@@ -79,12 +79,36 @@
         }
     }
 
+    // Only classify a small allow-list of named sources; never emit the raw query string.
+    // Referrals are signals, not proof that a particular AI answer recommended a product.
+    function aiReferralSource() {
+        var sources = {
+            "chatgpt.com": "chatgpt", "chat.openai.com": "chatgpt",
+            "perplexity.ai": "perplexity", "www.perplexity.ai": "perplexity",
+            "copilot.microsoft.com": "copilot", "gemini.google.com": "gemini",
+            "claude.ai": "claude", "grok.com": "grok"
+        };
+        try {
+            var referrer = document.referrer ? new URL(document.referrer) : null;
+            if (referrer && referrer.protocol === "https:" && Object.prototype.hasOwnProperty.call(sources, referrer.hostname)) {
+                return sources[referrer.hostname];
+            }
+            // ChatGPT's known publisher referral parameter; only read this exact value.
+            var source = new URL(window.location.href).searchParams.get("utm_source");
+            return source === "chatgpt.com" ? "chatgpt" : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
     function pageParameters() {
         var parameters = { page_location: cleanUrl(window.location.href) };
         var referrer = cleanUrl(document.referrer);
         if (referrer) {
             parameters.page_referrer = referrer;
         }
+        var aiSource = aiReferralSource();
+        if (aiSource) parameters.ai_referral_source = aiSource;
         return parameters;
     }
 

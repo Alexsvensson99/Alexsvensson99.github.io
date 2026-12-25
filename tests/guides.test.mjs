@@ -1,3 +1,4 @@
+import {discoveryRoutes} from '../scripts/discovery-data.mjs';
 import {loadGuides} from '../scripts/guide-data.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -63,7 +64,7 @@ test('the single sitemap contains all local pages and reviewed project pages, wi
   const localized=JSON.parse(fs.readFileSync(path.join(root,'data/tintward-localizations.json'),'utf8')).filter(x=>x.route).map(x=>`/apps/tintward/${x.route}/`);
   const others=['perfeggtion','bokstavsbrus'].flatMap(slug=>JSON.parse(fs.readFileSync(path.join(root,'data/'+slug+'-localizations.json'),'utf8')).map(x=>`/apps/${slug}/${x.route}/`));
   const tintward=['/tintward/','/tintward/en/','/tintward/privacy/','/tintward/privacy/en/'];
-  const expected=['/',...localized,...others,...['tools','verktyg'].flatMap(prefix=>[`/${prefix}/`,...products.map(p=>`/${prefix}/${p.slug}/`)]),...routes,'/apps/',...apps.map(app=>`/apps/${app.slug}/`),'/guider/','/guider/koka-agg-olika-konsistens/','/guider/svenskt-ordspel-utan-reklam/',...tintward,...external].map(p=>origin+p);
+  const expected=['/',...localized,...others,...['tools','verktyg'].flatMap(prefix=>[`/${prefix}/`,...products.map(p=>`/${prefix}/${p.slug}/`)]),...routes,'/apps/',...apps.map(app=>`/apps/${app.slug}/`),'/guider/','/guider/koka-agg-olika-konsistens/','/guider/svenskt-ordspel-utan-reklam/',...tintward,...discoveryRoutes,...external].map(p=>origin+p);
   const xml=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
   const actual=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
   assert.deepEqual([...actual].sort(),[...expected].sort());

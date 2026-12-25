@@ -282,3 +282,19 @@ test("blocked storage still permits an explicit in-memory choice", () => {
   assert.equal(h.window.SvenssonAnalytics.getConsent(), "accepted");
   assert.equal(h.events[0].name, "page_view");
 });
+
+test('AI referral classification is opt-in and allow-listed, without search query leakage',()=>{
+  const h=harness({href:'https://www.svensson.design/apps/perfeggtion/?utm_source=chatgpt.com&private=secret',referrer:''});
+  assert.deepEqual(h.events,[]);
+  h.accept.dispatch('click');
+  assert.equal(h.events[0].parameters.ai_referral_source,'chatgpt');
+  assert.equal(h.events[0].parameters.page_location,'https://www.svensson.design/apps/perfeggtion/');
+  assert.doesNotMatch(JSON.stringify(h.events),/secret|utm_source/);
+  const p=harness({stored:'accepted',referrer:'https://www.perplexity.ai/search?q=private'});
+  assert.equal(p.events[0].parameters.ai_referral_source,'perplexity');
+  assert.doesNotMatch(JSON.stringify(p.events),/q=private/);
+  const fake=harness({stored:'accepted',referrer:'https://chatgpt.com.example.org/foo',href:'https://www.svensson.design/?utm_source=private'});
+  assert.equal(fake.events[0].parameters.ai_referral_source,undefined);
+  const denied=harness({stored:'rejected',href:'https://www.svensson.design/?utm_source=chatgpt.com'});
+  assert.deepEqual(denied.events,[]);
+});

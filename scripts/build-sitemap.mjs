@@ -1,3 +1,4 @@
+import {discoveryRoutes} from './discovery-data.mjs';
 import {loadTools} from './tool-data.mjs';
 import {loadGuides} from './guide-data.mjs';
 import fs from 'node:fs';
@@ -13,7 +14,7 @@ const external = JSON.parse(fs.readFileSync(path.join(root, 'data/external-pages
 const tintwardLocales = JSON.parse(fs.readFileSync(path.join(root, 'data/tintward-localizations.json'), 'utf8'));
 const otherAppLocales=['perfeggtion','bokstavsbrus'].flatMap(slug=>JSON.parse(fs.readFileSync(path.join(root,'data/'+slug+'-localizations.json'),'utf8')).map(locale=>`/apps/${slug}/${locale.route}/`));
 const local = ['/', '/apps/', ...otherAppLocales, ...tintwardLocales.filter(x=>x.route).map(x=>`/apps/tintward/${x.route}/`), ...apps.map(app=>`/apps/${app.slug}/`), '/guider/', '/guider/koka-agg-olika-konsistens/', '/guider/svenskt-ordspel-utan-reklam/', ...['tools','verktyg'].flatMap(prefix => [`/${prefix}/`, ...products.map(p=>`/${prefix}/${p.slug}/`)]), '/guides/', ...guides.map(g=>`/guides/${g.slug}/`)];
-local.push('/tintward/', '/tintward/en/', '/tintward/privacy/', '/tintward/privacy/en/');
+local.push(...discoveryRoutes, '/tintward/', '/tintward/en/', '/tintward/privacy/', '/tintward/privacy/en/');
 for (const url of local) {
   const html = fs.readFileSync(path.join(root, url, 'index.html'), 'utf8');
   if (!html.includes(`rel="canonical" href="${origin}${url}"`) || /<meta[^>]+(?:name="robots"[^>]+content="[^"]*noindex|content="[^"]*noindex[^>]+name="robots")/i.test(html)) throw new Error(`Page is not self-canonical and indexable: ${url}`);

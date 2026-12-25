@@ -1,3 +1,4 @@
+import {discoveryGuides} from './discovery-data.mjs';
 import {navigation, navigationStyle} from './navigation.mjs';
 import {loadTools} from './tool-data.mjs';
 import {loadGuides} from './guide-data.mjs';
@@ -47,13 +48,14 @@ ${navigation(url,'en')}`;
 const foot = `<footer class="tools-footer"><div class="shell"><p>Practical guides by Alexander Svensson · Tools sold as Voxlessa on Gumroad</p><a href="/guides/">All guides</a><a href="/tools/">Tools</a><a href="/guider/" lang="sv">Svenska guider</a><a href="/#about-tools">About Alexander</a><a href="/">Svensson.design</a><button class="footer-button" type="button" data-consent-settings>Cookie settings</button></div></footer></body></html>\n`;
 const card = g => `<article class="guide-card"><p class="eyebrow">${esc(products.find(p => p.slug === g.product).name)} workflow</p><h3><a href="${route(g)}">${esc(g.title)}</a></h3><p>${esc(g.summary)}</p><a class="text-link" href="${route(g)}">Read the guide<span class="visually-hidden">: ${esc(g.title)}</span> →</a></article>`;
 
-const hubTitle = 'Practical guides for app screenshots and website handovers';
-const hubDescription = 'Prepare App Store screenshots, organise localised copy, and hand over a website with practical walkthroughs, a free CSV template and client handover examples.';
-const hubSchema = {'@context':'https://schema.org','@type':'CollectionPage',name:hubTitle,description:hubDescription,url:origin+'/guides/',inLanguage:'en',mainEntity:{'@type':'ItemList',itemListElement:guides.map((g,i)=>({'@type':'ListItem',position:i+1,name:g.title,url:origin+route(g)}))}};
+const discoveryCards=discoveryGuides.filter(g=>g.lang==='en').map(g=>`<article class="guide-card"><p class="eyebrow">${esc(g.product)} workflow</p><h3><a href="${g.route}">${esc(g.title)}</a></h3><p>${esc(g.description)}</p><a class="text-link" href="${g.route}">Read the guide →</a></article>`).join('');
+const hubTitle = 'Practical guides for apps, design and website handovers';
+const hubDescription = 'Practical walkthroughs for app screenshots, website handovers, egg timers and accessible color palettes, including free resources.';
+const hubSchema = {'@context':'https://schema.org','@type':'CollectionPage',name:hubTitle,description:hubDescription,url:origin+'/guides/',inLanguage:'en',mainEntity:{'@type':'ItemList',itemListElement:[...guides.map(g=>({title:g.title,url:route(g)})),...discoveryGuides.filter(g=>g.lang==='en').map(g=>({title:g.title,url:g.route}))].map((g,i)=>({'@type':'ListItem',position:i+1,name:g.title,url:origin+g.url}))}};
 write('/guides/', head(hubTitle,hubDescription,'/guides/','/tools/assets/shotlattice-cover.png',hubSchema)+`
 <main id="main"><section class="shell guides-intro"><p class="eyebrow">Workflows &amp; free resources</p><h1>Make the next handoff easier.</h1><p class="tools-lead">From App Store screenshot sets to a client’s first website update. Work through a concrete example, take a template, and adapt it to your own project.</p><p class="subtle">Written by <a href="/#about-tools">Alexander Svensson</a>, creator of the tools used in these guides.</p></section>
 ${products.filter(p=>guides.some(g=>g.product===p.slug)).map(p=>`<section class="shell guide-catalog" aria-labelledby="${p.slug}-guides"><h2 id="${p.slug}-guides">${esc(p.slug==='shotlattice'?'Prepare your app’s screenshot set':p.slug==='relayfolio'?'Give your client a usable handover':p.en.headline)}</h2><div class="guide-grid">${guides.filter(g=>g.product===p.slug).map(card).join('')}</div></section>`).join('')}
-<section class="shell guide-open-source"><p class="eyebrow">For native Xcode projects</p><h2>Moving from CocoaPods to Swift Package Manager?</h2><p>PkgLift’s documentation covers migration planning, compatibility and verification for supported native Xcode projects.</p><p><a class="text-link" href="/PkgLift/cocoapods-to-swiftpm/">Read the CocoaPods to SwiftPM guide →</a></p><p><a href="/PkgLift/case-study/">Explore the documented case study</a> · <a href="/PkgLift/troubleshooting/">Troubleshoot a migration</a></p></section>
+<section class="shell guide-catalog"><h2>Choose and use an app</h2><div class="guide-grid">${discoveryCards}</div></section><section class="shell guide-open-source"><p class="eyebrow">For native Xcode projects</p><h2>Moving from CocoaPods to Swift Package Manager?</h2><p>PkgLift’s documentation covers migration planning, compatibility and verification for supported native Xcode projects.</p><p><a class="text-link" href="/PkgLift/cocoapods-to-swiftpm/">Read the CocoaPods to SwiftPM guide →</a></p><p><a href="/PkgLift/case-study/">Explore the documented case study</a> · <a href="/PkgLift/troubleshooting/">Troubleshoot a migration</a></p></section>
 </main>`+foot);
 
 for (const g of guides) {
