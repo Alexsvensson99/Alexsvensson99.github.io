@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {verifiedOffer} from '../scripts/app-offers.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -79,4 +80,44 @@ test('Perfeggtion has every published language variant and Bokstavsbrus does not
       }
     }
   }
+});
+
+test('store offers match the verified Swedish storefront and visible price, without implying a review or a foreign price',()=>{
+  const basePrices={bokstavsbrus:0,perfeggtion:9};
+  const getApp=route=>JSON.parse(read(route).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(x=>x['@type']==='SoftwareApplication');
+  for(const [slug,price] of Object.entries(basePrices)){
+    const app=apps.find(x=>x.slug===slug),base=getApp('/apps/'+slug+'/');
+    assert.equal(base.offers.price,price);
+    assert.equal(base.offers.priceCurrency,'SEK');
+    assert.equal(base.offers.url,app.storeUrl);
+    const locales=JSON.parse(fs.readFileSync(path.join(root,'data',slug+'-localizations.json'),'utf8'));
+    for(const locale of locales){
+      const application=getApp('/apps/'+slug+'/'+locale.route+'/');
+      if(slug==='bokstavsbrus') assert.deepEqual(application.offers,{'@type':'Offer',price:0,priceCurrency:'SEK',url:locale.storeUrl});
+      else assert.equal(application.offers,undefined,'Do not copy the Swedish price to another storefront');
+    }
+  }
+  for(const locale of JSON.parse(fs.readFileSync(path.join(root,'data/tintward-localizations.json'),'utf8'))){
+    assert.equal(getApp('/apps/tintward/'+(locale.route?locale.route+'/':'')).offers,undefined);
+  }
+});
+
+test('a price or storefront change without a matching verification record suppresses the optional Offer',()=>{
+  const paid=apps.find(x=>x.slug==='perfeggtion'),free=apps.find(x=>x.slug==='bokstavsbrus');
+  const fi=JSON.parse(fs.readFileSync(path.join(root,'data/bokstavsbrus-localizations.json'),'utf8'))[0];
+  assert.ok(verifiedOffer(paid).offers);
+  assert.ok(verifiedOffer(free,fi).offers);
+  for(const changed of [
+    {...paid,price:'19,00 kr'},
+    {...paid,price:'Pris anges i App Store'},
+    {...paid,storeUrl:paid.storeUrl.replace('/se/','/us/')},
+    {...paid,availability:'coming-soon'},
+    {...paid,verifiedStorePrice:undefined},
+    {...paid,verifiedStorePrice:{...paid.verifiedStorePrice,amount:19}},
+    {...paid,verifiedStorePrice:{...paid.verifiedStorePrice,verifiedAt:undefined}},
+    {...free,price:'9,00 kr'}
+  ]) assert.deepEqual(verifiedOffer(changed),{});
+  assert.deepEqual(verifiedOffer(free,{...fi,price:'9,00 kr'}),{});
+  assert.deepEqual(verifiedOffer(free,{...fi,storeUrl:fi.storeUrl.replace('/se/','/fi/')}),{});
+  assert.deepEqual(verifiedOffer(free,{...fi,locale:'xx'}),{});
 });

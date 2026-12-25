@@ -309,3 +309,17 @@ test('public demo is explicitly limited, excluded from search, and cannot send f
  assert.ok(fs.existsSync(path.join(root,'tools/shotlattice/demo/THIRD_PARTY_NOTICES.md')));
  assert.ok(!fs.existsSync(path.join(root,'tools/shotlattice/START.html')),'Paid application must not be published');
 });
+
+test('Swedish ShotLattice links disclose the English-only demo and its return link is product information',()=>{
+  for(const route of ['/','/verktyg/','/verktyg/shotlattice/']){
+    const html=read(route);
+    const labels=[...html.matchAll(/<a[^>]+href="\/prova\/shotlattice\/"[^>]*>([^<]+)<\/a>/g)].map(x=>x[1]);
+    assert.ok(labels.length,route);
+    assert.ok(labels.every(x=>x.includes('på engelska')),route);
+  }
+  const demo=read('/prova/shotlattice/');
+  assert.match(demo, /lang="sv">Produktinfo på svenska<\/a>/);
+  assert.match(demo, /<meta name="robots" content="noindex, follow">/);
+  const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+  assert.ok(!sitemap.includes('/prova/shotlattice/'));
+});

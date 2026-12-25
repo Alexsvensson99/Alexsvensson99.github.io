@@ -8,6 +8,13 @@
     "category": "Mat och dryck",
     "platforms": "iPhone, iPad, Mac och Apple Watch",
     "price": "9,00 kr",
+    "verifiedStorePrice": {
+      "amount": 9,
+      "currency": "SEK",
+      "verifiedAt": "2026-12-25",
+      "storeUrl": "https://apps.apple.com/se/app/perfeggtion/id6757096463",
+      "displayPrices": { "sv": "9,00 kr" }
+    },
     "screenshots": [
       "/apps/assets/perfeggtion-sv-01.webp",
       "/apps/assets/perfeggtion-sv-02.webp",
@@ -69,6 +76,18 @@
     "category": "Ordspel",
     "platforms": "iPhone och iPad",
     "price": "Gratis · köp inuti app",
+    "verifiedStorePrice": {
+      "amount": 0,
+      "currency": "SEK",
+      "verifiedAt": "2026-12-25",
+      "storeUrl": "https://apps.apple.com/se/app/bokstavsbrus/id6757083326",
+      "displayPrices": {
+        "sv": "Gratis · köp inuti app",
+        "fi": "Ilmainen · sovelluksen sisäisiä ostoja",
+        "nb": "Gratis · kjøp i appen",
+        "da": "Gratis · køb i appen"
+      }
+    },
     "screenshots": [
       "/apps/assets/bokstavsbrus-sv-01.webp",
       "/apps/assets/bokstavsbrus-sv-02.webp",
