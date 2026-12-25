@@ -5,6 +5,8 @@ export const categories = {
   print: {sv:'Tryck och hantverk', en:'Print and craft'},
   planning: {sv:'Planering', en:'Planning'},
   production: {sv:'Scen, film och spel', en:'Stage, film and games'},
+  publishing: {sv:'Foto och publicering', en:'Photo and publishing'},
+  inventory: {sv:'Lager och försäljning', en:'Stock and sales'},
   mac: {sv:'Mac-verktyg', en:'Mac tools'}
 };
 
@@ -32,6 +34,8 @@ export function validateTools(products, root) {
     check((category === 'mac') === (p.compatibility === 'mac-chrome-safari'), 'Mac category');
     check(['mac-chrome-safari','desktop-chrome'].includes(p.compatibility)
       && p.format === 'ZIP' && p.entryPoint === 'START.html', 'package');
+    check(p.interfaceLanguage === undefined || p.interfaceLanguage === 'en', 'interface language');
+    check(p.license === undefined || p.license === 'internal-use', 'license');
     check(p.refundDays === undefined || p.refundDays === 30, 'refund policy');
     const assets = {
       thumbnail: `/tools/assets/thumbnails/${slug}-360.webp`,

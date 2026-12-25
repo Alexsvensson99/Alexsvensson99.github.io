@@ -48,6 +48,10 @@ const text = {
     "categories": "Kategorier",
     "demoName": "Prova ShotLattice gratis",
     "mac": "Testat på Mac i Chrome och Safari.",
+    "language": "Verktyget och guiderna är på engelska.",
+    "license": "Licens och projektfiler",
+    "terms": "Köpet gäller den levererade versionen för en person eller en organisation. Du får använda färdiga arbeten av eget material kommersiellt, även för kunder. Behåll verktyget, exemplen och guiderna för internt bruk. Du får inte sälja dem vidare eller erbjuda verktyget som webbtjänst.",
+    "files": "I ZIP-filen finns också ett redigerbart exempel, en snabbguide i PDF, en fullständig guide och licensvillkor. Spara projektet innan du stänger fliken. Projektfilen kan innehålla dina uppgifter i klartext. Håll den privat.",
     "chrome": "Kräver en aktuell version av Google Chrome på dator med JavaScript och lokala nedladdningar aktiverade. Testat på macOS. Övriga system, webbläsare och mobiler är inte verifierade.",
     "package": "Packa upp hela ZIP-filen och öppna START.html i webbläsaren. Verktyget fungerar offline."
   },
@@ -85,6 +89,10 @@ const text = {
     "categories": "Categories",
     "demoName": "Try ShotLattice free",
     "mac": "Tested on Mac in Chrome and Safari.",
+    "language": "The tool and guides are in English.",
+    "license": "License and project files",
+    "terms": "One purchase covers the delivered version for one person or one organization. You can use finished work made from your own material commercially, including for clients. Keep the tool, examples and guides for internal use. You may not resell them or host the tool as a service.",
+    "files": "The ZIP also contains an editable example, a PDF quick start, the full guide and license terms. Save your project before closing the tab. Project files can contain your data in plain text. Keep them private.",
     "chrome": "Requires current desktop Google Chrome with JavaScript and local downloads enabled. Tested on macOS. Other systems, browsers and phones are unverified.",
     "package": "Extract the entire ZIP and open START.html in your browser. The tool works offline."
   }
@@ -219,6 +227,7 @@ function productPage(p, lang) {
     '@type':'SoftwareApplication', '@id':origin+url+'#software', name:p.name,
     description:c.intro, url:origin+url, image:origin+p.cover,
     ...(p.compatibility === 'mac-chrome-safari' ? {operatingSystem:'macOS'} : {softwareRequirements:t.chrome}),
+    ...(p.interfaceLanguage ? {inLanguage:p.interfaceLanguage} : {}),
     applicationCategory:'UtilitiesApplication',
     offers:{'@type':'Offer',price:String(p.price),priceCurrency:p.currency,url:p.gumroadUrl}
   };
@@ -242,12 +251,13 @@ function productPage(p, lang) {
     <p class="product-price">$${p.price} <span>${p.currency} · ${t.once.toLowerCase()}</span></p>
     <div class="tool-actions"><a class="button button-primary" href="${buyLink(p,lang,'hero')}">${purchase} ↗</a>${p.slug==='shotlattice'?`<a class="button button-secondary" href="/prova/shotlattice/">${t.demo}</a>`:''}</div>
     <p class="purchase-note">${t.tax}</p>
-    <p class="subtle">${compatibility(p,lang)}</p>
+    <p class="subtle">${p.interfaceLanguage === 'en' ? `<strong>${t.language}</strong> ` : ''}${compatibility(p,lang)}</p>
   </div>
   ${cover(p,lang)}
 </section>
 <section class="shell product-detail"><div class="detail-copy"><section><p class="eyebrow">${t.who}</p><p class="audience">${esc(c.audience)}</p></section><section><h2>${t.benefits}</h2><ul class="benefit-list">${c.benefits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section><section><h2>${t.steps}</h2><ol class="step-list">${c.steps.map((x,i)=>`<li><span aria-hidden="true">0${i+1}</span><p>${esc(x)}</p></li>`).join('')}</ol></section>
-${p.slug==='shotlattice'?`<section class="demo-section"><h2>${t.demo}</h2><p>${t.demoText}</p>${exportsExample(lang)}<a class="button button-primary" href="/prova/shotlattice/">${t.demo} →</a><p><a href="/tools/assets/shotlattice-sample-exports.zip" download>${t.sample} (.zip)</a></p><h3>${t.watch}</h3><video controls preload="none" poster="/tools/assets/shotlattice-cover.png" width="1280" height="720"><source src="/tools/assets/shotlattice-walkthrough.mp4" type="video/mp4"><track kind="captions" src="/tools/assets/shotlattice-walkthrough-${lang}.vtt" srclang="${lang}" label="${lang==='sv'?'Svenska':'English'}" default></video><p class="subtle">${lang==='sv'?'Stegvis genomgång med verkliga bilder från den begränsade demon.':'Step-by-step walkthrough using actual captures of the limited demo.'}</p></section>`:''}
+${p.license === 'internal-use' ? `<section><h2>${t.license}</h2><p>${t.terms}</p><p>${t.files}</p></section>
+` : ''}${p.slug==='shotlattice'?`<section class="demo-section"><h2>${t.demo}</h2><p>${t.demoText}</p>${exportsExample(lang)}<a class="button button-primary" href="/prova/shotlattice/">${t.demo} →</a><p><a href="/tools/assets/shotlattice-sample-exports.zip" download>${t.sample} (.zip)</a></p><h3>${t.watch}</h3><video controls preload="none" poster="/tools/assets/shotlattice-cover.png" width="1280" height="720"><source src="/tools/assets/shotlattice-walkthrough.mp4" type="video/mp4"><track kind="captions" src="/tools/assets/shotlattice-walkthrough-${lang}.vtt" srclang="${lang}" label="${lang==='sv'?'Svenska':'English'}" default></video><p class="subtle">${lang==='sv'?'Stegvis genomgång med verkliga bilder från den begränsade demon.':'Step-by-step walkthrough using actual captures of the limited demo.'}</p></section>`:''}
 ${guides.some(g=>g.product===p.slug)?`<section class="product-guides"><h2>${lang==='sv'?'Guider och fria mallar':'Guides and free resources'}</h2><p>${lang==='sv'?'Praktiska genomgångar på engelska med exempel att använda i ditt eget arbete.':'Work through an example and take a template for your own project.'}</p><ul>${guides.filter(g=>g.product===p.slug).map(g=>`<li><a href="/guides/${g.slug}/" lang="en">${esc(g.title)}</a></li>`).join('')}</ul></section>`:''}
 ${c.faq?.length?`<section><h2>${t.faq}</h2><div class="faq-list">${c.faq.map(f=>`<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div></section>`:''}</div>
 <aside class="purchase-panel"><h2>${t.included}</h2><p>${t.package}</p><ul>${c.included.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h2>${t.limits}</h2><ul>${c.limits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h2>${t.purchase}</h2><p>${t.purchaseBody}</p>${p.refundDays===30?`<p>${t.refund}</p>`:''}<a class="button button-primary" href="${buyLink(p,lang,'details')}">${purchase} · $${p.price} ${p.currency}</a></aside></section>

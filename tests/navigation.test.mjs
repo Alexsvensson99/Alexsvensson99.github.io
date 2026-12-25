@@ -50,7 +50,7 @@ function structure(html) {
 }
 
 test('all local pages include the same header and one native menu control', () => {
-  assert.ok(pages.size >= 87, 'Expected all local pages, including support pages and demos');
+  assert.ok(pages.size >= 107, 'Expected all local pages, including support pages and demos');
   for (const route of ['/', '/prova/shotlattice/', editor]) assert.ok(pages.has(route), route);
   const reference = structure(headerFor('/', pages.get('/')).outer);
   for (const [route, html] of pages) {

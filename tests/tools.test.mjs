@@ -9,8 +9,18 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const origin='https://www.svensson.design';
 const products=JSON.parse(fs.readFileSync(path.join(root,'data/tools.json'),'utf8'));
 const store='https://itsjustmeal3x.gumroad.com/l/';
-// Independent snapshot of public Gumroad IDs and published USD offers, 2026-12-24.
+// Public Gumroad cards cross-checked against the published USD catalog, 2026-12-25.
 const expected={
+  'catalog-change-preview': {id:'i12f-etfPIxR1bZ-HQuz_Q==', name:'Catalog Change Preview', price:12},
+  'chapter-cut-map': {id:'LlZeTnZCj1m2j3x644WDiA==', name:'Chapter Cut Map', price:9},
+  'equipment-loan-desk': {id:'wFebgVJGYmvJcDcIDePHdg==', name:'Equipment Loan Desk', price:12},
+  'sponsor-evidence-pack': {id:'V0rQHdlV1Sh6aRr2paPZUw==', name:'Sponsor Evidence Pack', price:9},
+  'shift-coverage-audit': {id:'4fed649DpLr2rolgGAzEPg==', name:'Shift Coverage Audit', price:9},
+  'app-store-copy-desk': {id:'_8lodg_vRJsX_n5U8nup6Q==', name:'App Store Copy Desk', price:12},
+  'consignment-reconciliation': {id:'NKUOzyqgnKjUHutHxEU7dw==', name:'Consignment Reconciliation', price:12},
+  'maker-batch-planner': {id:'q4oNBpLSZaYqn1tXpsAXtg==', name:'Maker Batch Planner', price:9},
+  'portrait-run-list': {id:'sTzRNQdnxleXK700gj874w==', name:'Portrait Run List', price:9},
+  'rundown-recovery': {id:'Iwuz6dzA2tlaSODYN6nQHw==', name:'Rundown Recovery', price:12},
   'two-ink-trap-lab': {id:'muUNUE-lDD_BAzocdl_VVw==', name:'Two Ink Trap Lab', price:8},
   'gpx-journey-atlas': {id:'mUIoCANaHYJsKSyXlAbkdQ==', name:'GPX Journey Atlas', price:9},
   'puzzle-reset-lab': {id:'cY6BiukBkbe6l163doF0EA==', name:'Puzzle Reset Lab', price:13},
@@ -30,8 +40,14 @@ const expected={
 };
 const macTools=new Set(['shotlattice','tendercairn','brieflattice','relayfolio','overlayhearth','captionweave']);
 const routes=['/verktyg/','/tools/',...Object.keys(expected).flatMap(slug=>[`/verktyg/${slug}/`,`/tools/${slug}/`])];
-const read=url=>fs.readFileSync(path.join(root,url,'index.html'),'utf8');
+const pages=new Map();
+function read(url){
+ if(!pages.has(url))pages.set(url,fs.readFileSync(path.join(root,url,'index.html'),'utf8'));
+ return pages.get(url);
+}
 const text=html=>html.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const decode=value=>value.replaceAll('&quot;','"').replaceAll('&#39;',"'")
+ .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
 const attr=(tag,name)=>tag.match(new RegExp('\\s'+name+'="([^"]*)"'))?.[1];
 
 // Read the encoded dimensions independently of the HTML and image filenames.
@@ -51,6 +67,10 @@ function webpSize(src){
 
 test('only the verified Gumroad listings appear in the manifest, with matching prices and images',()=>{
  validateTools(products,root);
+ assert.equal(Object.keys(expected).length,26);
+ assert.equal(products.filter(p=>p.compatibility==='mac-chrome-safari').length,6);
+ assert.equal(products.filter(p=>p.compatibility==='desktop-chrome').length,20);
+ assert.equal(products.filter(p=>p.license==='internal-use' && p.interfaceLanguage==='en').length,10);
  assert.deepEqual(products.map(p=>p.slug).sort(),Object.keys(expected).sort());
  assert.equal(new Set(products.map(p=>p.id)).size,Object.keys(expected).length);
  for(const p of products){
@@ -70,7 +90,7 @@ test('only the verified Gumroad listings appear in the manifest, with matching p
 });
 
 test('catalog validation rejects duplicate, unpublished, incomplete or misdirected listings',()=>{
- const [first,second]=products;
+ const [first,second]=products.filter(p=>!macTools.has(p.slug));
  const invalid=[
   [{id:first.id},/duplicate Gumroad ID/],
   [{slug:first.slug},/duplicate slug/],
@@ -91,9 +111,30 @@ test('catalog validation rejects duplicate, unpublished, incomplete or misdirect
  assert.throws(()=>validateTools([first],path.join(root,'tests')),/thumbnail/,'missing image file');
 });
 
+test('the homepage shows the verified count and links each product name to its Swedish page once',()=>{
+ const home=read('/');
+ const count=Object.keys(expected).length;
+ assert.match(text(home),new RegExp('\\b'+count+' offlineverktyg\\b'));
+ const directory=home.match(/<!-- tools:directory -->([\s\S]*?)<!-- \/tools:directory -->/)?.[1];
+ assert.ok(directory,'Missing product directory');
+ const links=[...directory.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+  .filter(([,href])=>!href.startsWith('/verktyg/#'))
+  .map(([,href,name])=>[href,text(name)]);
+ const wanted=Object.entries(expected).map(([slug,p])=>['/verktyg/'+slug+'/',p.name]);
+ assert.deepEqual(links.sort(),wanted.sort());
+});
+
 test('each catalog links to every localized product once per card and never directly to checkout',()=>{
  for(const prefix of ['/verktyg/','/tools/']){
   const html=read(prefix);
+  const sv=prefix==='/verktyg/';
+  const count=Object.keys(expected).length;
+  assert.ok(text(html).includes(count+(sv?' offlineverktyg':' offline tools')),prefix);
+  const mac=html.match(/<section\b[^>]*aria-labelledby="mac"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(mac,prefix+' Mac category');
+  const macLinks=[...mac.matchAll(/<article class="tool-card"[^>]*>([\s\S]*?)<\/article>/g)]
+   .map(([,card])=>attr(card,'href'));
+  assert.deepEqual(macLinks.sort(),[...macTools].map(slug=>prefix+slug+'/').sort(),prefix);
   assert.doesNotMatch(html,/<a\b[^>]*\shref="[^"]*gumroad\.com/i);
   const cards=[...html.matchAll(/<article class="tool-card"[^>]*>([\s\S]*?)<\/article>/g)].map(m=>m[1]);
   assert.equal(cards.length,products.length,prefix);
@@ -120,8 +161,33 @@ test('each catalog links to every localized product once per card and never dire
    const sources=attr(img,'srcset')?.split(',').map(s=>s.trim().split(/\s+/)[0]);
    assert.deepEqual(sources,[p.thumbnail,p.thumbnailLarge],url);
    assert.ok(Number(attr(img,'width'))>0 && attr(img,'width')===attr(img,'height'),url);
-   assert.notEqual(attr(img,'alt'),undefined,url);
+   assert.ok(attr(img,'alt')?.includes(p.name),url);
+   assert.match(attr(img,'alt'),sv?/förhandsvisning/i:/preview/i,url);
   }
+ }
+});
+
+test('catalogs and product pages have unique search titles and descriptions in both languages',()=>{
+ const titles=new Set(), descriptions=new Set();
+ for(const url of routes){
+  const html=read(url);
+  const titleTags=[...html.matchAll(/<title>([^<]+)<\/title>/g)];
+  const descriptionTags=[...html.matchAll(/<meta name="description" content="([^"]+)">/g)];
+  assert.equal(titleTags.length,1,url);
+  assert.equal(descriptionTags.length,1,url);
+  const title=decode(titleTags[0][1]), description=decode(descriptionTags[0][1]);
+  for(const [values,value] of [[titles,title],[descriptions,description]]){
+   const key=value.trim().replace(/\s+/g,' ').toLowerCase();
+   assert.ok(key && !values.has(key),url+' empty or duplicate metadata: '+value);
+   values.add(key);
+  }
+  const [,prefix,slug]=url.split('/');
+  if(!slug)continue;
+  const lang=prefix==='verktyg'?'sv':'en';
+  const copy=products.find(p=>p.slug===slug)[lang];
+  assert.ok(title.includes(expected[slug].name),url);
+  assert.equal(title,copy.title,url);
+  assert.equal(description,copy.description,url);
  }
 });
 
@@ -143,6 +209,7 @@ test('every tool page has readable static copy, one H1, self canonical and recip
 test('localized offer, cover, test environment and checkout buttons match each verified product',()=>{
  for(const p of products) for(const prefix of ['/verktyg/','/tools/']){
   const url=prefix+p.slug+'/', html=read(url);
+  const lang=prefix==='/verktyg/'?'sv':'en';
   const {name,price}=expected[p.slug];
   const json=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const app=json['@graph'].find(x=>x['@type']==='SoftwareApplication');
@@ -162,19 +229,42 @@ test('localized offer, cover, test environment and checkout buttons match each v
   assert.equal(Number(attr(cover,'width')),p.coverWidth,url);
   assert.equal(Number(attr(cover,'height')),p.coverHeight,url);
   assert.ok(attr(cover,'alt')?.trim(),url);
+  assert.equal(decode(attr(cover,'alt')),p[lang].alt,url);
+  for(const key of ['og:image:alt','twitter:image:alt']){
+   assert.ok(html.includes(key+'" content="'+attr(cover,'alt')+'"'),url+' '+key);
+  }
   const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
   const visible=text(main);
   assert.ok(visible.includes('$'+price+' USD'),url);
   assert.match(visible,/\bChrome\b/,url);
   assert.match(visible,/\bMac(?:OS)?\b/i,url);
-  if(!macTools.has(p.slug))assert.doesNotMatch(visible,/\b30[\s‑–-]*(?:day|dag)/i,url);
+  if(macTools.has(p.slug)){
+   assert.match(visible,/\bSafari\b/,url);
+  }else{
+   assert.match(visible,/Google Chrome.*JavaScript/,url);
+   assert.ok(visible.includes(app.softwareRequirements),url);
+   if(p.license==='internal-use'){
+    assert.equal(app.inLanguage,'en',url);
+    assert.match(visible,lang==='sv'?/guiderna är på engelska/:/guides are in English/,url);
+    assert.match(visible,lang==='sv'?/Licens och projektfiler/:/License and project files/,url);
+    assert.match(visible,lang==='sv'?/klartext/:/plain text/,url);
+   }
+   assert.doesNotMatch(visible,/\b30[\s‑–-]*(?:day|dag)/i,url);
+  }
   const links=[...main.matchAll(/<a\b[^>]*\shref="([^"]*gumroad\.com[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)];
   assert.equal(links.length,2,url);
-  for(const [,link,label] of links){
+  for(const [index,[,link,label]] of links.entries()){
    const target=new URL(link.replaceAll('&amp;','&'));
    assert.equal(target.origin+target.pathname,store+p.slug,url);
-   assert.equal(target.searchParams.get('utm_source'),'svensson-design',url);
+   const position=index===0?'hero':'details';
+   assert.equal(target.hash,'',url);
+   assert.equal(target.searchParams.size,4,url);
+   assert.deepEqual(Object.fromEntries(target.searchParams),{
+    utm_source:'svensson-design',utm_medium:'website',utm_campaign:'tools_launch_2026_09',
+    utm_content:[p.slug,lang,position].join('_')
+   },url);
    assert.ok(text(label).includes(name),url);
+   assert.match(text(label),lang==='sv'?/^Köp\b/:/^Buy\b/,url);
    if(target.searchParams.get('utm_content').endsWith('_details'))assert.ok(text(label).includes('$'+price+' USD'),url);
   }
   assert.doesNotMatch(html,/\$\$/);
