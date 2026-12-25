@@ -2,8 +2,8 @@
   {
     "slug": "perfeggtion",
     "name": "Perfeggtion",
-    "tagline": "Äggklocka för perfekta ägg",
-    "description": "Välj den konsistens du vill ha och följ en tydlig timer, med inställningar när du behöver finjustera.",
+    "tagline": "Äggklocka för olika kokgrader i samma kastrull",
+    "description": "Koka upp till åtta ägg fördelade på högst fyra grupper med olika konsistenser i samma kastrull. Perfeggtion visar när varje grupp ska tas upp och kylas.",
     "storeUrl": "https://apps.apple.com/se/app/perfeggtion/id6757096463",
     "category": "Mat och dryck",
     "platforms": "iPhone, iPad, Mac och Apple Watch",
@@ -16,17 +16,17 @@
       "displayPrices": { "sv": "9,00 kr" }
     },
     "screenshots": [
+      "/apps/assets/perfeggtion-sv-03.webp",
       "/apps/assets/perfeggtion-sv-01.webp",
       "/apps/assets/perfeggtion-sv-02.webp",
-      "/apps/assets/perfeggtion-sv-03.webp",
       "/apps/assets/perfeggtion-sv-04.webp",
       "/apps/assets/perfeggtion-sv-05.webp",
       "/apps/assets/perfeggtion-sv-06.webp"
     ],
     "benefits": [
+      "Koka upp till åtta ägg fördelade på högst fyra grupper med olika konsistenser i samma kastrull och följ en tydlig uttagsordning.",
       "Välj mellan fyra utgångslägen för gulan och starta med ett tryck.",
       "Anpassa när det behövs: äggens storlek, starttemperatur, vattenstart, kylning och höjd.",
-      "Koka olika önskemål i samma kastrull med upp till fyra grupper och en tydlig uttagsordning.",
       "Följ en aktiv kokning på låsskärm och i Dynamic Island, eller spara en favorit för nästa gång."
     ],
     "steps": [
@@ -55,9 +55,9 @@
     ],
     "guide": "/guider/koka-agg-olika-konsistens/",
     "screenshotCaptions": [
+      "Batchkokning: två grupper med olika konsistenser, upp till åtta ägg",
       "Starta med ett tryck",
       "Välj konsistens på gulan",
-      "Koka flera olika konsistenser tillsammans",
       "Få vägledning om värmen på spisen",
       "Finjustera kokningen efter köket",
       "Följ timern medan äggen kokar"
@@ -89,7 +89,6 @@
       }
     },
     "screenshots": [
-      "/apps/assets/bokstavsbrus-sv-01.webp",
       "/apps/assets/bokstavsbrus-sv-02.webp",
       "/apps/assets/bokstavsbrus-sv-03.webp"
     ],
@@ -125,8 +124,7 @@
     ],
     "guide": "/guider/svenskt-ordspel-utan-reklam/",
     "screenshotCaptions": [
-      "Spelöversikten på svenska",
-      "Ett svenskt minikorsord",
+      "Ett svenskt minikorsord med bokstavshjul på nivå 501",
       "En klar svensk nivå"
     ],
     "screenshotWidth": 598,

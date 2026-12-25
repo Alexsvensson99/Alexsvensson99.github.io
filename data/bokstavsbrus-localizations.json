@@ -41,6 +41,7 @@
     ],
     "disclosure": "Peli on tällä hetkellä saatavilla vain ruotsiksi. Ainoastaan tämä verkkosivu on käännetty suomeksi.",
     "caption": "Kuvakaappaus ruotsinkielisestä pelistä.",
+    "screenshotCaptions": ["Ruotsinkielinen sanaristikko ja kirjainpyörä tasolla 501", "Ruotsinkielinen ilmoitus suoritetusta tasosta"],
     "labels": {
       "skip": "Siirry sisältöön",
       "nav": "Päävalikko",
@@ -68,7 +69,6 @@
       "privacy": "Lue Googlen tietosuojakäytäntö."
     },
     "screenshots": [
-      "/apps/assets/bokstavsbrus-sv-01.webp",
       "/apps/assets/bokstavsbrus-sv-02.webp",
       "/apps/assets/bokstavsbrus-sv-03.webp"
     ],
@@ -117,6 +117,7 @@
     ],
     "disclosure": "Spillet er for tiden kun tilgjengelig på svensk. Det er bare denne nettsiden som er oversatt til norsk.",
     "caption": "Skjermbilde fra spillet på svensk.",
+    "screenshotCaptions": ["Svensk minikryssord med bokstavhjul på nivå 501", "Svensk melding om fullført nivå"],
     "labels": {
       "skip": "Hopp til innholdet",
       "nav": "Hovedmeny",
@@ -144,7 +145,6 @@
       "privacy": "Les Googles personvernregler."
     },
     "screenshots": [
-      "/apps/assets/bokstavsbrus-sv-01.webp",
       "/apps/assets/bokstavsbrus-sv-02.webp",
       "/apps/assets/bokstavsbrus-sv-03.webp"
     ],
@@ -193,6 +193,7 @@
     ],
     "disclosure": "Spillet er i øjeblikket kun tilgængeligt på svensk. Det er kun denne hjemmeside, der er oversat til dansk.",
     "caption": "Skærmbillede fra det svensksprogede spil.",
+    "screenshotCaptions": ["Svensk minikrydsord med bogstavhjul på niveau 501", "Svensk besked om gennemført niveau"],
     "labels": {
       "skip": "Gå til indhold",
       "nav": "Hovedmenu",
@@ -220,7 +221,6 @@
       "privacy": "Læs Googles privatlivspolitik."
     },
     "screenshots": [
-      "/apps/assets/bokstavsbrus-sv-01.webp",
       "/apps/assets/bokstavsbrus-sv-02.webp",
       "/apps/assets/bokstavsbrus-sv-03.webp"
     ],

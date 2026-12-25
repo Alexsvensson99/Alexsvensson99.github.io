@@ -121,3 +121,28 @@ test('a price or storefront change without a matching verification record suppre
   assert.deepEqual(verifiedOffer(free,{...fi,storeUrl:fi.storeUrl.replace('/se/','/fi/')}),{});
   assert.deepEqual(verifiedOffer(free,{...fi,locale:'xx'}),{});
 });
+
+test('the Bokstavsbrus hero uses the real puzzle rather than the obsolete 700-level overview',()=>{
+  for(const route of ['/apps/bokstavsbrus/','/apps/bokstavsbrus/fi/','/apps/bokstavsbrus/nb/','/apps/bokstavsbrus/da/']){
+    const html=read(route);
+    const hero=html.match(/<figure class="app-shot">[\s\S]*?<\/figure>/)?.[0];
+    assert.match(hero,/src="\/apps\/assets\/bokstavsbrus-sv-02\.webp"/);
+    assert.match(hero,/alt="[^"]*501[^"]*"/);
+    assert.doesNotMatch(html,/bokstavsbrus-sv-01\.webp/);
+    assert.ok(html.includes('app-language-notice'));
+  }
+  assert.doesNotMatch(read('/guider/svenskt-ordspel-utan-reklam/'),/bokstavsbrus-sv-01\.webp/);
+});
+test('Perfeggtion Swedish and English heroes lead with the actual Smart Batch screenshot and accurate capacity',()=>{
+  for(const [route,asset,capacity] of [
+    ['/apps/perfeggtion/','perfeggtion-sv-03.webp',/upp till åtta ägg fördelade på högst fyra grupper/],
+    ['/apps/perfeggtion/en/','perfeggtion-en-03.webp',/up to eight eggs across up to four groups/]
+  ]){
+    const html=read(route);
+    const hero=html.match(/<section class="shell app-hero">[\s\S]*?<\/section>/)?.[0];
+    assert.ok(hero.includes('src="/apps/assets/'+asset+'"'));
+    assert.match(hero,capacity);
+    assert.match(hero,/alt="[^"]*(?:Batchkokning|Smart Batch)[^"]*"/);
+    assert.doesNotMatch(hero,/1\.5\.2/);
+  }
+});

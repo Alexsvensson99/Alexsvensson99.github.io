@@ -3,8 +3,8 @@
     "locale": "en",
     "native": "English",
     "ogLocale": "en_US",
-    "tagline": "Egg timer, your way",
-    "description": "Choose the yolk texture you prefer, start a guided timer, and cook different preferences in one pan.",
+    "tagline": "Egg timer for different doneness levels in one pan",
+    "description": "Cook up to eight eggs across up to four groups with different yolk textures in one saucepan. Perfeggtion guides you through when to take out and cool each group.",
     "category": "Food & drink",
     "platforms": "iPhone, iPad, Mac and Apple Watch",
     "price": "One-time purchase",
@@ -35,13 +35,14 @@
     },
     "storeUrl": "https://apps.apple.com/us/app/perfeggtion/id6757096463",
     "screenshots": [
+      "/apps/assets/perfeggtion-en-03.webp",
       "/apps/assets/perfeggtion-en-01.webp",
       "/apps/assets/perfeggtion-en-02.webp",
-      "/apps/assets/perfeggtion-en-03.webp",
       "/apps/assets/perfeggtion-en-04.webp",
       "/apps/assets/perfeggtion-en-05.webp",
       "/apps/assets/perfeggtion-en-06.webp"
     ],
+    "screenshotCaptions": ["Smart Batch: two groups with different yolk textures, up to eight eggs", "Start a guided timer with one tap", "Choose yolk texture", "Get guidance on stove heat", "Fine-tune timing for your kitchen", "Follow the timer as the eggs cook"],
     "screenshotGroup": "en"
   },
   {

@@ -56,4 +56,6 @@ These are open decisions, not confirmation that the website is broken.
 
 The client receives the following selected fictional files: `harbor-loop-handover.md` (this handbook), `harbor-loop-checklist.csv` (the honest completion list), `event-card-image-guide.png` (a landscape-crop and alternative-text reminder), and the selected logo file. The private working project and internal comments remain separate. The client confirms receipt by naming any missing item; that acknowledgement confirms package receipt.
 
-For a local tool that helps select client sections and attachments before export, see Relayfolio: /tools/relayfolio/.
+For a local tool that helps select client sections and attachments before export, see [Relayfolio](https://www.svensson.design/tools/relayfolio/).
+
+[Download the editable checklist](https://www.svensson.design/guides/website-handover-checklist/).

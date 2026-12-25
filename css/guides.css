@@ -15,3 +15,5 @@
         --download-line: #305452;
     }
 }
+
+.guide-downloads[aria-labelledby="quick-resources"]{margin-bottom:2.5rem}.guide-downloads[aria-labelledby="quick-resources"] h2{margin-top:0}

@@ -82,3 +82,20 @@ test('home, product pages and the guide library provide reciprocal discoverable 
     for(const prefix of ['tools','verktyg'])assert.ok(read(`/${prefix}/${g.product}/`).includes(link));
   }
 });
+
+test('the handover guide puts the free checklist and sample ahead of the long article and makes the optional paid tool explicit',()=>{
+  const html=read('/guides/website-handover-checklist/');
+  const quick=html.match(/<section class="guide-downloads" aria-labelledby="quick-resources">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(quick);
+  assert.ok(html.indexOf(quick)<html.indexOf('<div class="guide-layout">'));
+  assert.ok(quick.includes('href="/guides/assets/website-handover-checklist.md" download'));
+  assert.ok(quick.includes('href="/guides/website-handover-example/"'));
+  assert.ok(quick.includes('href="/tools/relayfolio/"'));
+  assert.match(quick,/One-time purchase: \$19 USD/);
+  for(const name of ['website-handover-checklist','website-handover-example']){
+    const md=fs.readFileSync(path.join(root,'guides/assets',name+'.md'),'utf8');
+    assert.match(md,/\[Relayfolio\]\(https:\/\/www\.svensson\.design\/tools\/relayfolio\/\)/);
+    assert.doesNotMatch(md,/Relayfolio:\s*\/tools/);
+  }
+  assert.doesNotMatch(read('/guides/website-handover-example/'),/id="quick-resources"/);
+});

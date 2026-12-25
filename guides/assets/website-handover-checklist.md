@@ -45,4 +45,6 @@ Use this file after a website delivery to prepare a clear client package. Adapt 
 
 ## Notes
 
-This checklist is a working template, not a security audit, backup confirmation, legal review, or service guarantee. You may copy and adapt this free template for your own client work. For a local way to select client sections, checklist items, and attachments before export, see Relayfolio: /tools/relayfolio/.
+This checklist is a working template, not a security audit, backup confirmation, legal review, or service guarantee. You may copy and adapt this free template for your own client work. For a local way to select client sections, checklist items, and attachments before export, see [Relayfolio](https://www.svensson.design/tools/relayfolio/).
+
+[Read the filled fictional example](https://www.svensson.design/guides/website-handover-example/).
