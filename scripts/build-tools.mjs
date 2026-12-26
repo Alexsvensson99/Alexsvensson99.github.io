@@ -38,11 +38,11 @@ const text = {
     "demoText": "Prova ett exempel med en bild, ett språk och ett iPhone-format direkt i webbläsaren. Dina filer behandlas i din webbläsare. Fullversionen köps separat.",
     "sample": "Ladda ned exempel på färdiga exporter",
     "watch": "Se den korta genomgången",
-    "overviewTitle": "Offlineverktyg för tryck, planering och Mac | Svensson.design",
-    "overviewDescription": "Skapa en GPX-affisch, planera ett scenbyte eller förbered App Store-bilder. Jämför verktyg, filformat och priser. Köp en gång via Gumroad.",
-    "headline": "Verktyg för dina projekt",
-    "intro": "Från tryckprov till appskärmbilder. Köp en gång på Gumroad och arbeta lokalt i webbläsaren.",
-    "eyebrow": "offlineverktyg · Voxlessa",
+    "overviewTitle": "Offlineverktyg och 4K-filmer | Svensson.design",
+    "overviewDescription": "Jämför offlineverktyg för tryck, planering och support eller välj tysta 4K-filmer för privat visning. Se filformat, krav och priser före köp på Gumroad.",
+    "headline": "Verktyg och 4K-filmer",
+    "intro": "Arbeta lokalt i webbläsaren eller ladda ner tysta filmer för privat visning. Engångsköp via Gumroad.",
+    "eyebrow": "digitala produkter · Voxlessa",
     "footer": "Byggt av Alexander Svensson · Säljs som Voxlessa på Gumroad",
     "on": "på",
     "categories": "Kategorier",
@@ -79,11 +79,11 @@ const text = {
     "demoText": "Try one example image, one language and one iPhone format in your browser. Your files are processed in your browser. The full version is sold separately.",
     "sample": "Download sample screenshot exports",
     "watch": "Watch the short walkthrough",
-    "overviewTitle": "Offline tools for print, planning and Mac | Svensson.design",
-    "overviewDescription": "Turn GPX tracks into a poster, plan a stage change or prepare App Store screenshots. Compare downloads, file formats and prices. Buy once on Gumroad.",
-    "headline": "Tools for your projects",
-    "intro": "From print proofs to app screenshots. Buy once on Gumroad and work locally in your browser.",
-    "eyebrow": "offline tools · Voxlessa",
+    "overviewTitle": "Offline tools and 4K video loops | Svensson.design",
+    "overviewDescription": "Compare offline tools for print, planning and support, or choose silent 4K video loops for private viewing. Check formats and prices before buying on Gumroad.",
+    "headline": "Tools and 4K videos",
+    "intro": "Work offline in your browser or download silent films for private viewing. Buy once on Gumroad.",
+    "eyebrow": "digital products · Voxlessa",
     "footer": "Built by Alexander Svensson · Sold as Voxlessa on Gumroad",
     "on": "on",
     "categories": "Categories",
@@ -95,6 +95,21 @@ const text = {
     "files": "The ZIP also contains an editable example, a PDF quick start, the full guide and license terms. Save your project before closing the tab. Project files can contain your data in plain text. Keep them private.",
     "chrome": "Requires current desktop Google Chrome with JavaScript and local downloads enabled. Tested on macOS. Other systems, browsers and phones are unverified.",
     "package": "Extract the entire ZIP and open START.html in your browser. The tool works offline."
+  }
+};
+
+const videoText = {
+  sv: {
+    all: 'Alla produkter', benefits: 'De fem filmerna', steps: 'Så spelar du upp filmerna',
+    related: 'Fler 4K-filmer',
+    playback: 'Manuell uppspelning i en kompatibel 4K-spelare. Ingen installerbar skärmsläckare, app för levande bakgrundsbilder eller Apple TV-app ingår.',
+    package: 'Nedladdning för privat visning på egna enheter inom hushållet. Du får inte dela filerna utanför hushållet, sälja dem vidare, publicera, strömma eller visa dem offentligt. Kommersiell användning kräver en separat skriftlig licens.'
+  },
+  en: {
+    all: 'All products', benefits: 'The five films', steps: 'How to play the films',
+    related: 'More 4K videos',
+    playback: 'Manual playback in a compatible 4K player. No installable screensaver, live wallpaper app or Apple TV app is included.',
+    package: 'Download for private household viewing on personal devices only. Do not share files outside your household, resell, publish, stream or display them publicly. Commercial use requires a separate written license.'
   }
 };
 
@@ -125,7 +140,7 @@ function head(lang, title, description, url, product, schema) {
 ${navigation(url,lang)}
 <div class="shell language-row"><a class="language-link" href="${alternate}" lang="${text[lang].other}" hreflang="${text[lang].other}">${text[lang].lang}</a></div>`;
 }
-const foot = lang => `<footer class="tools-footer"><div class="shell"><p>${text[lang].footer}</p><a href="${route(lang)}">${text[lang].all}</a><a href="/#about-tools">${text[lang].about}</a>${lang==='sv'?`<a href="/guides/" lang="en">Guides in English</a>`:''}<a href="/">Svensson.design</a><button class="footer-button" type="button" data-consent-settings>${lang==='sv'?'Cookieinställningar':'Cookie settings'}</button></div></footer></body></html>\n`;
+const foot = (lang, label) => `<footer class="tools-footer"><div class="shell"><p>${text[lang].footer}</p><a href="${route(lang)}">${label}</a><a href="/#about-tools">${text[lang].about}</a>${lang==='sv'?`<a href="/guides/" lang="en">Guides in English</a>`:''}<a href="/">Svensson.design</a><button class="footer-button" type="button" data-consent-settings>${lang==='sv'?'Cookieinställningar':'Cookie settings'}</button></div></footer></body></html>\n`;
 function exportsExample(lang) {
  return `<figure class="shot-art"><div class="export-strip">${['headline','side','subtitle'].map(layout=>`<img src="/tools/assets/shotlattice-export-${layout}.png" alt="${lang==='sv'?'Exempel på exporterad skärmbild':'Exported screenshot example'}: ${layout}" width="1320" height="2868" loading="lazy" decoding="async">`).join('')}</div><figcaption>${text[lang].example}</figcaption></figure>`;
 }
@@ -167,13 +182,13 @@ function catalog(lang) {
   };
   const nav = groups.map(g => `<a href="#${g.id}">${g.names[lang]} <span>${g.items.length}</span></a>`).join('\n');
   const sections = groups.map((group, i) => {
-    const cols = group.items.length % 3 === 0 ? 3 : 4;
+    const cols = group.items.length <= 3 || group.items.length % 3 === 0 ? 3 : 4;
     return `<section class="shell tool-catalog" aria-labelledby="${group.id}">
   <div class="category-heading">
     <h2 id="${group.id}" tabindex="-1">${group.names[lang]}</h2>
 ${i ? `<a href="#catalog-title">${t.categories} ↑</a>` : ''}
   </div>
-${group.id === 'mac' ? `<p class="category-note">${t.mac} <a href="/prova/shotlattice/">${t.demoName} →</a></p>` : ''}
+${group.id === 'mac' ? `<p class="category-note">${t.mac} <a href="/prova/shotlattice/">${t.demoName}&#160;→</a></p>` : ''}
   <div class="tools-grid cols-${cols}">
     ${group.items.map(p => card(p, lang, cols, {first:p === items[0], catalogCard:true})).join('\n')}
   </div>
@@ -184,12 +199,12 @@ ${group.id === 'mac' ? `<p class="category-note">${t.mac} <a href="/prova/shotla
   <section class="shell tools-intro" aria-labelledby="catalog-title">
     <p class="eyebrow">${items.length} ${t.eyebrow}</p>
     <h1 id="catalog-title" tabindex="-1">${t.headline}</h1>
-    <p class="tools-lead">${t.intro} <a href="/prova/shotlattice/">${t.demoName} →</a></p>
+    <p class="tools-lead">${t.intro} <a href="/prova/shotlattice/">${t.demoName}&#160;→</a></p>
     <nav class="tool-jumps" aria-label="${t.categories}">${nav}</nav>
   </section>
   ${sections}
   <p class="shell subtle catalog-note">${t.tax}</p>
-</main>` + foot(lang));
+</main>` + foot(lang, videoText[lang].all));
 }
 
 function buildHome() {
@@ -213,25 +228,32 @@ function buildHome() {
 }
 
 function cover(p, lang) {
-  return `<img class="product-cover" src="${p.cover}" alt="${esc(p[lang].alt)}" width="${p.coverWidth}" height="${p.coverHeight}" fetchpriority="high" decoding="async">`;
+  const responsive = p.screenCover ? ` srcset="${p.screenCover} 1200w" sizes="(max-width: 720px) 100vw, 50vw"` : '';
+  return `<img class="product-cover"${responsive} src="${p.cover}" alt="${esc(p[lang].alt)}" width="${p.coverWidth}" height="${p.coverHeight}" fetchpriority="high" decoding="async">`;
 }
 
 function compatibility(p, lang) {
+  if (p.kind === 'video') return videoText[lang].playback;
   const t = text[lang];
   return p.compatibility === 'mac-chrome-safari' ? t.mac : t.chrome;
 }
 
 function productPage(p, lang) {
-  const t = text[lang], c = p[lang], url = route(lang,p.slug);
-  const app = {
-    '@type':'SoftwareApplication', '@id':origin+url+'#software', name:p.name,
-    description:c.intro, url:origin+url, image:origin+p.cover,
-    ...(p.compatibility === 'mac-chrome-safari' ? {operatingSystem:'macOS'} : {softwareRequirements:t.chrome}),
-    ...(p.interfaceLanguage ? {inLanguage:p.interfaceLanguage} : {}),
-    applicationCategory:'UtilitiesApplication',
+  const video = p.kind === 'video';
+  const t = video ? {...text[lang], ...videoText[lang]} : text[lang];
+  const c = p[lang], url = route(lang,p.slug);
+  const product = {
+    '@type':video ? 'Product' : 'SoftwareApplication',
+    '@id':origin+url+(video ? '#product' : '#software'),
+    name:p.name, description:c.intro, url:origin+url, image:origin+p.cover,
+    ...(!video && {
+      ...(p.compatibility === 'mac-chrome-safari' ? {operatingSystem:'macOS'} : {softwareRequirements:t.chrome}),
+      ...(p.interfaceLanguage ? {inLanguage:p.interfaceLanguage} : {}),
+      applicationCategory:'UtilitiesApplication'
+    }),
     offers:{'@type':'Offer',price:String(p.price),priceCurrency:p.currency,url:p.gumroadUrl}
   };
-  const schema = {'@context':'https://schema.org','@graph':[app,{
+  const schema = {'@context':'https://schema.org','@graph':[product,{
     '@type':'BreadcrumbList',itemListElement:[
       {'@type':'ListItem',position:1,name:t.all,item:origin+route(lang)},
       {'@type':'ListItem',position:2,name:p.name,item:origin+url}
@@ -263,7 +285,7 @@ ${c.faq?.length?`<section><h2>${t.faq}</h2><div class="faq-list">${c.faq.map(f=>
 <aside class="purchase-panel"><h2>${t.included}</h2><p>${t.package}</p><ul>${c.included.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h2>${t.limits}</h2><ul>${c.limits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h2>${t.purchase}</h2><p>${t.purchaseBody}</p>${p.refundDays===30?`<p>${t.refund}</p>`:''}<a class="button button-primary" href="${buyLink(p,lang,'details')}">${purchase} · $${p.price} ${p.currency}</a></aside></section>
 
 ${related.length ? `<section class="shell tool-catalog"><h2>${t.related}</h2><div class="tools-grid">${related.map(item=>card(item,lang,3)).join('')}</div></section>` : ''}
-</main>` + foot(lang));
+</main>` + foot(lang, t.all));
 }
 
 buildToolTracking(root, products);

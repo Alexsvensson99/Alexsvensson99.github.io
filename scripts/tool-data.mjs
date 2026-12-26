@@ -7,7 +7,9 @@ export const categories = {
   production: {sv:'Scen, film och spel', en:'Stage, film and games'},
   publishing: {sv:'Foto och publicering', en:'Photo and publishing'},
   inventory: {sv:'Lager och försäljning', en:'Stock and sales'},
-  mac: {sv:'Mac-verktyg', en:'Mac tools'}
+  team: {sv:'Test och support', en:'Testing and support'},
+  mac: {sv:'Mac-verktyg', en:'Mac tools'},
+  video: {sv:'4K-filmer', en:'4K videos'}
 };
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -32,15 +34,23 @@ export function validateTools(products, root) {
     check(p.currency === 'USD' && Number.isFinite(price) && price > 0 && Number(price.toFixed(2)) === price, 'price');
     check(p.gumroadUrl === 'https://itsjustmeal3x.gumroad.com/l/' + slug, 'checkout');
     check((category === 'mac') === (p.compatibility === 'mac-chrome-safari'), 'Mac category');
-    check(['mac-chrome-safari','desktop-chrome'].includes(p.compatibility)
-      && p.format === 'ZIP' && p.entryPoint === 'START.html', 'package');
-    check(p.interfaceLanguage === undefined || p.interfaceLanguage === 'en', 'interface language');
-    check(p.license === undefined || p.license === 'internal-use', 'license');
+    const video = p.kind === 'video';
+    check((p.kind === undefined || video) && video === (category === 'video'), 'product type');
+    if (video) {
+      check(p.compatibility === 'mp4-4k' && p.format === 'MP4' && p.license === 'private-household'
+        && p.entryPoint === undefined && p.interfaceLanguage === undefined, 'video package');
+    } else {
+      check(['mac-chrome-safari','desktop-chrome'].includes(p.compatibility)
+        && p.format === 'ZIP' && p.entryPoint === 'START.html', 'package');
+      check(p.interfaceLanguage === undefined || p.interfaceLanguage === 'en', 'interface language');
+      check(p.license === undefined || p.license === 'internal-use', 'license');
+    }
     check(p.refundDays === undefined || p.refundDays === 30, 'refund policy');
     const assets = {
       thumbnail: `/tools/assets/thumbnails/${slug}-360.webp`,
       thumbnailLarge: `/tools/assets/thumbnails/${slug}-720.webp`,
-      cover: `/tools/assets/${slug}-cover.png`
+      cover: `/tools/assets/${slug}-cover.${video ? 'jpg' : 'png'}`,
+      ...(video ? {screenCover: `/tools/assets/${slug}-cover.webp`} : {})
     };
     for (const [field, url] of Object.entries(assets)) {
       check(p[field] === url && fs.existsSync(path.join(root, url)), field);

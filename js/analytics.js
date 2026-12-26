@@ -6,6 +6,7 @@
     // Generated from the public catalog by scripts/build-tool-tracking.mjs.
     var toolSlugs = [
         "app-store-copy-desk",
+        "backlog-triage-desk",
         "bakery-day-planner",
         "brieflattice",
         "captionweave",
@@ -14,23 +15,32 @@
         "consignment-reconciliation",
         "elective-choice-matcher",
         "equipment-loan-desk",
+        "european-capitals-4k",
         "gpx-journey-atlas",
+        "hst-quilt-studio",
         "jacket-tile-studio",
+        "locale-review-exchange",
         "maker-batch-planner",
         "offcut-layout-planner",
         "overlayhearth",
+        "photo-pick-review",
         "portrait-run-list",
         "puzzle-reset-lab",
         "relayfolio",
         "rundown-recovery",
         "scene-continuity-check",
         "seat-renewal-planner",
+        "shared-market-booth",
         "shift-coverage-audit",
         "shotlattice",
         "sponsor-evidence-pack",
         "stage-changeover-map",
+        "support-desk-drills",
         "tendercairn",
-        "two-ink-trap-lab"
+        "the-slow-meridian-five-earth-loops",
+        "two-ink-trap-lab",
+        "usability-test-studio",
+        "workshop-rotation-cards"
     ];
     var appStoreProducts = {
         "6757083326": "bokstavsbrus",
