@@ -2998,5 +2998,167 @@
       ]
     },
     "screenCover": "/tools/assets/european-capitals-4k-cover.webp"
+  },
+  {
+    "id": "vQurwRoE5_fplJdYGbJvyA==",
+    "slug": "print-crop-proofs",
+    "name": "Print Crop Proofs",
+    "category": "print",
+    "status": "Published",
+    "verifiedAt": "2026-12-27T11:17:25.000Z",
+    "price": 9,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/print-crop-proofs",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "license": "internal-use",
+    "interfaceLanguage": "en",
+    "thumbnail": "/tools/assets/thumbnails/print-crop-proofs-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/print-crop-proofs-720.webp",
+    "cover": "/tools/assets/print-crop-proofs-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Beskär motiv för flera ramstorlekar – Print Crop Proofs",
+      "description": "Se vilken del av motivet som försvinner i olika ramar. Skydda viktiga detaljer, justera beskärningen och exportera upp till åtta JPEG-storlekar.",
+      "short": "Se om motivet ryms i olika ramar och kontrollera upplösningen innan du exporterar.",
+      "headline": "Behåll hela titeln när du byter ramformat.",
+      "intro": "En affisch kan passa perfekt i en ram och tappa en rad text i nästa. Markera det du vill behålla och jämför beskärningen i flera storlekar sida vid sida.",
+      "audience": "För illustratörer och säljare som vill erbjuda samma motiv i flera storlekar för utskrift.",
+      "benefits": [
+        "Se vilken kant som skär in i det markerade området.",
+        "Flytta utsnittet för varje storlek eller lägg till en färgad ram.",
+        "Kontrollera att originalet räcker till för vald upplösning utan att förstora bilden."
+      ],
+      "steps": [
+        "Öppna en PNG- eller JPEG-bild och markera den del av motivet du vill skydda.",
+        "Välj en till åtta storlekar och ange en upplösning mellan 72 och 450 PPI.",
+        "Justera utsnitten och kontrollera varje bild innan du laddar ner paketet."
+      ],
+      "included": [
+        "ZIP med JPEG-bilder med angiven pixeltäthet och en storleksguide i HTML för kunden",
+        "Separat kontrollrapport i CSV och redigerbar projektfil i JSON",
+        "Övningsbilden Saltwater.png och Size-reference.txt i mappen Extras"
+      ],
+      "limits": [
+        "Ett original på högst 30 MiB, 36 megapixlar och 9 000 pixlar per sida.",
+        "Export endast i JPEG. Högst 25 megapixlar och 8 000 pixlar per sida för varje bild. Hela serien får omfatta högst 75 megapixlar och 75 MiB JPEG-filer.",
+        "Ingen uppförstoring, ICC-hantering, CMYK, utfall eller anslutning till fotolabb. Beställ ett provtryck för att bedöma det fysiska resultatet.",
+        "Använd egna motiv för kommersiella exporter. Exempelbilden är till för övning."
+      ],
+      "alt": "Kustmotivet Saltwater visas i fyra ramformat bredvid originalet. Alla fyra utsnitt är klara för export i 300 PPI."
+    },
+    "en": {
+      "title": "Check wall art crops and resolution – Print Crop Proofs",
+      "description": "Check how the same artwork fits different frames. Protect important details, adjust each crop and export up to eight JPEG sizes with a buyer’s guide.",
+      "short": "Check which details a frame cuts off and whether your artwork has enough pixels.",
+      "headline": "Keep the title in frame at every size.",
+      "intro": "A poster can fit one frame and lose a line of lettering in another. Mark the area you want to keep and compare the crops side by side.",
+      "audience": "For illustrators and printable art sellers preparing multiple print sizes from one image.",
+      "benefits": [
+        "See which edge would cut into your protected area.",
+        "Shift each crop independently or add a colored border.",
+        "Check whether the source has enough pixels for your chosen resolution without enlargement."
+      ],
+      "steps": [
+        "Open a PNG or JPEG and mark the area to protect.",
+        "Choose one to eight sizes and set the resolution between 72 and 450 PPI.",
+        "Adjust the framing and check each image before downloading the set."
+      ],
+      "included": [
+        "A ZIP of JPEGs with density tags and an HTML size guide for buyers",
+        "A separate CSV audit and an editable JSON project",
+        "Saltwater.png and Size-reference.txt in the Extras folder"
+      ],
+      "limits": [
+        "One source image up to 30 MiB, 36 megapixels and 9,000 pixels per edge.",
+        "JPEG output only. Each image is limited to 25 megapixels and 8,000 pixels per edge. A set is limited to 75 megapixels and 75 MiB of JPEG files.",
+        "No enlargement, ICC workflow, CMYK, bleed or print lab integration. Order a test print to check the physical result.",
+        "Use your own artwork for commercial exports. The sample image is for practice."
+      ],
+      "alt": "The Saltwater coastal scene appears in four frame sizes beside the original. All four crops are ready at 300 PPI."
+    }
+  },
+  {
+    "id": "p8RkCl0TmrTk0WkAEcxcEA==",
+    "slug": "picture-book-rehearsal",
+    "name": "Picture Book Rehearsal",
+    "category": "publishing",
+    "status": "Published",
+    "verifiedAt": "2026-12-27T11:17:25.000Z",
+    "price": 12,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/picture-book-rehearsal",
+    "compatibility": "desktop-chrome",
+    "format": "ZIP",
+    "entryPoint": "START.html",
+    "license": "internal-use",
+    "interfaceLanguage": "en",
+    "thumbnail": "/tools/assets/thumbnails/picture-book-rehearsal-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/picture-book-rehearsal-720.webp",
+    "cover": "/tools/assets/picture-book-rehearsal-cover.png",
+    "coverWidth": 1600,
+    "coverHeight": 900,
+    "sv": {
+      "title": "Provläs din bilderbok högt – Picture Book Rehearsal",
+      "description": "Planera en bilderbok på 24, 32 eller 40 sidor. Ta tid på varje uppslag vid högläsning och se var en paus eller sidvändning påverkar berättelsens rytm.",
+      "short": "Ta tid på varje uppslag när du läser högt och markera sidvändningar som bryter rytmen.",
+      "headline": "Hör var berättelsen behöver en paus.",
+      "intro": "Några få ord kan ta tid när barnen vill titta på bilden. Läs högt, markera sidvändningarna själv och jämför tiden med din plan. Ingen röst spelas in.",
+      "audience": "För bilderboksförfattare, illustratörer och små redaktioner som vill prova tempot före slutillustrationerna.",
+      "benefits": [
+        "Kombinera text och bild på varje uppslag och dela upp längre stycken.",
+        "Jämför lästiden med den beräknade tiden för ord och planerade pauser.",
+        "Gör en läskopia utan privata läsanvisningar och frågor inför nästa uppslag."
+      ],
+      "steps": [
+        "Välj 24, 32 eller 40 sidor med plats för inledning och avslutning. Det ger 10, 14 eller 18 redigerbara berättelseuppslag.",
+        "Lägg in text och bilder. Läs högt och markera när du vänder blad.",
+        "Granska tiderna och exportera dem till CSV innan du flyttar uppslag. En bekräftad flytt raderar den senaste provläsningen."
+      ],
+      "included": [
+        "Fristående läskopia i HTML och manus i TXT",
+        "Tider per uppslag i CSV, utskrivbart bildmanus och redigerbar projektfil i JSON",
+        "Övningarna i rehearsal-exercises.md i mappen Extras"
+      ],
+      "limits": [
+        "Högst 550 tecken per uppslag. Manuell tidtagning sparar den senaste läsningen, upp till en timme per uppslag.",
+        "JPEG eller PNG på högst 12 MiB, 16 megapixlar och 6 000 pixlar per sida. Konverterade JPEG-kopior får vara högst 1 300 pixlar per sida och 20 MiB totalt. Projektfilen får vara högst 31 MiB.",
+        "CSV-filen med tider och bildmanuset kan innehålla privata anteckningar. Kontrollera dem före delning.",
+        "Verktyget saknar ljudinspelning, typografisk korrekturkontroll och utskjutning. Det skapar inga tryckfärdiga filer."
+      ],
+      "alt": "Ett uppslag ur Twelve Stars by Post visar en krabba och ett paket i månsken. Bredvid syns den planerade lästiden för vart och ett av de tio uppslagen."
+    },
+    "en": {
+      "title": "Time your read-aloud – Picture Book Rehearsal",
+      "description": "Plan a picture book with 24, 32 or 40 pages. Time each spread as you read aloud, mark awkward page turns and compare your pace with the pauses you planned.",
+      "short": "Time each spread as you read aloud and flag page turns that interrupt the story.",
+      "headline": "Find the page turns that break the rhythm.",
+      "intro": "A few words can take longer than expected when children stop to look at the picture. Read aloud, mark each turn yourself and compare the timing with your plan. No voice is recorded.",
+      "audience": "For picture book writers, illustrators and small editorial teams testing a draft before final artwork.",
+      "benefits": [
+        "Pair text and illustrations on each spread and split longer passages.",
+        "Compare your reading time with targets based on word count and planned pauses.",
+        "Make a reading copy without private directions or questions about what the next page reveals."
+      ],
+      "steps": [
+        "Choose 24, 32 or 40 pages. With space reserved at the front and back, you have 10, 14 or 18 editable story spreads.",
+        "Add text and pictures. Read aloud and mark each page turn.",
+        "Review the timings and export the CSV before reordering spreads. Confirming a move clears the latest take."
+      ],
+      "included": [
+        "A standalone HTML reading copy and a TXT manuscript",
+        "A timing CSV, printable storyboard and editable JSON project",
+        "The rehearsal-exercises.md file in the Extras folder"
+      ],
+      "limits": [
+        "Up to 550 characters per spread. Manual timing keeps the latest take, capped at one hour per spread.",
+        "JPEG or PNG up to 12 MiB, 16 megapixels and 6,000 pixels per edge. Converted JPEG copies are limited to 1,300 pixels per edge and 20 MiB combined. Project JSON is limited to 31 MiB.",
+        "The timing CSV and storyboard can include private notes. Review both before sharing.",
+        "No audio recording, typography proofing, print imposition or press-ready files."
+      ],
+      "alt": "A moonlit crab and parcel face a page of text in Twelve Stars by Post. A bar chart shows the planned reading time for each of the ten spreads."
+    }
   }
 ]

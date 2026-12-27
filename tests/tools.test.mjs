@@ -9,8 +9,10 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const origin='https://www.svensson.design';
 const products=JSON.parse(fs.readFileSync(path.join(root,'data/tools.json'),'utf8'));
 const store='https://itsjustmeal3x.gumroad.com/l/';
-// Public Gumroad cards cross-checked against the published USD catalog, 2026-12-26.
+// Public Gumroad cards cross-checked against the published USD catalog, 2026-12-27.
 const expected={
+  'picture-book-rehearsal': {id:'p8RkCl0TmrTk0WkAEcxcEA==', name:'Picture Book Rehearsal', price:12},
+  'print-crop-proofs': {id:'vQurwRoE5_fplJdYGbJvyA==', name:'Print Crop Proofs', price:9},
   'usability-test-studio': {id:'njpNcQWCwtCX--kEHoBKlw==', name:'Usability Test Studio', price:12},
   'workshop-rotation-cards': {id:'NMOZDmnAEiRKKiSzPjwA7A==', name:'Workshop Rotation Cards', price:7},
   'hst-quilt-studio': {id:'oT-_2qgkuE6JwRSiFA7naw==', name:'HST Quilt Studio', price:9},
@@ -51,6 +53,7 @@ const expected={
 const macTools=new Set(['shotlattice','tendercairn','brieflattice','relayfolio','overlayhearth','captionweave']);
 const videos=new Set(['the-slow-meridian-five-earth-loops','european-capitals-4k']);
 const internalTools=new Set([
+ 'picture-book-rehearsal','print-crop-proofs',
  'usability-test-studio','workshop-rotation-cards','hst-quilt-studio','backlog-triage-desk',
  'photo-pick-review','support-desk-drills','shared-market-booth','locale-review-exchange',
  'catalog-change-preview','chapter-cut-map','equipment-loan-desk','sponsor-evidence-pack',
@@ -103,11 +106,11 @@ function coverSize(src){
 
 test('only the verified Gumroad listings appear in the manifest, with matching prices and images',()=>{
  validateTools(products,root);
- assert.equal(Object.keys(expected).length,36);
+ assert.equal(Object.keys(expected).length,38);
  assert.equal(products.filter(p=>p.compatibility==='mac-chrome-safari').length,6);
- assert.equal(products.filter(p=>p.compatibility==='desktop-chrome').length,28);
+ assert.equal(products.filter(p=>p.compatibility==='desktop-chrome').length,30);
  assert.equal(products.filter(p=>p.kind==='video').length,2);
- assert.equal(products.filter(p=>p.license==='internal-use' && p.interfaceLanguage==='en').length,18);
+ assert.equal(products.filter(p=>p.license==='internal-use' && p.interfaceLanguage==='en').length,20);
  assert.deepEqual(products.map(p=>p.slug).sort(),Object.keys(expected).sort());
  assert.equal(new Set(products.map(p=>p.id)).size,Object.keys(expected).length);
  for(const p of products){
@@ -169,8 +172,8 @@ test('catalog validation rejects duplicate, unpublished, incomplete or misdirect
 
 function checkCount(html,sv){
  const visible=text(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
- assert.match(visible,sv?/\b36 digitala produkter\b/i:/\b36 digital products\b/i);
- assert.doesNotMatch(visible,/\b(?:26|36) (?:offlineverktyg|verktyg|tools|offline tools)\b/i);
+ assert.match(visible,sv?/\b38 digitala produkter\b/i:/\b38 digital products\b/i);
+ assert.doesNotMatch(visible,/\b(?:26|36|38) (?:offlineverktyg|verktyg|tools|offline tools)\b/i);
 }
 
 test('the homepage shows the verified count and links each product name to its Swedish page once',()=>{
