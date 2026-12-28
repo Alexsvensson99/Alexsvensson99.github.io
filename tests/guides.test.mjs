@@ -99,3 +99,32 @@ test('the handover guide puts the free checklist and sample ahead of the long ar
   }
   assert.doesNotMatch(read('/guides/website-handover-example/'),/id="quick-resources"/);
 });
+
+test('the checklist demo stays local, optional and reachable from both Relayfolio pages', () => {
+  const route = '/guides/website-handover-checklist/';
+  const html = read(route);
+  const cta = '<a href="/tools/relayfolio/" data-analytics-placement="guide_demo">';
+  assert.equal(html.split(cta).length, 2);
+  assert.match(html.slice(0, html.indexOf(cta)), /download>Download free checklist/);
+  assert.ok(html.indexOf(cta) < html.indexOf('id="relayfolio-demo"'));
+  assert.ok(html.indexOf('id="relayfolio-demo"') < html.indexOf('class="guide-layout"'));
+  const player = html.match(/<video\b[\s\S]*?<\/video>/)?.[0];
+  assert.ok(player);
+  for (const token of ['controls', 'playsinline', 'preload="none"', 'width="960"', 'height="720"',
+    'poster="/guides/assets/relayfolio-handover.webp"', 'type="video/mp4"', 'kind="captions"', 'srclang="en"']) {
+    assert.ok(player.includes(token), token);
+  }
+  assert.doesNotMatch(player, /autoplay|\bloop\b|https?:/);
+  assert.match(html, /<details>\s*<summary>Read the demo step by step/);
+  for (const file of ['START-HANDBOOK.html', 'handoff.md', 'checklist.csv', 'CONTENTS.md']) {
+    assert.ok(html.includes(`<code>${file}</code>`));
+  }
+  const base = path.join(root, 'guides/assets/relayfolio-handover');
+  assert.ok(fs.statSync(base + '.mp4').size < 1_500_000);
+  assert.ok(fs.statSync(base + '.webp').size < 80_000);
+  assert.match(fs.readFileSync(base + '.vtt', 'utf8'), /^WEBVTT\s+00:00:00\.000[\s\S]*--> 00:00:54\.000/);
+  for (const prefix of ['tools', 'verktyg']) {
+    assert.ok(read(`/${prefix}/relayfolio/`).includes(`href="${route}#relayfolio-demo" hreflang="en"`));
+  }
+  assert.doesNotMatch(read('/guides/website-handover-example/'), /relayfolio-handover\.mp4/);
+});

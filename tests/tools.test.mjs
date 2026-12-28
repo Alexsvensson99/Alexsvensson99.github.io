@@ -272,7 +272,7 @@ test('every tool page has readable static copy, one H1, self canonical and recip
  }
 });
 
-test('only the existing ShotLattice walkthrough is hosted here, never a film download or preview',()=>{
+test('only the ShotLattice and Relayfolio walkthroughs are hosted here, never a film download or preview',()=>{
  function* media(dir){
   for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
    if(entry.name==='.git' || entry.name==='node_modules')continue;
@@ -281,7 +281,10 @@ test('only the existing ShotLattice walkthrough is hosted here, never a film dow
    if(entry.isFile() && /\.(?:mp4|mov|webm|m4v|mkv)$/i.test(entry.name))yield path.relative(root,file);
   }
  }
- assert.deepEqual([...media(root)],[path.join('tools','assets','shotlattice-walkthrough.mp4')]);
+ assert.deepEqual([...media(root)].sort(),[
+  path.join('guides','assets','relayfolio-handover.mp4'),
+  path.join('tools','assets','shotlattice-walkthrough.mp4')
+ ]);
 });
 
 function checkFilm(main,lang,url){

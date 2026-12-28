@@ -439,7 +439,7 @@
     function placementFor(link) {
         if (link.getAttribute("data-analytics-placement")) {
             var explicit = link.getAttribute("data-analytics-placement");
-            if (/^(hero|card|details|navigation|footer)$/.test(explicit)) return explicit;
+            if (/^(hero|card|details|navigation|footer|guide_demo)$/.test(explicit)) return explicit;
         }
         if (link.closest && link.closest(".hero,.product-hero,.featured-tool,.app-hero")) return "hero";
         if (link.closest && link.closest(".purchase-panel,.app-aside")) return "details";

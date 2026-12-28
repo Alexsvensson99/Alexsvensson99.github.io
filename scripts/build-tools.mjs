@@ -271,7 +271,7 @@ function productPage(p, lang) {
     <p class="product-benefit">${esc(c.headline)}</p>
     <p class="tools-lead">${esc(c.intro)}</p>
     <p class="product-price">$${p.price} <span>${p.currency} · ${t.once.toLowerCase()}</span></p>
-    <div class="tool-actions"><a class="button button-primary" href="${buyLink(p,lang,'hero')}">${purchase} ↗</a>${p.slug==='shotlattice'?`<a class="button button-secondary" href="/prova/shotlattice/">${t.demo}</a>`:''}</div>
+    <div class="tool-actions"><a class="button button-primary" href="${buyLink(p,lang,'hero')}">${purchase} ↗</a>${p.slug==='shotlattice'?`<a class="button button-secondary" href="/prova/shotlattice/">${t.demo}</a>`:''}${p.slug==='relayfolio'?`<a class="button button-secondary" href="/guides/website-handover-checklist/#relayfolio-demo" hreflang="en">${lang==='sv'?'Se demon på engelska (54 s)':'Watch the demo (54 s)'}</a>`:''}</div>
     <p class="purchase-note">${t.tax}</p>
     <p class="subtle">${p.interfaceLanguage === 'en' ? `<strong>${t.language}</strong> ` : ''}${compatibility(p,lang)}</p>
   </div>

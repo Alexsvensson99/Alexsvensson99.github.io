@@ -58,19 +58,61 @@ ${products.filter(p=>guides.some(g=>g.product===p.slug)).map(p=>`<section class=
 <section class="shell guide-catalog"><h2>Choose and use an app</h2><div class="guide-grid">${discoveryCards}</div></section><section class="shell guide-open-source"><p class="eyebrow">For native Xcode projects</p><h2>Moving from CocoaPods to Swift Package Manager?</h2><p>PkgLift’s documentation covers migration planning, compatibility and verification for supported native Xcode projects.</p><p><a class="text-link" href="/PkgLift/cocoapods-to-swiftpm/">Read the CocoaPods to SwiftPM guide →</a></p><p><a href="/PkgLift/case-study/">Explore the documented case study</a> · <a href="/PkgLift/troubleshooting/">Troubleshoot a migration</a></p></section>
 </main>`+foot);
 
+function handoverResources(p) {
+  return `
+<section class="guide-downloads" aria-labelledby="quick-resources">
+  <h2 id="quick-resources">Get the free checklist and example</h2>
+  <div class="tool-actions">
+    <a class="button button-primary" href="/guides/assets/website-handover-checklist.md" download>Download free checklist (Markdown) ↓</a>
+    <a class="button button-secondary" href="/guides/website-handover-example/">Read the filled example →</a>
+  </div>
+  <p>Use the checklist on its own, or build a client ZIP offline with <a href="/tools/relayfolio/" data-analytics-placement="guide_demo">Relayfolio for Mac</a>. One-time purchase: $${p.price} ${esc(p.currency)}.</p>
+  <div class="handover-demo" id="relayfolio-demo">
+    <video controls playsinline preload="none" width="960" height="720" poster="/guides/assets/relayfolio-handover.webp"
+      aria-label="Relayfolio demo, from a blank checklist to a client ZIP" aria-describedby="demo-format">
+      <source src="/guides/assets/relayfolio-handover.mp4" type="video/mp4">
+      <track kind="captions" src="/guides/assets/relayfolio-handover.vtt" srclang="en" label="English">
+      <a href="/guides/assets/relayfolio-handover.mp4">Download the Relayfolio demo (MP4)</a>
+    </video>
+    <div>
+      <p class="eyebrow" id="demo-format">Silent demo · 54 seconds</p>
+      <h3>What does the client get?</h3>
+      <p>For Harbor Loop Garden, a fictional site, I exported one ZIP with four files.</p>
+      <ul>
+        <li><code>START-HANDBOOK.html</code> — offline handbook</li>
+        <li><code>handoff.md</code> — editable copy</li>
+        <li><code>checklist.csv</code> — tasks and owners</li>
+        <li><code>CONTENTS.md</code> — file list</li>
+      </ul>
+      <p>The client can see which task is still open. My internal comment and team reminder stayed in the private project file.</p>
+    </div>
+    <details>
+      <summary>Read the demo step by step</summary>
+      <ol>
+        <li>Open <code>START.html</code> in Relayfolio and choose <strong>New project</strong>. The launch checklist is empty. Enter Harbor Loop Garden, its website address and the handover date in Project overview.</li>
+        <li>Add “Confirm the form recipient” and assign it to the garden committee. In this example the shared inbox received the test message, so I manually chose <strong>Confirmed</strong> and added the result as a client comment. Relayfolio does not test the site.</li>
+        <li>Put the studio review in the internal comment. Add “Approve the autumn photos” for the photo editor and leave it <strong>Unchecked</strong>.</li>
+        <li>Add the team reminder under Internal notes. Use <strong>Save project</strong> to keep the private JSON on your device.</li>
+        <li>In <strong>Client preview</strong>, check that only Project overview and Launch checklist are selected. Review Package files, then choose <strong>Export client ZIP</strong>.</li>
+        <li>Extract <code>Harbor Loop Garden-client.zip</code> and open <code>START-HANDBOOK.html</code>. Check both tasks and review all four files before sharing. Keep the project JSON private.</li>
+      </ol>
+    </details>
+  </div>
+</section>`;
+}
+
 for (const g of guides) {
   const p = products.find(p=>p.slug===g.product);
   const url = route(g);
   const image = g.product === 'shotlattice' ? '/tools/assets/shotlattice-cover.png' : '/tools/assets/relayfolio-preview.webp';
   const wordCount = g.sections.map(s=>s.title+' '+s.html.replace(/<[^>]+>/g,' ')).join(' ').split(/\s+/).length;
   const schema = {'@context':'https://schema.org','@graph':[
-    {'@type':'Article','@id':origin+url+'#article',headline:g.title,description:g.description,url:origin+url,mainEntityOfPage:origin+url,inLanguage:'en',datePublished:published,dateModified:published,image:[origin+image],author:{'@type':'Person','@id':origin+'/#alexander',name:'Alexander Svensson',url:origin+'/#about-tools'},publisher:{'@type':'Person','@id':origin+'/#alexander',name:'Alexander Svensson',url:origin+'/'},wordCount},
+    {'@type':'Article','@id':origin+url+'#article',headline:g.title,description:g.description,url:origin+url,mainEntityOfPage:origin+url,inLanguage:'en',datePublished:published,dateModified:g.modified || published,image:[origin+image],author:{'@type':'Person','@id':origin+'/#alexander',name:'Alexander Svensson',url:origin+'/#about-tools'},publisher:{'@type':'Person','@id':origin+'/#alexander',name:'Alexander Svensson',url:origin+'/'},wordCount},
     {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Guides',item:origin+'/guides/'},{'@type':'ListItem',position:2,name:g.title,item:origin+url}]}
   ]};
   write(url,head(g.title+' | Svensson.design',g.description,url,image,schema,true)+`
 <main id="main"><div class="shell breadcrumbs"><a href="/guides/">Guides</a><span aria-hidden="true">/</span><span>${esc(p.name)}</span></div>
-<article class="shell guide-article"><header class="guide-heading"><p class="eyebrow">${esc(p.name)} workflow</p><h1>${esc(g.title)}</h1><p class="tools-lead">${esc(g.summary)}</p><p class="guide-byline">By <a href="/#about-tools">Alexander Svensson</a> · <time datetime="${published}">7 September 2026</time> · ${Math.ceil(wordCount/180)} min read</p></header>${g.slug==='website-handover-checklist'?`
-<section class="guide-downloads" aria-labelledby="quick-resources"><h2 id="quick-resources">Get the free checklist and example</h2><p>Start here. Download the editable checklist, or see a filled fictional handover before adapting it for your own client.</p><div class="tool-actions"><a class="button button-primary" href="/guides/assets/website-handover-checklist.md" download>Download free checklist (Markdown) ↓</a><a class="button button-secondary" href="/guides/website-handover-example/">Read the filled example →</a></div><p>Prefer a ready-to-export client package? Relayfolio lets you select the handbook, checklist and attachments your client receives. One-time purchase: $${p.price} ${esc(p.currency)}. <a href="/tools/relayfolio/">See Relayfolio →</a></p></section>`:''}
+<article class="shell guide-article"><header class="guide-heading"><p class="eyebrow">${esc(p.name)} workflow</p><h1>${esc(g.title)}</h1><p class="tools-lead">${esc(g.summary)}</p><p class="guide-byline">By <a href="/#about-tools">Alexander Svensson</a> · <time datetime="${published}">7 September 2026</time>${g.modified ? ` · Updated <time datetime="${esc(g.modified)}">${esc(g.modified)}</time>` : ''} · ${Math.ceil(wordCount/180)} min read</p></header>${g.slug==='website-handover-checklist' ? handoverResources(p) : ''}
 <div class="guide-layout"><aside class="guide-toc"><nav aria-label="On this page"><h2>On this page</h2><ol>${g.sections.map(s=>`<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}<li><a href="#downloads">Free resources</a></li></ol></nav></aside>
 <div class="guide-body">${g.sections.map(s=>`<section id="${s.id}"><h2>${esc(s.title)}</h2>${s.html}</section>`).join('')}
 <section id="downloads" class="guide-downloads"><p class="eyebrow">Keep a working copy</p><h2>Free resources</h2><p>Download, adapt and use these examples in your own work. No signup is needed.</p><ul>${g.downloads.map(d=>`<li><a href="${esc(d.url)}" download>${esc(d.label)} ↓</a></li>`).join('')}</ul></section>
