@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {validateTools} from '../scripts/tool-data.mjs';
@@ -11,6 +12,16 @@ const products=JSON.parse(fs.readFileSync(path.join(root,'data/tools.json'),'utf
 const store='https://itsjustmeal3x.gumroad.com/l/';
 // Public Gumroad cards cross-checked against the published USD catalog, 2026-12-27.
 const expected={
+  'stillwater-atlas': {id:'fXzf4JQNwvhAdH4GjWC8eQ==', name:'Stillwater Atlas', price:12},
+  'tidal-horizon': {id:'0KmUNxM2_2XgDpDqTjxwaA==', name:'Tidal Horizon', price:12},
+  'rain-and-glass': {id:'aUWu3FRa2ZvWO4-8D6RFzQ==', name:'Rain & Glass', price:12},
+  'river-and-ice': {id:'7vdT6T8XRcuthz_aHYQ8bw==', name:'River & Ice', price:12},
+  'liquid-geometry': {id:'uijmun56it100APN8FB1QA==', name:'Liquid Geometry', price:12},
+  'silicon-city': {id:'-alxV_8knNbsUv_iDXzKDA==', name:'Silicon City', price:9},
+  'thermal-flow': {id:'0se0Orqm42PC3P8pMkvVDQ==', name:'Thermal Flow', price:9},
+  'circuit-depths': {id:'ChwdZas8e-r5nheaJC4gxw==', name:'Circuit Depths', price:9},
+  'storage-and-signal': {id:'nVsP7f-qBqeXhvTEfJFcfA==', name:'Storage & Signal', price:9},
+  'inside-the-machine': {id:'IVi3waVYkUq2iPuClBYwHg==', name:'Inside the Machine', price:9},
   'picture-book-rehearsal': {id:'p8RkCl0TmrTk0WkAEcxcEA==', name:'Picture Book Rehearsal', price:12},
   'print-crop-proofs': {id:'vQurwRoE5_fplJdYGbJvyA==', name:'Print Crop Proofs', price:9},
   'usability-test-studio': {id:'njpNcQWCwtCX--kEHoBKlw==', name:'Usability Test Studio', price:12},
@@ -51,7 +62,12 @@ const expected={
   'shotlattice': {id:'Yf7jJJaR7CfTl63HFaz9bw==', name:'ShotLattice', price:29},
 };
 const macTools=new Set(['shotlattice','tendercairn','brieflattice','relayfolio','overlayhearth','captionweave']);
-const videos=new Set(['the-slow-meridian-five-earth-loops','european-capitals-4k']);
+const water=new Set(["stillwater-atlas", "tidal-horizon", "rain-and-glass", "river-and-ice", "liquid-geometry"]);
+const computer=new Set(["silicon-city", "thermal-flow", "circuit-depths", "storage-and-signal", "inside-the-machine"]);
+const legacyVideo=new Set(['the-slow-meridian-five-earth-loops','european-capitals-4k']);
+const checkoutAliases={"stillwater-atlas": "fnzhfc", "tidal-horizon": "osqnsy", "rain-and-glass": "hlhecx", "river-and-ice": "ixwfvkq", "liquid-geometry": "grgupx", "silicon-city": "cvbaa", "thermal-flow": "inyllp", "circuit-depths": "rwsifx", "storage-and-signal": "wprktl", "inside-the-machine": "nsvydz"};
+const destination=slug=>store+(Object.hasOwn(checkoutAliases,slug)?checkoutAliases[slug]:slug);
+const videos=new Set([...legacyVideo,...water,...computer]);
 const internalTools=new Set([
  'picture-book-rehearsal','print-crop-proofs',
  'usability-test-studio','workshop-rotation-cards','hst-quilt-studio','backlog-triage-desk',
@@ -106,10 +122,10 @@ function coverSize(src){
 
 test('only the verified Gumroad listings appear in the manifest, with matching prices and images',()=>{
  validateTools(products,root);
- assert.equal(Object.keys(expected).length,38);
+ assert.equal(Object.keys(expected).length,48);
  assert.equal(products.filter(p=>p.compatibility==='mac-chrome-safari').length,6);
  assert.equal(products.filter(p=>p.compatibility==='desktop-chrome').length,30);
- assert.equal(products.filter(p=>p.kind==='video').length,2);
+ assert.equal(products.filter(p=>p.kind==='video').length,12);
  assert.equal(products.filter(p=>p.license==='internal-use' && p.interfaceLanguage==='en').length,20);
  assert.deepEqual(products.map(p=>p.slug).sort(),Object.keys(expected).sort());
  assert.equal(new Set(products.map(p=>p.id)).size,Object.keys(expected).length);
@@ -118,9 +134,11 @@ test('only the verified Gumroad listings appear in the manifest, with matching p
   assert.deepEqual({id,name,price},expected[slug],slug);
   assert.equal(p.status,'Published',slug);
   assert.equal(p.currency,'USD',slug);
-  assert.equal(p.gumroadUrl,store+slug,slug);
+  assert.equal(p.gumroadUrl,destination(slug),slug);
   assert.equal(p.kind==='video',videos.has(slug),slug);
-  assert.equal(p.category==='video',videos.has(slug),slug);
+  assert.equal(['video','water','computer'].includes(p.category),videos.has(slug),slug);
+  if(water.has(slug))assert.equal(p.category,'water');
+  if(computer.has(slug))assert.equal(p.category,'computer');
   assert.equal(p.license==='internal-use',internalTools.has(slug),slug);
   if(videos.has(slug)){
    assert.equal(p.compatibility,'mp4-4k',slug);
@@ -172,7 +190,7 @@ test('catalog validation rejects duplicate, unpublished, incomplete or misdirect
 
 function checkCount(html,sv){
  const visible=text(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
- assert.match(visible,sv?/\b38 digitala produkter\b/i:/\b38 digital products\b/i);
+ assert.match(visible,sv?/\b48 digitala produkter\b/i:/\b48 digital products\b/i);
  assert.doesNotMatch(visible,/\b(?:26|36|38) (?:offlineverktyg|verktyg|tools|offline tools)\b/i);
 }
 
@@ -183,7 +201,7 @@ test('the homepage shows the verified count and links each product name to its S
  assert.ok(directory,'Missing product directory');
  const links=[...directory.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
   .filter(([,href])=>!href.startsWith('/verktyg/#'))
-  .map(([,href,name])=>[href,text(name)]);
+  .map(([,href,name])=>[href,decode(text(name))]);
  const wanted=Object.entries(expected).map(([slug,p])=>['/verktyg/'+slug+'/',p.name]);
  assert.deepEqual(links.sort(),wanted.sort());
 });
@@ -193,7 +211,7 @@ test('each catalog links to every localized product once per card and never dire
   const html=read(prefix);
   const sv=prefix==='/verktyg/';
   checkCount(html,sv);
-  for(const [category,slugs] of [['mac',macTools],['video',videos]]){
+  for(const [category,slugs] of [['mac',macTools],['video',legacyVideo],['water',water],['computer',computer]]){
    const section=[...html.matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/g)]
     .find(([,tag])=>attr(' '+tag,'aria-labelledby')===category);
    assert.ok(section,prefix+' '+category);
@@ -219,7 +237,7 @@ test('each catalog links to every localized product once per card and never dire
    assert.ok(card,url);
    assert.equal([...card.matchAll(/<a\b/g)].length,1,url);
    assert.match(card,/<h3\b[^>]*>\s*<a\b/,url);
-   assert.ok(text(card).includes(p.name),url);
+   assert.ok(decode(text(card)).includes(p.name),url);
    assert.ok(text(card).includes('$'+expected[p.slug].price+' USD'),url);
    const img=card.match(/<img\b[^>]*>/)?.[0];
    assert.ok(img,url);
@@ -227,7 +245,7 @@ test('each catalog links to every localized product once per card and never dire
    const sources=attr(img,'srcset')?.split(',').map(s=>s.trim().split(/\s+/)[0]);
    assert.deepEqual(sources,[p.thumbnail,p.thumbnailLarge],url);
    assert.ok(Number(attr(img,'width'))>0 && attr(img,'width')===attr(img,'height'),url);
-   assert.ok(attr(img,'alt')?.includes(p.name),url);
+   assert.ok(decode(attr(img,'alt')).includes(p.name),url);
    assert.match(attr(img,'alt'),sv?/förhandsvisning/i:/preview/i,url);
   }
  }
@@ -272,7 +290,7 @@ test('every tool page has readable static copy, one H1, self canonical and recip
  }
 });
 
-test('only the ShotLattice and Relayfolio walkthroughs are hosted here, never a film download or preview',()=>{
+test('the only hosted video files are approved walkthroughs and one watermarked free sample',()=>{
  function* media(dir){
   for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
    if(entry.name==='.git' || entry.name==='node_modules')continue;
@@ -283,7 +301,8 @@ test('only the ShotLattice and Relayfolio walkthroughs are hosted here, never a 
  }
  assert.deepEqual([...media(root)].sort(),[
   path.join('guides','assets','relayfolio-handover.mp4'),
-  path.join('tools','assets','shotlattice-walkthrough.mp4')
+  path.join('tools','assets','shotlattice-walkthrough.mp4'),
+  path.join('tools','assets','stillwater-atlas-free-sample-4k.mp4')
  ]);
 });
 
@@ -318,7 +337,7 @@ test('localized offer, cover, test environment and checkout buttons match each v
   assert.equal(app.offers['@type'],'Offer',url);
   assert.equal(Number(app.offers.price),price,url);
   assert.equal(app.offers.priceCurrency,'USD',url);
-  assert.equal(app.offers.url,store+p.slug,url);
+  assert.equal(app.offers.url,destination(p.slug),url);
   assert.equal(app.operatingSystem,macTools.has(p.slug)?'macOS':undefined,url);
   if(video){
    assert.equal(app.softwareRequirements,undefined,url);
@@ -364,15 +383,15 @@ test('localized offer, cover, test environment and checkout buttons match each v
   assert.equal(links.length,2,url);
   for(const [index,[,link,label]] of links.entries()){
    const target=new URL(link.replaceAll('&amp;','&'));
-   assert.equal(target.origin+target.pathname,store+p.slug,url);
+   assert.equal(target.origin+target.pathname,destination(p.slug),url);
    const position=index===0?'hero':'details';
    assert.equal(target.hash,'',url);
    assert.equal(target.searchParams.size,4,url);
    assert.deepEqual(Object.fromEntries(target.searchParams),{
-    utm_source:'svensson-design',utm_medium:'website',utm_campaign:'tools_launch_2026_09',
+    utm_source:'svensson-design',utm_medium:'website',utm_campaign:Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',
     utm_content:[p.slug,lang,position].join('_')
    },url);
-   assert.ok(text(label).includes(name),url);
+   assert.ok(decode(text(label)).includes(name),url);
    assert.match(text(label),lang==='sv'?/^Köp\b/:/^Buy\b/,url);
    if(target.searchParams.get('utm_content').endsWith('_details'))assert.ok(text(label).includes('$'+price+' USD'),url);
   }
@@ -431,4 +450,30 @@ test('Swedish ShotLattice links disclose the English-only demo and its return li
   assert.match(demo, /<meta name="robots" content="noindex, follow">/);
   const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
   assert.ok(!sitemap.includes('/prova/shotlattice/'));
+});
+
+test('the localized free sample links only to its exact verified web export, license and Stillwater checkout',()=>{
+ const asset='/tools/assets/stillwater-atlas-free-sample-4k.mp4';
+ const license='/tools/assets/stillwater-atlas-sample-license.txt';
+ const sha=pathname=>createHash('sha256').update(fs.readFileSync(path.join(root,pathname))).digest('hex');
+ assert.equal(sha(asset),'fe07d91bad7c3d4bc1c9ac83a477b74087b85fc550ea968417b55d068269f488');
+ assert.equal(sha(license),'ef2c11d8b4d87530e3fa1e51028d93143f32d0f0fb881c81eb0f581db500c6fc');
+ for(const [lang,prefix] of [['sv','/verktyg/'],['en','/tools/']]){
+  const url=prefix+'stillwater-atlas/sample/';
+  const html=read(url);
+  assert.ok(html.includes('rel="canonical" href="'+origin+url+'"'));
+  assert.ok(html.includes('href="'+asset+'" download'));
+  assert.ok(html.includes('src="'+asset+'" type="video/mp4"'));
+  assert.ok(html.includes('href="'+license+'" download'));
+  assert.ok(read(prefix).includes('href="'+url+'"'));
+  assert.ok(read(prefix+'stillwater-atlas/').includes('href="'+url+'"'));
+  assert.ok(fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').includes(origin+url));
+  for(const [,link] of html.matchAll(/href="([^"]*gumroad\.com[^"]*)"/g)){
+   const target=new URL(decode(link));
+   assert.equal(target.origin+target.pathname,destination('stillwater-atlas'));
+   assert.equal(target.searchParams.get('utm_campaign'),'4k_launch_2026_12');
+   assert.match(target.searchParams.get('utm_content'),new RegExp('^stillwater-atlas_'+lang+'_sample(?:_details)?$'));
+  }
+  assert.doesNotMatch(html,/<video[^>]*autoplay/);
+ }
 });

@@ -3160,5 +3160,865 @@
       ],
       "alt": "A moonlit crab and parcel face a page of text in Twelve Stars by Post. A bar chart shows the planned reading time for each of the ten spreads."
     }
+  },
+  {
+    "id": "fXzf4JQNwvhAdH4GjWC8eQ==",
+    "slug": "stillwater-atlas",
+    "name": "Stillwater Atlas",
+    "category": "water",
+    "kind": "video",
+    "status": "Published",
+    "verifiedAt": "2026-12-29T23:38:00.000Z",
+    "price": 12,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/fnzhfc",
+    "compatibility": "mp4-4k",
+    "format": "MP4",
+    "license": "private-household",
+    "thumbnail": "/tools/assets/thumbnails/stillwater-atlas-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/stillwater-atlas-720.webp",
+    "cover": "/tools/assets/stillwater-atlas-cover.jpg",
+    "screenCover": "/tools/assets/stillwater-atlas-cover.webp",
+    "coverWidth": 1200,
+    "coverHeight": 675,
+    "sv": {
+      "title": "Stillwater Atlas – 10 tysta 4K-filmer för privat visning",
+      "description": "Stilla vatten, speglingar och lugna landskap. Ladda ner 10 originalfilmer i 4K, 20 sekunder per film utan ljud, för privat uppspelning. Engångsköp på Gumroad.",
+      "short": "10 tysta 4K-loopar. Stilla vatten, speglingar och lugna landskap.",
+      "headline": "10 originalfilmer i 4K utan ljud.",
+      "intro": "Stilla vatten, speglingar och lugna landskap. Samtliga filmer är 20 sekunder långa och utformade för upprepad uppspelning.",
+      "audience": "För dig som vill ha rörliga bilder för avkoppling eller en annan stämning på din egen skärm.",
+      "benefits": [
+        "The Water Oak",
+        "Plates of Jade",
+        "Fire on the Moraine",
+        "The Citrus Court",
+        "Cedar at the Landing",
+        "Maple on Glass",
+        "Silver Veins",
+        "Blush of Salt",
+        "Abbey of the Moon",
+        "The Firefly Channel"
+      ],
+      "steps": [
+        "Ladda ner samtliga ZIP-delar från Gumroad och packa upp dem.",
+        "Öppna en MP4-fil i en kompatibel spelare som QuickTime.",
+        "Aktivera upprepad uppspelning om spelaren stöder den."
+      ],
+      "included": [
+        "10 MP4-filmer, 3840 × 2160, 24 bilder/s, H.264 High, SDR BT.709, utan ljud.",
+        "2 ZIP-delar för nedladdning med medföljande dokumentation."
+      ],
+      "limits": [
+        "Varje film är 20 sekunder. En kort paus kan uppstå vid loopskarven beroende på spelaren.",
+        "Kontrollera att din enhet stöder 4K H.264 innan köp.",
+        "Ingen installerbar skärmsläckare eller Apple TV-app ingår."
+      ],
+      "alt": "Originalomslag till Stillwater Atlas, med förhandsbilder från filmkollektionen."
+    },
+    "en": {
+      "title": "Stillwater Atlas – 10 silent 4K loops for private viewing",
+      "description": "Still water, reflections and tranquil landscapes. Download 10 original silent 4K films, 20 seconds each, for private playback. One-time purchase on Gumroad.",
+      "short": "10 silent 4K loops. Still water, reflections and tranquil landscapes.",
+      "headline": "10 original 4K films without audio.",
+      "intro": "Still water, reflections and tranquil landscapes. Each film lasts 20 seconds and is designed for repeat playback.",
+      "audience": "For anyone who wants moving images for relaxation or a different atmosphere on their own display.",
+      "benefits": [
+        "The Water Oak",
+        "Plates of Jade",
+        "Fire on the Moraine",
+        "The Citrus Court",
+        "Cedar at the Landing",
+        "Maple on Glass",
+        "Silver Veins",
+        "Blush of Salt",
+        "Abbey of the Moon",
+        "The Firefly Channel"
+      ],
+      "steps": [
+        "Download every ZIP part from Gumroad and extract the contents.",
+        "Open an MP4 file in a compatible player such as QuickTime.",
+        "Enable repeat playback if supported by your player."
+      ],
+      "included": [
+        "10 MP4 films, 3840 × 2160, 24 fps, H.264 High, SDR BT.709, no audio.",
+        "2 ZIP download parts with accompanying documentation."
+      ],
+      "limits": [
+        "Each film lasts 20 seconds. A small gap at the loop seam may occur depending on the player.",
+        "Check that your device supports 4K H.264 before purchasing.",
+        "No installable screensaver or Apple TV app is included."
+      ],
+      "alt": "Original Stillwater Atlas cover art, featuring previews from the film collection."
+    }
+  },
+  {
+    "id": "0KmUNxM2_2XgDpDqTjxwaA==",
+    "slug": "tidal-horizon",
+    "name": "Tidal Horizon",
+    "category": "water",
+    "kind": "video",
+    "status": "Published",
+    "verifiedAt": "2026-12-29T23:38:00.000Z",
+    "price": 12,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/osqnsy",
+    "compatibility": "mp4-4k",
+    "format": "MP4",
+    "license": "private-household",
+    "thumbnail": "/tools/assets/thumbnails/tidal-horizon-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/tidal-horizon-720.webp",
+    "cover": "/tools/assets/tidal-horizon-cover.jpg",
+    "screenCover": "/tools/assets/tidal-horizon-cover.webp",
+    "coverWidth": 1200,
+    "coverHeight": 675,
+    "sv": {
+      "title": "Tidal Horizon – 10 tysta 4K-filmer för privat visning",
+      "description": "Kustlandskap, vågor och tidvatten. Ladda ner 10 originalfilmer i 4K, 20 sekunder per film utan ljud, för privat uppspelning. Engångsköp på Gumroad.",
+      "short": "10 tysta 4K-loopar. Kustlandskap, vågor och tidvatten.",
+      "headline": "10 originalfilmer i 4K utan ljud.",
+      "intro": "Kustlandskap, vågor och tidvatten. Samtliga filmer är 20 sekunder långa och utformade för upprepad uppspelning.",
+      "audience": "För dig som vill ha rörliga bilder för avkoppling eller en annan stämning på din egen skärm.",
+      "benefits": [
+        "Passage of a Squall",
+        "Eye of the Breaker",
+        "The Lift Net",
+        "The Spiral on the Strand",
+        "Noctiluca",
+        "Lime and Thrift",
+        "The Red Battens",
+        "Opening in the Reef",
+        "The Outer Wall",
+        "The Bell Rest"
+      ],
+      "steps": [
+        "Ladda ner samtliga ZIP-delar från Gumroad och packa upp dem.",
+        "Öppna en MP4-fil i en kompatibel spelare som QuickTime.",
+        "Aktivera upprepad uppspelning om spelaren stöder den."
+      ],
+      "included": [
+        "10 MP4-filmer, 3840 × 2160, 24 bilder/s, H.264 High, SDR BT.709, utan ljud.",
+        "9 ZIP-delar för nedladdning med medföljande dokumentation."
+      ],
+      "limits": [
+        "Varje film är 20 sekunder. En kort paus kan uppstå vid loopskarven beroende på spelaren.",
+        "Kontrollera att din enhet stöder 4K H.264 innan köp.",
+        "Ingen installerbar skärmsläckare eller Apple TV-app ingår."
+      ],
+      "alt": "Originalomslag till Tidal Horizon, med förhandsbilder från filmkollektionen."
+    },
+    "en": {
+      "title": "Tidal Horizon – 10 silent 4K loops for private viewing",
+      "description": "Coastal landscapes, waves and tidal motion. Download 10 original silent 4K films, 20 seconds each, for private playback. One-time purchase on Gumroad.",
+      "short": "10 silent 4K loops. Coastal landscapes, waves and tidal motion.",
+      "headline": "10 original 4K films without audio.",
+      "intro": "Coastal landscapes, waves and tidal motion. Each film lasts 20 seconds and is designed for repeat playback.",
+      "audience": "For anyone who wants moving images for relaxation or a different atmosphere on their own display.",
+      "benefits": [
+        "Passage of a Squall",
+        "Eye of the Breaker",
+        "The Lift Net",
+        "The Spiral on the Strand",
+        "Noctiluca",
+        "Lime and Thrift",
+        "The Red Battens",
+        "Opening in the Reef",
+        "The Outer Wall",
+        "The Bell Rest"
+      ],
+      "steps": [
+        "Download every ZIP part from Gumroad and extract the contents.",
+        "Open an MP4 file in a compatible player such as QuickTime.",
+        "Enable repeat playback if supported by your player."
+      ],
+      "included": [
+        "10 MP4 films, 3840 × 2160, 24 fps, H.264 High, SDR BT.709, no audio.",
+        "9 ZIP download parts with accompanying documentation."
+      ],
+      "limits": [
+        "Each film lasts 20 seconds. A small gap at the loop seam may occur depending on the player.",
+        "Check that your device supports 4K H.264 before purchasing.",
+        "No installable screensaver or Apple TV app is included."
+      ],
+      "alt": "Original Tidal Horizon cover art, featuring previews from the film collection."
+    }
+  },
+  {
+    "id": "aUWu3FRa2ZvWO4-8D6RFzQ==",
+    "slug": "rain-and-glass",
+    "name": "Rain & Glass",
+    "category": "water",
+    "kind": "video",
+    "status": "Published",
+    "verifiedAt": "2026-12-29T23:38:00.000Z",
+    "price": 12,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/hlhecx",
+    "compatibility": "mp4-4k",
+    "format": "MP4",
+    "license": "private-household",
+    "thumbnail": "/tools/assets/thumbnails/rain-and-glass-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/rain-and-glass-720.webp",
+    "cover": "/tools/assets/rain-and-glass-cover.jpg",
+    "screenCover": "/tools/assets/rain-and-glass-cover.webp",
+    "coverWidth": 1200,
+    "coverHeight": 675,
+    "sv": {
+      "title": "Rain & Glass – 10 tysta 4K-filmer för privat visning",
+      "description": "Regndroppar, våta ytor och reflektioner. Ladda ner 10 originalfilmer i 4K, 20 sekunder per film utan ljud, för privat uppspelning. Engångsköp på Gumroad.",
+      "short": "10 tysta 4K-loopar. Regndroppar, våta ytor och reflektioner.",
+      "headline": "10 originalfilmer i 4K utan ljud.",
+      "intro": "Regndroppar, våta ytor och reflektioner. Samtliga filmer är 20 sekunder långa och utformade för upprepad uppspelning.",
+      "audience": "För dig som vill ha rörliga bilder för avkoppling eller en annan stämning på din egen skärm.",
+      "benefits": [
+        "Twenty Eight Lights",
+        "Palm House Lantern",
+        "Amber in the Paving",
+        "Tea before the Clearing",
+        "Mill in a Drop",
+        "First Watch in Bronze",
+        "Copper in the Hydrangeas",
+        "The Florist Runs In",
+        "The Glazier at Dusk",
+        "The Water Organ"
+      ],
+      "steps": [
+        "Ladda ner samtliga ZIP-delar från Gumroad och packa upp dem.",
+        "Öppna en MP4-fil i en kompatibel spelare som QuickTime.",
+        "Aktivera upprepad uppspelning om spelaren stöder den."
+      ],
+      "included": [
+        "10 MP4-filmer, 3840 × 2160, 24 bilder/s, H.264 High, SDR BT.709, utan ljud.",
+        "5 ZIP-delar för nedladdning med medföljande dokumentation."
+      ],
+      "limits": [
+        "Varje film är 20 sekunder. En kort paus kan uppstå vid loopskarven beroende på spelaren.",
+        "Kontrollera att din enhet stöder 4K H.264 innan köp.",
+        "Ingen installerbar skärmsläckare eller Apple TV-app ingår."
+      ],
+      "alt": "Originalomslag till Rain & Glass, med förhandsbilder från filmkollektionen."
+    },
+    "en": {
+      "title": "Rain & Glass – 10 silent 4K loops for private viewing",
+      "description": "Raindrops, wet surfaces and reflected light. Download 10 original silent 4K films, 20 seconds each, for private playback. One-time purchase on Gumroad.",
+      "short": "10 silent 4K loops. Raindrops, wet surfaces and reflected light.",
+      "headline": "10 original 4K films without audio.",
+      "intro": "Raindrops, wet surfaces and reflected light. Each film lasts 20 seconds and is designed for repeat playback.",
+      "audience": "For anyone who wants moving images for relaxation or a different atmosphere on their own display.",
+      "benefits": [
+        "Twenty Eight Lights",
+        "Palm House Lantern",
+        "Amber in the Paving",
+        "Tea before the Clearing",
+        "Mill in a Drop",
+        "First Watch in Bronze",
+        "Copper in the Hydrangeas",
+        "The Florist Runs In",
+        "The Glazier at Dusk",
+        "The Water Organ"
+      ],
+      "steps": [
+        "Download every ZIP part from Gumroad and extract the contents.",
+        "Open an MP4 file in a compatible player such as QuickTime.",
+        "Enable repeat playback if supported by your player."
+      ],
+      "included": [
+        "10 MP4 films, 3840 × 2160, 24 fps, H.264 High, SDR BT.709, no audio.",
+        "5 ZIP download parts with accompanying documentation."
+      ],
+      "limits": [
+        "Each film lasts 20 seconds. A small gap at the loop seam may occur depending on the player.",
+        "Check that your device supports 4K H.264 before purchasing.",
+        "No installable screensaver or Apple TV app is included."
+      ],
+      "alt": "Original Rain & Glass cover art, featuring previews from the film collection."
+    }
+  },
+  {
+    "id": "7vdT6T8XRcuthz_aHYQ8bw==",
+    "slug": "river-and-ice",
+    "name": "River & Ice",
+    "category": "water",
+    "kind": "video",
+    "status": "Published",
+    "verifiedAt": "2026-12-29T23:38:00.000Z",
+    "price": 12,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/ixwfvkq",
+    "compatibility": "mp4-4k",
+    "format": "MP4",
+    "license": "private-household",
+    "thumbnail": "/tools/assets/thumbnails/river-and-ice-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/river-and-ice-720.webp",
+    "cover": "/tools/assets/river-and-ice-cover.jpg",
+    "screenCover": "/tools/assets/river-and-ice-cover.webp",
+    "coverWidth": 1200,
+    "coverHeight": 675,
+    "sv": {
+      "title": "River & Ice – 10 tysta 4K-filmer för privat visning",
+      "description": "Floder, is och stilla vattendrag. Ladda ner 10 originalfilmer i 4K, 20 sekunder per film utan ljud, för privat uppspelning. Engångsköp på Gumroad.",
+      "short": "10 tysta 4K-loopar. Floder, is och stilla vattendrag.",
+      "headline": "10 originalfilmer i 4K utan ljud.",
+      "intro": "Floder, is och stilla vattendrag. Samtliga filmer är 20 sekunder långa och utformade för upprepad uppspelning.",
+      "audience": "För dig som vill ha rörliga bilder för avkoppling eller en annan stämning på din egen skärm.",
+      "benefits": [
+        "Under the Ferns",
+        "The Thaw Keeps Time",
+        "Where the Cliff Opens",
+        "The Cold Archive",
+        "The Lantern Ford",
+        "Red Reach",
+        "Cottongrass Bend",
+        "Pines above the Weir",
+        "Silver Umbels",
+        "The Blue Terminus"
+      ],
+      "steps": [
+        "Ladda ner samtliga ZIP-delar från Gumroad och packa upp dem.",
+        "Öppna en MP4-fil i en kompatibel spelare som QuickTime.",
+        "Aktivera upprepad uppspelning om spelaren stöder den."
+      ],
+      "included": [
+        "10 MP4-filmer, 3840 × 2160, 24 bilder/s, H.264 High, SDR BT.709, utan ljud.",
+        "8 ZIP-delar för nedladdning med medföljande dokumentation."
+      ],
+      "limits": [
+        "Varje film är 20 sekunder. En kort paus kan uppstå vid loopskarven beroende på spelaren.",
+        "Kontrollera att din enhet stöder 4K H.264 innan köp.",
+        "Ingen installerbar skärmsläckare eller Apple TV-app ingår."
+      ],
+      "alt": "Originalomslag till River & Ice, med förhandsbilder från filmkollektionen."
+    },
+    "en": {
+      "title": "River & Ice – 10 silent 4K loops for private viewing",
+      "description": "Rivers, ice and quiet waterways. Download 10 original silent 4K films, 20 seconds each, for private playback. One-time purchase on Gumroad.",
+      "short": "10 silent 4K loops. Rivers, ice and quiet waterways.",
+      "headline": "10 original 4K films without audio.",
+      "intro": "Rivers, ice and quiet waterways. Each film lasts 20 seconds and is designed for repeat playback.",
+      "audience": "For anyone who wants moving images for relaxation or a different atmosphere on their own display.",
+      "benefits": [
+        "Under the Ferns",
+        "The Thaw Keeps Time",
+        "Where the Cliff Opens",
+        "The Cold Archive",
+        "The Lantern Ford",
+        "Red Reach",
+        "Cottongrass Bend",
+        "Pines above the Weir",
+        "Silver Umbels",
+        "The Blue Terminus"
+      ],
+      "steps": [
+        "Download every ZIP part from Gumroad and extract the contents.",
+        "Open an MP4 file in a compatible player such as QuickTime.",
+        "Enable repeat playback if supported by your player."
+      ],
+      "included": [
+        "10 MP4 films, 3840 × 2160, 24 fps, H.264 High, SDR BT.709, no audio.",
+        "8 ZIP download parts with accompanying documentation."
+      ],
+      "limits": [
+        "Each film lasts 20 seconds. A small gap at the loop seam may occur depending on the player.",
+        "Check that your device supports 4K H.264 before purchasing.",
+        "No installable screensaver or Apple TV app is included."
+      ],
+      "alt": "Original River & Ice cover art, featuring previews from the film collection."
+    }
+  },
+  {
+    "id": "uijmun56it100APN8FB1QA==",
+    "slug": "liquid-geometry",
+    "name": "Liquid Geometry",
+    "category": "water",
+    "kind": "video",
+    "status": "Published",
+    "verifiedAt": "2026-12-29T23:38:00.000Z",
+    "price": 12,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/grgupx",
+    "compatibility": "mp4-4k",
+    "format": "MP4",
+    "license": "private-household",
+    "thumbnail": "/tools/assets/thumbnails/liquid-geometry-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/liquid-geometry-720.webp",
+    "cover": "/tools/assets/liquid-geometry-cover.jpg",
+    "screenCover": "/tools/assets/liquid-geometry-cover.webp",
+    "coverWidth": 1200,
+    "coverHeight": 675,
+    "sv": {
+      "title": "Liquid Geometry – 10 tysta 4K-filmer för privat visning",
+      "description": "Abstrakta geometriska former, vågor och vatten. Ladda ner 10 originalfilmer i 4K, 20 sekunder per film utan ljud, för privat uppspelning. Engångsköp på Gumroad.",
+      "short": "10 tysta 4K-loopar. Abstrakta geometriska former, vågor och vatten.",
+      "headline": "10 originalfilmer i 4K utan ljud.",
+      "intro": "Abstrakta geometriska former, vågor och vatten. Samtliga filmer är 20 sekunder långa och utformade för upprepad uppspelning.",
+      "audience": "För dig som vill ha rörliga bilder för avkoppling eller en annan stämning på din egen skärm.",
+      "benefits": [
+        "Inlay of Light",
+        "After the Drop",
+        "The Thinnest Skin",
+        "Reeded Sun",
+        "Silver Interference",
+        "Under the Vortex",
+        "Two Inks",
+        "A Thread of Water",
+        "The Resonant Bowl",
+        "A Bell of Water"
+      ],
+      "steps": [
+        "Ladda ner samtliga ZIP-delar från Gumroad och packa upp dem.",
+        "Öppna en MP4-fil i en kompatibel spelare som QuickTime.",
+        "Aktivera upprepad uppspelning om spelaren stöder den."
+      ],
+      "included": [
+        "10 MP4-filmer, 3840 × 2160, 24 bilder/s, H.264 High, SDR BT.709, utan ljud.",
+        "5 ZIP-delar för nedladdning med medföljande dokumentation."
+      ],
+      "limits": [
+        "Varje film är 20 sekunder. En kort paus kan uppstå vid loopskarven beroende på spelaren.",
+        "Kontrollera att din enhet stöder 4K H.264 innan köp.",
+        "Ingen installerbar skärmsläckare eller Apple TV-app ingår."
+      ],
+      "alt": "Originalomslag till Liquid Geometry, med förhandsbilder från filmkollektionen."
+    },
+    "en": {
+      "title": "Liquid Geometry – 10 silent 4K loops for private viewing",
+      "description": "Abstract geometric shapes, ripples and water. Download 10 original silent 4K films, 20 seconds each, for private playback. One-time purchase on Gumroad.",
+      "short": "10 silent 4K loops. Abstract geometric shapes, ripples and water.",
+      "headline": "10 original 4K films without audio.",
+      "intro": "Abstract geometric shapes, ripples and water. Each film lasts 20 seconds and is designed for repeat playback.",
+      "audience": "For anyone who wants moving images for relaxation or a different atmosphere on their own display.",
+      "benefits": [
+        "Inlay of Light",
+        "After the Drop",
+        "The Thinnest Skin",
+        "Reeded Sun",
+        "Silver Interference",
+        "Under the Vortex",
+        "Two Inks",
+        "A Thread of Water",
+        "The Resonant Bowl",
+        "A Bell of Water"
+      ],
+      "steps": [
+        "Download every ZIP part from Gumroad and extract the contents.",
+        "Open an MP4 file in a compatible player such as QuickTime.",
+        "Enable repeat playback if supported by your player."
+      ],
+      "included": [
+        "10 MP4 films, 3840 × 2160, 24 fps, H.264 High, SDR BT.709, no audio.",
+        "5 ZIP download parts with accompanying documentation."
+      ],
+      "limits": [
+        "Each film lasts 20 seconds. A small gap at the loop seam may occur depending on the player.",
+        "Check that your device supports 4K H.264 before purchasing.",
+        "No installable screensaver or Apple TV app is included."
+      ],
+      "alt": "Original Liquid Geometry cover art, featuring previews from the film collection."
+    }
+  },
+  {
+    "id": "-alxV_8knNbsUv_iDXzKDA==",
+    "slug": "silicon-city",
+    "name": "Silicon City",
+    "category": "computer",
+    "kind": "video",
+    "status": "Published",
+    "verifiedAt": "2026-12-29T23:38:00.000Z",
+    "price": 9,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/cvbaa",
+    "compatibility": "mp4-4k",
+    "format": "MP4",
+    "license": "private-household",
+    "thumbnail": "/tools/assets/thumbnails/silicon-city-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/silicon-city-720.webp",
+    "cover": "/tools/assets/silicon-city-cover.jpg",
+    "screenCover": "/tools/assets/silicon-city-cover.webp",
+    "coverWidth": 1200,
+    "coverHeight": 675,
+    "sv": {
+      "title": "Silicon City – 5 tysta 4K-filmer för privat visning",
+      "description": "Ett stiliserat 3D-landskap av chip, minnesbanker och processorer. Ladda ner 5 originalfilmer i 4K, 20 sekunder per film utan ljud, för privat uppspelning. Engångsköp på Gumroad.",
+      "short": "5 tysta 4K-loopar. Ett stiliserat 3D-landskap av chip, minnesbanker och processorer.",
+      "headline": "5 originalfilmer i 4K utan ljud.",
+      "intro": "Ett stiliserat 3D-landskap av chip, minnesbanker och processorer. Samtliga filmer är 20 sekunder långa och utformade för upprepad uppspelning.",
+      "audience": "För dig som vill ha rörliga bilder för avkoppling eller en annan stämning på din egen skärm.",
+      "benefits": [
+        "CI01 Silicon Canyon",
+        "CI02 Chipset Landscape",
+        "CI03 DIMM Banks",
+        "CI04 VRM Neighborhood",
+        "CI05 CPU Socket"
+      ],
+      "steps": [
+        "Ladda ner samtliga ZIP-delar från Gumroad och packa upp dem.",
+        "Öppna en MP4-fil i en kompatibel spelare som QuickTime.",
+        "Aktivera upprepad uppspelning om spelaren stöder den."
+      ],
+      "included": [
+        "5 MP4-filmer, 3840 × 2160, 24 bilder/s, H.264 High, SDR BT.709, utan ljud.",
+        "2 ZIP-delar för nedladdning med medföljande dokumentation."
+      ],
+      "limits": [
+        "Varje film är 20 sekunder. En kort paus kan uppstå vid loopskarven beroende på spelaren.",
+        "Kontrollera att din enhet stöder 4K H.264 innan köp.",
+        "Ingen installerbar skärmsläckare eller Apple TV-app ingår."
+      ],
+      "alt": "Originalomslag till Silicon City, med förhandsbilder från filmkollektionen."
+    },
+    "en": {
+      "title": "Silicon City – 5 silent 4K loops for private viewing",
+      "description": "A stylized 3D landscape of chips, memory banks and processors. Download 5 original silent 4K films, 20 seconds each, for private playback. One-time purchase on Gumroad.",
+      "short": "5 silent 4K loops. A stylized 3D landscape of chips, memory banks and processors.",
+      "headline": "5 original 4K films without audio.",
+      "intro": "A stylized 3D landscape of chips, memory banks and processors. Each film lasts 20 seconds and is designed for repeat playback.",
+      "audience": "For anyone who wants moving images for relaxation or a different atmosphere on their own display.",
+      "benefits": [
+        "CI01 Silicon Canyon",
+        "CI02 Chipset Landscape",
+        "CI03 DIMM Banks",
+        "CI04 VRM Neighborhood",
+        "CI05 CPU Socket"
+      ],
+      "steps": [
+        "Download every ZIP part from Gumroad and extract the contents.",
+        "Open an MP4 file in a compatible player such as QuickTime.",
+        "Enable repeat playback if supported by your player."
+      ],
+      "included": [
+        "5 MP4 films, 3840 × 2160, 24 fps, H.264 High, SDR BT.709, no audio.",
+        "2 ZIP download parts with accompanying documentation."
+      ],
+      "limits": [
+        "Each film lasts 20 seconds. A small gap at the loop seam may occur depending on the player.",
+        "Check that your device supports 4K H.264 before purchasing.",
+        "No installable screensaver or Apple TV app is included."
+      ],
+      "alt": "Original Silicon City cover art, featuring previews from the film collection."
+    }
+  },
+  {
+    "id": "0se0Orqm42PC3P8pMkvVDQ==",
+    "slug": "thermal-flow",
+    "name": "Thermal Flow",
+    "category": "computer",
+    "kind": "video",
+    "status": "Published",
+    "verifiedAt": "2026-12-29T23:38:00.000Z",
+    "price": 9,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/inyllp",
+    "compatibility": "mp4-4k",
+    "format": "MP4",
+    "license": "private-household",
+    "thumbnail": "/tools/assets/thumbnails/thermal-flow-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/thermal-flow-720.webp",
+    "cover": "/tools/assets/thermal-flow-cover.jpg",
+    "screenCover": "/tools/assets/thermal-flow-cover.webp",
+    "coverWidth": 1200,
+    "coverHeight": 675,
+    "sv": {
+      "title": "Thermal Flow – 5 tysta 4K-filmer för privat visning",
+      "description": "Stiliserade 3D-vyer av kylflänsar, fläktar och vätskekylning. Ladda ner 5 originalfilmer i 4K, 20 sekunder per film utan ljud, för privat uppspelning. Engångsköp på Gumroad.",
+      "short": "5 tysta 4K-loopar. Stiliserade 3D-vyer av kylflänsar, fläktar och vätskekylning.",
+      "headline": "5 originalfilmer i 4K utan ljud.",
+      "intro": "Stiliserade 3D-vyer av kylflänsar, fläktar och vätskekylning. Samtliga filmer är 20 sekunder långa och utformade för upprepad uppspelning.",
+      "audience": "För dig som vill ha rörliga bilder för avkoppling eller en annan stämning på din egen skärm.",
+      "benefits": [
+        "CI06 Heat Pipe Fins",
+        "CI07 GPU Cooler",
+        "CI08 Slow Rotating Fan",
+        "CI09 Liquid Cooling Reservoir",
+        "CI10 Radiator Passages"
+      ],
+      "steps": [
+        "Ladda ner samtliga ZIP-delar från Gumroad och packa upp dem.",
+        "Öppna en MP4-fil i en kompatibel spelare som QuickTime.",
+        "Aktivera upprepad uppspelning om spelaren stöder den."
+      ],
+      "included": [
+        "5 MP4-filmer, 3840 × 2160, 24 bilder/s, H.264 High, SDR BT.709, utan ljud.",
+        "2 ZIP-delar för nedladdning med medföljande dokumentation."
+      ],
+      "limits": [
+        "Varje film är 20 sekunder. En kort paus kan uppstå vid loopskarven beroende på spelaren.",
+        "Kontrollera att din enhet stöder 4K H.264 innan köp.",
+        "Ingen installerbar skärmsläckare eller Apple TV-app ingår."
+      ],
+      "alt": "Originalomslag till Thermal Flow, med förhandsbilder från filmkollektionen."
+    },
+    "en": {
+      "title": "Thermal Flow – 5 silent 4K loops for private viewing",
+      "description": "Stylized 3D views of heat sinks, fans and liquid cooling. Download 5 original silent 4K films, 20 seconds each, for private playback. One-time purchase on Gumroad.",
+      "short": "5 silent 4K loops. Stylized 3D views of heat sinks, fans and liquid cooling.",
+      "headline": "5 original 4K films without audio.",
+      "intro": "Stylized 3D views of heat sinks, fans and liquid cooling. Each film lasts 20 seconds and is designed for repeat playback.",
+      "audience": "For anyone who wants moving images for relaxation or a different atmosphere on their own display.",
+      "benefits": [
+        "CI06 Heat Pipe Fins",
+        "CI07 GPU Cooler",
+        "CI08 Slow Rotating Fan",
+        "CI09 Liquid Cooling Reservoir",
+        "CI10 Radiator Passages"
+      ],
+      "steps": [
+        "Download every ZIP part from Gumroad and extract the contents.",
+        "Open an MP4 file in a compatible player such as QuickTime.",
+        "Enable repeat playback if supported by your player."
+      ],
+      "included": [
+        "5 MP4 films, 3840 × 2160, 24 fps, H.264 High, SDR BT.709, no audio.",
+        "2 ZIP download parts with accompanying documentation."
+      ],
+      "limits": [
+        "Each film lasts 20 seconds. A small gap at the loop seam may occur depending on the player.",
+        "Check that your device supports 4K H.264 before purchasing.",
+        "No installable screensaver or Apple TV app is included."
+      ],
+      "alt": "Original Thermal Flow cover art, featuring previews from the film collection."
+    }
+  },
+  {
+    "id": "ChwdZas8e-r5nheaJC4gxw==",
+    "slug": "circuit-depths",
+    "name": "Circuit Depths",
+    "category": "computer",
+    "kind": "video",
+    "status": "Published",
+    "verifiedAt": "2026-12-29T23:38:00.000Z",
+    "price": 9,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/rwsifx",
+    "compatibility": "mp4-4k",
+    "format": "MP4",
+    "license": "private-household",
+    "thumbnail": "/tools/assets/thumbnails/circuit-depths-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/circuit-depths-720.webp",
+    "cover": "/tools/assets/circuit-depths-cover.jpg",
+    "screenCover": "/tools/assets/circuit-depths-cover.webp",
+    "coverWidth": 1200,
+    "coverHeight": 675,
+    "sv": {
+      "title": "Circuit Depths – 5 tysta 4K-filmer för privat visning",
+      "description": "Stiliserade 3D-vyer av kretskort, kopparbanor och kontakter. Ladda ner 5 originalfilmer i 4K, 20 sekunder per film utan ljud, för privat uppspelning. Engångsköp på Gumroad.",
+      "short": "5 tysta 4K-loopar. Stiliserade 3D-vyer av kretskort, kopparbanor och kontakter.",
+      "headline": "5 originalfilmer i 4K utan ljud.",
+      "intro": "Stiliserade 3D-vyer av kretskort, kopparbanor och kontakter. Samtliga filmer är 20 sekunder långa och utformade för upprepad uppspelning.",
+      "audience": "För dig som vill ha rörliga bilder för avkoppling eller en annan stämning på din egen skärm.",
+      "benefits": [
+        "CI11 PCB Vias",
+        "CI12 Capacitor Rows",
+        "CI13 Copper Pathways",
+        "CI14 Expansion Contacts",
+        "CI15 Dark Logic Board"
+      ],
+      "steps": [
+        "Ladda ner samtliga ZIP-delar från Gumroad och packa upp dem.",
+        "Öppna en MP4-fil i en kompatibel spelare som QuickTime.",
+        "Aktivera upprepad uppspelning om spelaren stöder den."
+      ],
+      "included": [
+        "5 MP4-filmer, 3840 × 2160, 24 bilder/s, H.264 High, SDR BT.709, utan ljud.",
+        "2 ZIP-delar för nedladdning med medföljande dokumentation."
+      ],
+      "limits": [
+        "Varje film är 20 sekunder. En kort paus kan uppstå vid loopskarven beroende på spelaren.",
+        "Kontrollera att din enhet stöder 4K H.264 innan köp.",
+        "Ingen installerbar skärmsläckare eller Apple TV-app ingår."
+      ],
+      "alt": "Originalomslag till Circuit Depths, med förhandsbilder från filmkollektionen."
+    },
+    "en": {
+      "title": "Circuit Depths – 5 silent 4K loops for private viewing",
+      "description": "Stylized 3D views of circuit boards, copper traces and contacts. Download 5 original silent 4K films, 20 seconds each, for private playback. One-time purchase on Gumroad.",
+      "short": "5 silent 4K loops. Stylized 3D views of circuit boards, copper traces and contacts.",
+      "headline": "5 original 4K films without audio.",
+      "intro": "Stylized 3D views of circuit boards, copper traces and contacts. Each film lasts 20 seconds and is designed for repeat playback.",
+      "audience": "For anyone who wants moving images for relaxation or a different atmosphere on their own display.",
+      "benefits": [
+        "CI11 PCB Vias",
+        "CI12 Capacitor Rows",
+        "CI13 Copper Pathways",
+        "CI14 Expansion Contacts",
+        "CI15 Dark Logic Board"
+      ],
+      "steps": [
+        "Download every ZIP part from Gumroad and extract the contents.",
+        "Open an MP4 file in a compatible player such as QuickTime.",
+        "Enable repeat playback if supported by your player."
+      ],
+      "included": [
+        "5 MP4 films, 3840 × 2160, 24 fps, H.264 High, SDR BT.709, no audio.",
+        "2 ZIP download parts with accompanying documentation."
+      ],
+      "limits": [
+        "Each film lasts 20 seconds. A small gap at the loop seam may occur depending on the player.",
+        "Check that your device supports 4K H.264 before purchasing.",
+        "No installable screensaver or Apple TV app is included."
+      ],
+      "alt": "Original Circuit Depths cover art, featuring previews from the film collection."
+    }
+  },
+  {
+    "id": "nVsP7f-qBqeXhvTEfJFcfA==",
+    "slug": "storage-and-signal",
+    "name": "Storage & Signal",
+    "category": "computer",
+    "kind": "video",
+    "status": "Published",
+    "verifiedAt": "2026-12-29T23:38:00.000Z",
+    "price": 9,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/wprktl",
+    "compatibility": "mp4-4k",
+    "format": "MP4",
+    "license": "private-household",
+    "thumbnail": "/tools/assets/thumbnails/storage-and-signal-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/storage-and-signal-720.webp",
+    "cover": "/tools/assets/storage-and-signal-cover.jpg",
+    "screenCover": "/tools/assets/storage-and-signal-cover.webp",
+    "coverWidth": 1200,
+    "coverHeight": 675,
+    "sv": {
+      "title": "Storage & Signal – 5 tysta 4K-filmer för privat visning",
+      "description": "Stiliserade 3D-vyer av SSD, minne och kablage. Ladda ner 5 originalfilmer i 4K, 20 sekunder per film utan ljud, för privat uppspelning. Engångsköp på Gumroad.",
+      "short": "5 tysta 4K-loopar. Stiliserade 3D-vyer av SSD, minne och kablage.",
+      "headline": "5 originalfilmer i 4K utan ljud.",
+      "intro": "Stiliserade 3D-vyer av SSD, minne och kablage. Samtliga filmer är 20 sekunder långa och utformade för upprepad uppspelning.",
+      "audience": "För dig som vill ha rörliga bilder för avkoppling eller en annan stämning på din egen skärm.",
+      "benefits": [
+        "CI16 SSD Controller",
+        "CI17 NVMe Module",
+        "CI18 SATA Cable Routing",
+        "CI19 Memory Channels",
+        "CI20 PSU Cable Architecture"
+      ],
+      "steps": [
+        "Ladda ner samtliga ZIP-delar från Gumroad och packa upp dem.",
+        "Öppna en MP4-fil i en kompatibel spelare som QuickTime.",
+        "Aktivera upprepad uppspelning om spelaren stöder den."
+      ],
+      "included": [
+        "5 MP4-filmer, 3840 × 2160, 24 bilder/s, H.264 High, SDR BT.709, utan ljud.",
+        "2 ZIP-delar för nedladdning med medföljande dokumentation."
+      ],
+      "limits": [
+        "Varje film är 20 sekunder. En kort paus kan uppstå vid loopskarven beroende på spelaren.",
+        "Kontrollera att din enhet stöder 4K H.264 innan köp.",
+        "Ingen installerbar skärmsläckare eller Apple TV-app ingår."
+      ],
+      "alt": "Originalomslag till Storage & Signal, med förhandsbilder från filmkollektionen."
+    },
+    "en": {
+      "title": "Storage & Signal – 5 silent 4K loops for private viewing",
+      "description": "Stylized 3D views of SSDs, memory and cabling. Download 5 original silent 4K films, 20 seconds each, for private playback. One-time purchase on Gumroad.",
+      "short": "5 silent 4K loops. Stylized 3D views of SSDs, memory and cabling.",
+      "headline": "5 original 4K films without audio.",
+      "intro": "Stylized 3D views of SSDs, memory and cabling. Each film lasts 20 seconds and is designed for repeat playback.",
+      "audience": "For anyone who wants moving images for relaxation or a different atmosphere on their own display.",
+      "benefits": [
+        "CI16 SSD Controller",
+        "CI17 NVMe Module",
+        "CI18 SATA Cable Routing",
+        "CI19 Memory Channels",
+        "CI20 PSU Cable Architecture"
+      ],
+      "steps": [
+        "Download every ZIP part from Gumroad and extract the contents.",
+        "Open an MP4 file in a compatible player such as QuickTime.",
+        "Enable repeat playback if supported by your player."
+      ],
+      "included": [
+        "5 MP4 films, 3840 × 2160, 24 fps, H.264 High, SDR BT.709, no audio.",
+        "2 ZIP download parts with accompanying documentation."
+      ],
+      "limits": [
+        "Each film lasts 20 seconds. A small gap at the loop seam may occur depending on the player.",
+        "Check that your device supports 4K H.264 before purchasing.",
+        "No installable screensaver or Apple TV app is included."
+      ],
+      "alt": "Original Storage & Signal cover art, featuring previews from the film collection."
+    }
+  },
+  {
+    "id": "IVi3waVYkUq2iPuClBYwHg==",
+    "slug": "inside-the-machine",
+    "name": "Inside the Machine",
+    "category": "computer",
+    "kind": "video",
+    "status": "Published",
+    "verifiedAt": "2026-12-29T23:38:00.000Z",
+    "price": 9,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/nsvydz",
+    "compatibility": "mp4-4k",
+    "format": "MP4",
+    "license": "private-household",
+    "thumbnail": "/tools/assets/thumbnails/inside-the-machine-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/inside-the-machine-720.webp",
+    "cover": "/tools/assets/inside-the-machine-cover.jpg",
+    "screenCover": "/tools/assets/inside-the-machine-cover.webp",
+    "coverWidth": 1200,
+    "coverHeight": 675,
+    "sv": {
+      "title": "Inside the Machine – 5 tysta 4K-filmer för privat visning",
+      "description": "Stiliserade 3D-vyer av fem olika datorinteriörer. Ladda ner 5 originalfilmer i 4K, 20 sekunder per film utan ljud, för privat uppspelning. Engångsköp på Gumroad.",
+      "short": "5 tysta 4K-loopar. Stiliserade 3D-vyer av fem olika datorinteriörer.",
+      "headline": "5 originalfilmer i 4K utan ljud.",
+      "intro": "Stiliserade 3D-vyer av fem olika datorinteriörer. Samtliga filmer är 20 sekunder långa och utformade för upprepad uppspelning.",
+      "audience": "För dig som vill ha rörliga bilder för avkoppling eller en annan stämning på din egen skärm.",
+      "benefits": [
+        "CI21 Glass Case Interior",
+        "CI22 Black Workstation",
+        "CI23 Silver Micro PC",
+        "CI24 Industrial Tower",
+        "CI25 Quiet Workstation"
+      ],
+      "steps": [
+        "Ladda ner samtliga ZIP-delar från Gumroad och packa upp dem.",
+        "Öppna en MP4-fil i en kompatibel spelare som QuickTime.",
+        "Aktivera upprepad uppspelning om spelaren stöder den."
+      ],
+      "included": [
+        "5 MP4-filmer, 3840 × 2160, 24 bilder/s, H.264 High, SDR BT.709, utan ljud.",
+        "2 ZIP-delar för nedladdning med medföljande dokumentation."
+      ],
+      "limits": [
+        "Varje film är 20 sekunder. En kort paus kan uppstå vid loopskarven beroende på spelaren.",
+        "Kontrollera att din enhet stöder 4K H.264 innan köp.",
+        "Ingen installerbar skärmsläckare eller Apple TV-app ingår."
+      ],
+      "alt": "Originalomslag till Inside the Machine, med förhandsbilder från filmkollektionen."
+    },
+    "en": {
+      "title": "Inside the Machine – 5 silent 4K loops for private viewing",
+      "description": "Stylized 3D views inside five different computers. Download 5 original silent 4K films, 20 seconds each, for private playback. One-time purchase on Gumroad.",
+      "short": "5 silent 4K loops. Stylized 3D views inside five different computers.",
+      "headline": "5 original 4K films without audio.",
+      "intro": "Stylized 3D views inside five different computers. Each film lasts 20 seconds and is designed for repeat playback.",
+      "audience": "For anyone who wants moving images for relaxation or a different atmosphere on their own display.",
+      "benefits": [
+        "CI21 Glass Case Interior",
+        "CI22 Black Workstation",
+        "CI23 Silver Micro PC",
+        "CI24 Industrial Tower",
+        "CI25 Quiet Workstation"
+      ],
+      "steps": [
+        "Download every ZIP part from Gumroad and extract the contents.",
+        "Open an MP4 file in a compatible player such as QuickTime.",
+        "Enable repeat playback if supported by your player."
+      ],
+      "included": [
+        "5 MP4 films, 3840 × 2160, 24 fps, H.264 High, SDR BT.709, no audio.",
+        "2 ZIP download parts with accompanying documentation."
+      ],
+      "limits": [
+        "Each film lasts 20 seconds. A small gap at the loop seam may occur depending on the player.",
+        "Check that your device supports 4K H.264 before purchasing.",
+        "No installable screensaver or Apple TV app is included."
+      ],
+      "alt": "Original Inside the Machine cover art, featuring previews from the film collection."
+    }
   }
 ]

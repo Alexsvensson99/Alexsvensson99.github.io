@@ -329,3 +329,17 @@ test("Relayfolio links emit one consented event per step without leaking URL or 
   assert.doesNotMatch(JSON.stringify(h.events), /private|notes/);
   assert.equal(h.scripts.length, 0);
 });
+
+test("Stillwater sample opens and downloads are anonymized and gated by consent",()=>{
+ const h=harness({stored:"rejected"});
+ click(h,"/tools/stillwater-atlas/sample/?private=secret");
+ click(h,"/tools/assets/stillwater-atlas-free-sample-4k.mp4?private=secret");
+ assert.equal(h.events.length,0);
+ const accepted=harness({stored:"accepted"});
+ click(accepted,"/verktyg/stillwater-atlas/sample/?private=secret");
+ click(accepted,"/tools/assets/stillwater-atlas-free-sample-4k.mp4?private=secret#hidden");
+ assert.deepEqual(JSON.parse(JSON.stringify(accepted.events.slice(1))),[
+ {name:"demo_open",parameters:{product:"stillwater-atlas",placement:"other"}},
+ {name:"sample_download",parameters:{product:"stillwater-atlas",placement:"other"}}
+ ]);
+});
