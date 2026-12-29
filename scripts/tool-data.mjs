@@ -9,8 +9,25 @@ export const categories = {
   inventory: {sv:'Lager och försäljning', en:'Stock and sales'},
   team: {sv:'Test och support', en:'Testing and support'},
   mac: {sv:'Mac-verktyg', en:'Mac tools'},
-  video: {sv:'4K-filmer', en:'4K videos'}
+  video: {sv:'4K-filmer', en:'4K videos'},
+  water: {sv:'Vatten · 4K-filmer', en:'Water · 4K videos'},
+  computer: {sv:'Datorinteriörer · 4K-filmer', en:'Computer interiors · 4K videos'}
 };
+
+export const checkoutAliases = Object.freeze({
+  "stillwater-atlas": "fnzhfc",
+  "tidal-horizon": "osqnsy",
+  "rain-and-glass": "hlhecx",
+  "river-and-ice": "ixwfvkq",
+  "liquid-geometry": "grgupx",
+  "silicon-city": "cvbaa",
+  "thermal-flow": "inyllp",
+  "circuit-depths": "rwsifx",
+  "storage-and-signal": "wprktl",
+  "inside-the-machine": "nsvydz"
+});
+export const videoCategories = ['video', 'water', 'computer'];
+export function checkoutPath(slug) { return Object.hasOwn(checkoutAliases,slug) ? checkoutAliases[slug] : slug; }
 
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const present = value => typeof value === 'string' && value.trim().length > 0;
@@ -32,10 +49,10 @@ export function validateTools(products, root) {
     check(p.status === 'Published' && present(verifiedAt) && verifiedAt.endsWith('Z')
       && Date.parse(verifiedAt) <= Date.now(), 'publication or verification date');
     check(p.currency === 'USD' && Number.isFinite(price) && price > 0 && Number(price.toFixed(2)) === price, 'price');
-    check(p.gumroadUrl === 'https://itsjustmeal3x.gumroad.com/l/' + slug, 'checkout');
+    check(p.gumroadUrl === 'https://itsjustmeal3x.gumroad.com/l/' + checkoutPath(slug), 'checkout');
     check((category === 'mac') === (p.compatibility === 'mac-chrome-safari'), 'Mac category');
     const video = p.kind === 'video';
-    check((p.kind === undefined || video) && video === (category === 'video'), 'product type');
+    check((p.kind === undefined || video) && video === videoCategories.includes(category), 'product type');
     if (video) {
       check(p.compatibility === 'mp4-4k' && p.format === 'MP4' && p.license === 'private-household'
         && p.entryPoint === undefined && p.interfaceLanguage === undefined, 'video package');

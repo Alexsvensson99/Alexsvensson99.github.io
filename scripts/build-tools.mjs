@@ -1,6 +1,6 @@
 import {navigation, navigationStyle} from './navigation.mjs';
 import {buildToolTracking} from './build-tool-tracking.mjs';
-import {categories, loadTools} from './tool-data.mjs';
+import {categories, checkoutAliases, loadTools} from './tool-data.mjs';
 import {loadGuides} from './guide-data.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -100,13 +100,13 @@ const text = {
 
 const videoText = {
   sv: {
-    all: 'Alla produkter', benefits: 'De fem filmerna', steps: 'Så spelar du upp filmerna',
+    all: 'Alla produkter', benefits: 'Filmerna i kollektionen', steps: 'Så spelar du upp filmerna',
     related: 'Fler 4K-filmer',
     playback: 'Manuell uppspelning i en kompatibel 4K-spelare. Ingen installerbar skärmsläckare, app för levande bakgrundsbilder eller Apple TV-app ingår.',
     package: 'Nedladdning för privat visning på egna enheter inom hushållet. Du får inte dela filerna utanför hushållet, sälja dem vidare, publicera, strömma eller visa dem offentligt. Kommersiell användning kräver en separat skriftlig licens.'
   },
   en: {
-    all: 'All products', benefits: 'The five films', steps: 'How to play the films',
+    all: 'All products', benefits: 'Films in the collection', steps: 'How to play the films',
     related: 'More 4K videos',
     playback: 'Manual playback in a compatible 4K player. No installable screensaver, live wallpaper app or Apple TV app is included.',
     package: 'Download for private household viewing on personal devices only. Do not share files outside your household, resell, publish, stream or display them publicly. Commercial use requires a separate written license.'
@@ -115,7 +115,7 @@ const videoText = {
 
 function buyLink(p, lang, position='page') {
  const url=new URL(p.gumroadUrl);
- url.search=new URLSearchParams({utm_source:'svensson-design',utm_medium:'website',utm_campaign:'tools_launch_2026_09',utm_content:`${p.slug}_${lang}_${position}`});
+ url.search=new URLSearchParams({utm_source:'svensson-design',utm_medium:'website',utm_campaign:Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',utm_content:`${p.slug}_${lang}_${position}`});
  return esc(url.href);
 }
 function head(lang, title, description, url, product, schema) {
@@ -200,6 +200,8 @@ ${group.id === 'mac' ? `<p class="category-note">${t.mac} <a href="/prova/shotla
     <p class="eyebrow">${items.length} ${t.eyebrow}</p>
     <h1 id="catalog-title" tabindex="-1">${t.headline}</h1>
     <p class="tools-lead">${t.intro} <a href="/prova/shotlattice/">${t.demoName}&#160;→</a></p>
+    <p class="category-note"><a href="${route(lang,'stillwater-atlas/sample')}">${lang==='sv'?'Prova en gratis 4K-film från Stillwater Atlas':'Try a free Stillwater Atlas 4K film'} →</a></p>
+    <p class="category-note">${lang==='sv'?'Upptäck nya visuella kollektioner:':'Explore new visual collections:'} <a href="#water">${categories.water[lang]}</a> · <a href="#computer">${categories.computer[lang]}</a></p>
     <nav class="tool-jumps" aria-label="${t.categories}">${nav}</nav>
   </section>
   ${sections}
@@ -240,7 +242,7 @@ function compatibility(p, lang) {
 
 function productPage(p, lang) {
   const video = p.kind === 'video';
-  const t = video ? {...text[lang], ...videoText[lang]} : text[lang];
+  const t = video ? {...text[lang], ...videoText[lang], ...(p.category === 'video' ? {benefits:lang==='sv'?'De fem filmerna':'The five films'} : {})} : text[lang];
   const c = p[lang], url = route(lang,p.slug);
   const product = {
     '@type':video ? 'Product' : 'SoftwareApplication',
@@ -271,7 +273,7 @@ function productPage(p, lang) {
     <p class="product-benefit">${esc(c.headline)}</p>
     <p class="tools-lead">${esc(c.intro)}</p>
     <p class="product-price">$${p.price} <span>${p.currency} · ${t.once.toLowerCase()}</span></p>
-    <div class="tool-actions"><a class="button button-primary" href="${buyLink(p,lang,'hero')}">${purchase} ↗</a>${p.slug==='shotlattice'?`<a class="button button-secondary" href="/prova/shotlattice/">${t.demo}</a>`:''}${p.slug==='relayfolio'?`<a class="button button-secondary" href="/guides/website-handover-checklist/#relayfolio-demo" hreflang="en">${lang==='sv'?'Se demon på engelska (54 s)':'Watch the demo (54 s)'}</a>`:''}</div>
+    <div class="tool-actions"><a class="button button-primary" href="${buyLink(p,lang,'hero')}">${purchase} ↗</a>${p.slug==='shotlattice'?`<a class="button button-secondary" href="/prova/shotlattice/">${t.demo}</a>`:''}${p.slug==='stillwater-atlas'?`<a class="button button-secondary" href="${route(lang,'stillwater-atlas/sample')}">${lang==='sv'?'Ladda ner gratisprov':'Download free sample'}</a>`:''}${p.slug==='relayfolio'?`<a class="button button-secondary" href="/guides/website-handover-checklist/#relayfolio-demo" hreflang="en">${lang==='sv'?'Se demon på engelska (54 s)':'Watch the demo (54 s)'}</a>`:''}</div>
     <p class="purchase-note">${t.tax}</p>
     <p class="subtle">${p.interfaceLanguage === 'en' ? `<strong>${t.language}</strong> ` : ''}${compatibility(p,lang)}</p>
   </div>
@@ -288,10 +290,34 @@ ${related.length ? `<section class="shell tool-catalog"><h2>${t.related}</h2><di
 </main>` + foot(lang, t.all));
 }
 
+function samplePage(lang) {
+ const p=products.find(product=>product.slug==='stillwater-atlas');
+ const url=route(lang,'stillwater-atlas/sample'), sv=lang==='sv';
+ const title=sv?'Gratis 4K-film för privat visning – Stillwater Atlas':'Free 4K film for private viewing – Stillwater Atlas';
+ const description=sv?'Ladda ner ett 20 sekunder långt vattenmärkt prov i 4K utan ljud. Ingen registrering krävs. Prova på din egen skärm innan du köper Stillwater Atlas.':'Download a watermarked, silent 20-second 4K film without signing up. Try it on your own display before buying Stillwater Atlas.';
+ const asset='/tools/assets/stillwater-atlas-free-sample-4k.mp4', license='/tools/assets/stillwater-atlas-sample-license.txt';
+ const schema={'@context':'https://schema.org','@type':'WebPage',name:title,description,url:origin+url,inLanguage:lang,isPartOf:origin+route(lang,p.slug)};
+ write(url,head(lang,title,description,url,p,schema)+`
+<main id="main">
+<div class="shell breadcrumbs"><a href="${route(lang)}">${videoText[lang].all}</a><span aria-hidden="true">/</span><a href="${route(lang,p.slug)}">Stillwater Atlas</a><span aria-hidden="true">/</span><span>${sv?'Gratisprov':'Free sample'}</span></div>
+<section class="shell product-hero">
+ <div><p class="eyebrow">${sv?'Gratis nedladdning · Ingen registrering':'Free download · No sign-up'}</p><h1>${sv?'Prova Stillwater Atlas':'Try Stillwater Atlas'}</h1>
+ <p class="product-benefit">${sv?'En tyst 4K-film, gratis att prova.':'One silent 4K film, free to try.'}</p>
+ <p class="tools-lead">${description}</p>
+ <div class="tool-actions"><a class="button button-primary" href="${asset}" download data-analytics-placement="hero">${sv?'Ladda ner MP4 (10,7 MB)':'Download MP4 (10.7 MB)'}</a><a class="button button-secondary" href="${buyLink(p,lang,'sample')}">${sv?'Köp hela kollektionen':'Buy the complete collection'} · $12 USD ↗</a></div>
+ <p class="purchase-note">${text[lang].tax}</p><p><a href="${license}" download>${sv?'Läs provets licensvillkor (engelska)':'Read the sample license'}</a></p></div>
+ <div class="demo-section"><video controls preload="none" width="3840" height="2160" aria-label="${sv?'Vattenmärkt 4K-film utan ljud':'Watermarked 4K film without audio'}"><source src="${asset}" type="video/mp4"></video><p class="subtle">${sv?'Tyst film med diskret provmärkning.':'Silent film with a discreet sample marking.'}</p></div>
+</section>
+<section class="shell product-detail"><div class="detail-copy"><section><h2>${sv?'Vad ingår?':'What is included?'}</h2><ul class="benefit-list"><li>3840 × 2160 · H.264 · 24 fps · SDR BT.709</li><li>${sv?'20 sekunder, utan ljud.':'20 seconds, no audio.'}</li><li>${sv?'Spela upp filen i en kompatibel spelare och aktivera loop om den stöds.':'Play in a compatible player and enable looping if supported.'}</li></ul></section><section><h2>${sv?'Licens för gratisprovet':'Free sample license'}</h2><p>${sv?'För privat, icke-kommersiell visning på dina egna enheter. Filen får inte delas vidare, säljas, publiceras, läggas in i en produkt eller befrias från provmärkningen. Kommersiell eller offentlig visning kräver separat skriftligt tillstånd. Det är en videofil, inte en installerbar skärmsläckare.':'Personal, non-commercial display on your own devices only. Do not redistribute, resell, repost publicly, include the file in another product or remove the sample marking. Commercial or public display requires separate written permission. This is a video file, not an installable screensaver.'}</p></section></div>
+<aside class="purchase-panel"><h2>${sv?'Hela Stillwater Atlas':'The full Stillwater Atlas'}</h2><p>${sv?'Tio originalfilmer i 4K utan ljud, 20 sekunder vardera, för privat uppspelning.':'Ten original silent 4K films, 20 seconds each, for private playback.'}</p><a class="button button-primary" href="${buyLink(p,lang,'sample_details')}">${sv?'Köp Stillwater Atlas':'Buy Stillwater Atlas'} · $12 USD ↗</a><p><a href="${route(lang,p.slug)}">${sv?'Se alla tio filmer och fullständig produktinformation':'See all ten films and complete product details'}</a></p></aside></section>
+</main>`+foot(lang,videoText[lang].all));
+}
+
 buildToolTracking(root, products);
 buildHome();
 for (const lang of ['sv','en']) {
   catalog(lang);
+  samplePage(lang);
   for (const product of products) productPage(product,lang);
 }
 console.log(`Generated ${2 * (products.length + 1)} static product and catalog pages.`);
