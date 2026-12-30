@@ -29,3 +29,18 @@ test('Rails publishes only the approved demo, provenance and dependency notice',
  assert.match(read('prompt-history.html'), /not.*verbatim conversation/i);
  assert.match(read('THREE-LICENSE.txt'), /Permission is hereby granted, free of charge/);
 });
+
+test('home features the official competition entry before the discovery catalog and offers the standalone game second',()=>{
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ const block=html.match(/<section class="rails-feature" id="rails-in-your-wake"[\s\S]*?<\/section>/)?.[0];
+ assert.ok(block);
+ assert.ok(html.indexOf(block)<html.indexOf('id="discover"'));
+ assert.match(block, /<h2 id="rails-feature-title" lang="en">Rails in Your Wake<\/h2>/);
+ const links=[...block.matchAll(/<a class="button ([^"]+)" href="([^"]+)"/g)].map(([,style,url])=>[style,url]);
+ assert.deepEqual(links,[
+  ['button-primary','https://astra-games.ycombinator.com/g/rails-in-your-wake-2l9'],
+  ['button-quiet','/games/rails-in-your-wake/']
+ ]);
+ assert.doesNotMatch(block,/<script\b|<iframe\b|<video\b|src=|github\.com|utm_/i);
+ assert.match(block,/hreflang="en"/);
+});

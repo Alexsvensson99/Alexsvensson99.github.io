@@ -343,3 +343,22 @@ test("Stillwater sample opens and downloads are anonymized and gated by consent"
  {name:"sample_download",parameters:{product:"stillwater-atlas",placement:"other"}}
  ]);
 });
+
+test("Rails competition and standalone game click events obey existing consent and exact destination rules",()=>{
+ const gallery="https://astra-games.ycombinator.com/g/rails-in-your-wake-2l9";
+ const game="/games/rails-in-your-wake/";
+ const rejected=harness({stored:"rejected"});
+ click(rejected,gallery);
+ click(rejected,game);
+ assert.equal(rejected.events.length,0);
+ const accepted=harness({stored:"accepted"});
+ click(accepted,gallery+"?private=secret#hidden");
+ click(accepted,game+"?private=secret");
+ click(accepted,"https://astra-games.ycombinator.com.example.org/g/rails-in-your-wake-2l9");
+ click(accepted,"https://astra-games.ycombinator.com/g/some-other-game");
+ click(accepted,"/games/other-game/");
+ assert.deepEqual(JSON.parse(JSON.stringify(accepted.events.slice(1))),[
+ {name:"outbound_click",parameters:{destination:"astra_games",product:"rails-in-your-wake",placement:"other"}},
+ {name:"product_click",parameters:{product:"rails-in-your-wake",placement:"other"}}
+ ]);
+});
