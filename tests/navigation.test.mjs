@@ -18,6 +18,10 @@ function* routes(dir = '/') {
   }
 }
 const pages = new Map([...routes()].map(route => [route, read(route + 'index.html')]));
+// This single audited full-viewport game is shipped byte-for-byte, with its own UI.
+// Every other index page must still meet the shared-header requirements.
+const standaloneGame = '/games/rails-in-your-wake/';
+const sitePages = new Map([...pages].filter(([route]) => route !== standaloneGame));
 
 // These static components never nest another element of their own type.
 function attrs(source) {
@@ -49,11 +53,11 @@ function structure(html) {
   });
 }
 
-test('all local pages include the same header and one native menu control', () => {
+test('all site-managed pages include the same header and one native menu control', () => {
   assert.ok(pages.size >= 136, 'Expected all local pages, including support pages and demos');
   for (const route of ['/', '/prova/shotlattice/', editor]) assert.ok(pages.has(route), route);
   const reference = structure(headerFor('/', pages.get('/')).outer);
-  for (const [route, html] of pages) {
+  for (const [route, html] of sitePages) {
     const header = headerFor(route, html);
     assert.equal(header.attrs.class, 'site-header', route);
     assert.ok('data-site-header' in header.attrs, route);
@@ -71,7 +75,7 @@ test('all local pages include the same header and one native menu control', () =
 });
 
 test('six localized links point to the right hubs and identify the current section', () => {
-  for (const [route, html] of pages) {
+  for (const [route, html] of sitePages) {
     const lang = attrs(html.match(/<html\b([^>]*)>/i)[1]).lang.toLowerCase();
     const copy = labels[lang];
     assert.ok(copy, route + ' missing translations for ' + lang);
@@ -104,7 +108,7 @@ test('six localized links point to the right hubs and identify the current secti
 test('the isolated editor embeds the shared navigation styles and keeps its network restrictions', () => {
   const css = read('css/navigation.css').trim();
   assert.match(css, /\.primary-navigation\b/);
-  for (const [route, html] of pages) {
+  for (const [route, html] of sitePages) {
     const styles = [...html.matchAll(/<link\b([^>]*)>/gi)].map(m => attrs(m[1]))
       .filter(a => a.rel === 'stylesheet' && a.href === '/css/navigation.css');
     const inline = elements(html, 'style').filter(s => 'data-site-navigation' in s.attrs);
@@ -124,7 +128,7 @@ test('the isolated editor embeds the shared navigation styles and keeps its netw
 });
 
 test('tool catalogs and detail pages keep reciprocal local language links outside the header', () => {
-  for (const [route, html] of pages) {
+  for (const [route, html] of sitePages) {
     if (!/^\/(tools|verktyg)\//.test(route) || route === editor) continue;
     const sv = route.startsWith('/verktyg/');
     const lang = sv ? 'en' : 'sv';
