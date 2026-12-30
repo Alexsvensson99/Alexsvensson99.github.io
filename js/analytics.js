@@ -472,7 +472,15 @@
         if (url.protocol === "https:" && url.hostname === "www.svensson.design" && url.pathname === "/PkgLift/") {
             return { name: "product_click", parameters: { product: "pkglift", placement: placement } };
         }
+        if (url.origin === "https://astra-games.ycombinator.com" &&
+                url.pathname === "/g/rails-in-your-wake-2l9") {
+            return { name: "outbound_click", parameters: { destination: "astra_games", product: "rails-in-your-wake", placement: placement } };
+        }
         if (url.origin === window.location.origin) {
+            if (url.pathname === "/games/rails-in-your-wake/") {
+                return { name: "product_click", parameters: { product: "rails-in-your-wake", placement: placement } };
+            }
+
             if (/^\/prova\/shotlattice\/?$/.test(url.pathname) || /^\/tools\/shotlattice\/demo\/?$/.test(url.pathname)) {
                 return { name: "demo_open", parameters: { product: "shotlattice", placement: placement } };
             }

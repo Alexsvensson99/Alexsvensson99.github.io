@@ -29,3 +29,13 @@
 
 .discovery-top.tintward{background:var(--surface-blue)}
 @media(min-width:1101px){.discovery-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.discovery-grid .discovery-card{grid-column:span 2}.discovery-grid .discovery-card:nth-child(n+4){grid-column:span 3}}
+
+/* Current competition entry: same surface, typography and buttons as the portfolio. */
+.rails-feature{padding-block:1.75rem 0}
+.rails-feature-panel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(1.25rem,4vw,3rem);align-items:center;padding:clamp(1.4rem,3.8vw,2.5rem);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:1.25rem;background:var(--surface-blue)}
+.rails-feature h2{margin:.35rem 0 .65rem;font-size:clamp(1.85rem,3.5vw,2.8rem);line-height:1.12;letter-spacing:-.03em}
+.rails-feature p{margin:0;max-width:70ch}
+.rails-feature p.eyebrow{color:var(--teal)}
+.rails-feature-actions{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;min-width:0}
+@media(max-width:720px){.rails-feature-panel{grid-template-columns:1fr}.rails-feature-actions{align-items:flex-start}.rails-feature-actions .button{width:100%}}
+@media print{.rails-feature{display:none}}
