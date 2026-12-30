@@ -45,3 +45,6 @@
 @media (max-width: 860px) {
     .handover-demo { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
 }
+
+/* Keep the actual game still responsive without using the game as an embed. */
+.rails-landing-image{margin:0;min-width:0}.rails-landing-image figcaption{margin-top:.7rem}

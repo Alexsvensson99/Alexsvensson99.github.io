@@ -48,6 +48,12 @@ Sidorna har självrefererande canonical, ömsesidiga hreflang, HTML-länkar och 
 
 De fyra guiderna är på engelska och har inga påhittade svenska språkvarianter. Innehållet finns i `data/guides-*.json`; HTML byggs av `scripts/build-guides.mjs`. Publicerings- och uppdateringsdatum ska motsvara faktiska innehållsändringar. Nedladdningar under `guides/assets/` innehåller bara fria mallar och tydligt fiktiva exempel, aldrig den betalda applikationen eller kunddata.
 
+## Rails in Your Wake
+
+Den indexerbara engelska presentationen under `/rails-in-your-wake/` byggs av `scripts/build-rails.mjs`, med metadata från `scripts/rails-data.mjs`. Den länkar till den oförändrade speladressen och officiella Astra Games-bidraget. Bilden `img/rails-in-your-wake-gameplay.jpg` är en faktisk bildruta från gameplayinspelningen av 1.0.6, vid 12,5 sekunder, nedskalad från 1280 × 720 till 1200 × 675. Den innehåller inga nya genererade spelbilder.
+
+Själva tävlingsbygget och dess befintliga credits, prompt history och licens under `/games/rails-in-your-wake/` lämnas orörda. Dess demo-regression testar exakt SHA-256. Endast presentationssidan är indexerbar i sitemapen; spelet behåller sin befintliga URL och är inte en del av den delade analysintegrationen.
+
 ## Sitemap och separata projekt
 
 `scripts/build-sitemap.mjs` äger hela sitemapen. `data/external-pages.json` listar de åtta PkgLift-adresser som publiceras av det separata PkgLift-projektet på samma domän. Samtliga svarade med HTTP 200 och hade egen canonical utan noindex den 24 december 2026. Kontrollera dem igen när projektets sidstruktur ändras. Ändra PkgLifts innehåll i rätt projekt, inte i denna webbplats.
