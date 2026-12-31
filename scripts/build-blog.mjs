@@ -3,20 +3,42 @@ import {navigation, navigationStyle} from './navigation.mjs';
 
 const origin = 'https://www.svensson.design';
 const body = JSON.parse(fs.readFileSync(new URL('../data/blog-ai.json', import.meta.url),'utf8'));
-const cover = '/img/borja-med-problemet.jpg';
-const posts = {sv:'/blogg/borja-med-problemet-inte-med-ai/', en:'/blog/start-with-the-problem-not-with-ai/'};
+const aiCover = '/img/borja-med-problemet.jpg';
+const aiPaths = {sv:'/blogg/borja-med-problemet-inte-med-ai/', en:'/blog/start-with-the-problem-not-with-ai/'};
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const apps = JSON.parse(fs.readFileSync(new URL('../data/blog-apps.json',import.meta.url),'utf8'));
 for (const lang of ['sv', 'en']) {
   const sv = lang === 'sv';
   const hub = sv ? '/blogg/' : '/blog/';
   const name = sv ? 'Blogg' : 'Blog';
-  const headline = sv ? 'Börja med problemet, inte med AI' : 'Start with the problem, not with AI';
+  const aiHeadline = sv ? 'Börja med problemet, inte med AI' : 'Start with the problem, not with AI';
   const date = '<time datetime="2026-12-31">' + (sv ? '31 december 2026' : '31 December 2026') + '</time>';
-  const excerpt = sv ? 'När hjälper AI mig att skriva kod och sortera mejl, och när gör jag hellre jobbet själv?' : 'When does AI help me write code and sort email, and when would I rather do the work myself?';
+  const aiExcerpt = sv ? 'När hjälper AI mig att skriva kod och sortera mejl, och när gör jag hellre jobbet själv?' : 'When does AI help me write code and sort email, and when would I rather do the work myself?';
   const alt = sv ? 'En hammare framför en tavla med skärgårdsmotiv. På väggen sitter redan en krok.' : 'A hammer in front of a framed coastal landscape. There is already a hook on the wall.';
-  const image = `<img src="${cover}" width="1672" height="941" alt="${alt}" fetchpriority="high">`;
-  const paragraphs = body[lang].map(t=>'<p>'+escape(t).replace(/^\*(.+)\*$/, '<em>$1</em>')+'</p>').join('\n');
-  for (const article of [false,true]) {
+  const aiImage = `<img src="${aiCover}" width="1672" height="941" alt="${alt}" fetchpriority="high">`;
+  const aiText = body[lang].map(t=>'<p>'+escape(t).replace(/^\*(.+)\*$/, '<em>$1</em>')+'</p>').join('\n');
+  const entries = Object.entries(apps).map(([slug, versions]) => {
+    const {title, excerpt, blocks} = versions[lang];
+    const cover = blocks.find(b=>b.startsWith('<figure>')).match(/src="([^"]+)"/)[1];
+    return {headline:title, excerpt, cover, image:'', paragraphs:blocks.join('\n'),
+      posts:{sv:`/blogg/${slug}/`,en:`/blog/${slug}/`},
+      thumbnail:`<img class="app-preview" src="${cover}" alt="" width="598" height="1300">`};
+  });
+  const ai = {headline:aiHeadline,excerpt:aiExcerpt,cover:aiCover,image:aiImage,paragraphs:aiText,posts:aiPaths,thumbnail:aiImage};
+  entries.push(ai);
+  const panels = entries.map(({headline,excerpt,posts,thumbnail}) => `
+  <section class="journal-panel">
+    <div>
+      <p>${date}</p>
+      <h2>${headline}</h2>
+      <p>${excerpt}</p>
+      <a href="${posts[lang]}" aria-label="${sv?'Läs':'Read'}: ${headline}">${sv?'Läs inlägget':'Read the post'}</a>
+    </div>
+    ${thumbnail}
+  </section>`).join('');
+  for (const entry of [null,...entries]) {
+  const article = Boolean(entry);
+  const {posts,headline,excerpt,cover,image,paragraphs} = entry ?? ai;
   const route = article ? posts[lang] : hub;
   const paths = article ? posts : {sv:'/blogg/',en:'/blog/'};
   const title = (article ? headline : name) + ' | Alexander Svensson';
@@ -60,20 +82,12 @@ ${navigation(route,lang)}
     <h1>${headline}</h1>
 ${sv?'':'<p class="translation">Translated from Swedish with the help of AI.</p>'}
     <p class="byline">Alexander Svensson · ${date}</p>
-    ${image}
+${image ? "    " + image : ""}
     <div class="journal-copy">${paragraphs}</div>
     <a href="${hub}">${sv?'Tillbaka till bloggen':'Back to the blog'}</a>
   </article>` : `<h1>${sv?'Från idé till verklighet.':'From idea to reality.'}</h1>
   <p class="journal-lead">${lead}</p>
-  <section class="journal-panel">
-    <div>
-      <p>${date}</p>
-      <h2>${headline}</h2>
-      <p>${excerpt}</p>
-      <a href="${posts[lang]}">${sv?'Läs inlägget':'Read the post'}</a>
-    </div>
-    ${image}
-  </section>`}
+${panels}`}
 </main>
 <footer class="site-footer"><div class="shell footer-inner">Alexander Svensson · Svensson.design
   <button type="button" class="footer-button" data-consent-settings>${sv?'Cookieinställningar':'Cookie settings'}</button>

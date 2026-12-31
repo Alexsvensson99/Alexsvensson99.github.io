@@ -27,3 +27,10 @@
 .journal-copy p { margin:0 0 1.25em; }
 .journal-copy p:last-child { font-weight:700; }
 @media(max-width:44rem) { .journal-panel img { height:auto; } }
+.journal-panel + .journal-panel { margin-top:1.5rem; }
+.journal-panel img.app-preview { height:20rem; margin-block:1.5rem; align-self:center; }
+.journal-copy figure { margin:2rem 0; text-align:center; }
+.journal-copy figure img { display:block; max-width:15rem; margin:0 auto .8rem; }
+.journal-copy figcaption { font-size:1rem; color:var(--text-muted); }
+.journal-copy .cta { display:inline-block; padding:.75rem 1rem; margin:0 0 1.25rem; border-radius:.75rem; background:#0b5753; color:white; font-weight:700; }
+.journal-copy a:not(.cta) { text-decoration:underline; text-underline-offset:.18em; }

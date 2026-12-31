@@ -20,3 +20,18 @@ for (const [lang,hub,route,other] of [['sv','/blogg/',sv,en],['en','/blog/',en,s
     assert.ok(page.includes(lang==='sv'?'köpa hammaren.':'buy the hammer.'));
   });
 }
+for(const [slug,id] of [['perfeggtion','6757096463'],['bokstavsbrus','6757083326']]){
+  for(const [lang,hub,other] of [['sv','/blogg/','/blog/'],['en','/blog/','/blogg/']]){
+    test(slug+' article '+lang,()=>{
+      const route=hub+slug+'/';
+      const page=read(route+'index.html');
+      assert.ok(read(hub+'index.html').includes('href="'+route+'"'));
+      assert.ok(page.includes('hreflang="'+(lang==='sv'?'en':'sv')+'" href="'+other+slug+'/"'));
+      assert.equal(page.includes('Translated from Swedish with the help of AI.'),lang==='en');
+      assert.equal(page.match(/<figure>/g)?.length,2);
+      assert.ok(page.includes('mailto:alex@svensson.design?subject='));
+      assert.ok(page.includes('/app/'+slug+'/id'+id+'"'));
+      assert.doesNotMatch(page,/FILE:|#top|utkast/i);
+    });
+  }
+}
