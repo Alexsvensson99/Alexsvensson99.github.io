@@ -124,8 +124,33 @@
         }
     }
 
+    // Only copy fixed campaign labels, never raw values, content, IDs or query strings.
+    function campaignFields() {
+        if (consent !== "accepted" || !isNetworkAllowed()) return {};
+        var url = new URL(window.location.href);
+        var query = url.searchParams;
+        var path = url.pathname;
+        var relay = path === "/guides/website-handover-checklist/" ||
+            /^\/(tools|verktyg)\/relayfolio\/$/.test(path);
+        var sample = /^\/(tools|verktyg)\/stillwater-atlas\/(sample\/)?$/.test(path);
+        var campaigns = relay ? ["relayfolio_14d"] :
+            sample ? ["stillwater_preview_14d", "4k_launch_2026_12"] : [];
+        var channels = [["x", "social"], ["youtube", "video"], ["svensson-design", "website"]];
+        function matches(key, label) {
+            var values = query.getAll("utm_" + key);
+            return values.length === 1 && values[0] === label;
+        }
+        var name = campaigns.find(function (label) { return matches("campaign", label); });
+        var channel = channels.find(function (pair) {
+            return matches("source", pair[0]) && matches("medium", pair[1]);
+        });
+        if (!name || !channel) return {};
+        return { campaign_name: name, campaign_source: channel[0], campaign_medium: channel[1] };
+    }
+
     function pageParameters() {
-        var parameters = { page_location: cleanUrl(window.location.href) };
+        var parameters = campaignFields();
+        parameters.page_location = cleanUrl(window.location.href);
         var referrer = cleanUrl(document.referrer);
         if (referrer) {
             parameters.page_referrer = referrer;
@@ -182,14 +207,14 @@
             });
             window.gtag("js", new Date());
             safePage = pageParameters();
-            window.gtag("config", measurementId, {
+            window.gtag("config", measurementId, Object.assign(campaignFields(), {
                 allow_google_signals: false,
                 allow_ad_personalization_signals: false,
                 anonymize_ip: true,
                 page_location: safePage.page_location,
                 page_referrer: safePage.page_referrer || "",
                 send_page_view: false
-            });
+            }));
             script = document.createElement("script");
             script.async = true;
             script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(measurementId);

@@ -362,3 +362,44 @@ test("Rails competition and standalone game click events obey existing consent a
  {name:"product_click",parameters:{product:"rails-in-your-wake",placement:"other"}}
  ]);
 });
+
+test("campaign attribution requires consent and a known landing page; no raw parameters", () => {
+  for (const [path, name, source, medium] of [
+    ["guides/website-handover-checklist", "relayfolio_14d", "x", "social"],
+    ["tools/stillwater-atlas/sample", "stillwater_preview_14d", "x", "social"],
+    ["tools/stillwater-atlas/sample", "stillwater_preview_14d", "youtube", "video"],
+    ["verktyg/stillwater-atlas/sample", "4k_launch_2026_12", "x", "social"]
+  ]) {
+    const base = "https://www.svensson.design/"+path+"/";
+    const h = harness({href:base+"?utm_campaign="+name+"&utm_source="+source+"&utm_medium="+medium+"&utm_content=private@example.org&secret=hide#hide"});
+    delete h.window.__svenssonAnalyticsTestSink;
+    h.reject.dispatch("click");
+    assert.equal(h.window.dataLayer, undefined);
+    assert.equal(h.scripts.length,0);
+    h.accept.dispatch("click");
+    h.accept.dispatch("click");
+    const queue=h.window.dataLayer;
+    assert.equal(queue.filter(x=>x[0]==="config").length,1);
+    assert.equal(queue.filter(x=>x[1]==="page_view").length,1);
+    for(const args of queue.filter(x=>x[0]==="config" || x[1]==="page_view")){
+      assert.equal(args[2].campaign_name,name);
+      assert.equal(args[2].campaign_source,source);
+      assert.equal(args[2].campaign_medium,medium);
+      assert.equal(args[2].page_location,base);
+    }
+    assert.doesNotMatch(JSON.stringify(queue),/utm_|private|hide|secret|@/i);
+    h.reject.dispatch("click");
+    assert.equal(h.window.SvenssonAnalytics.getConsent(),"rejected");
+  }
+});
+
+test("reject ambiguous, private and off-route campaign fields",()=>{
+  const base="https://www.svensson.design/guides/website-handover-checklist/?utm_source=x&utm_medium=social&utm_campaign=relayfolio_14d";
+  for(const href of [base+"&utm_source=x",base+"&utm_campaign=bad",base+"&utm_medium=email",
+    base.replace("relayfolio_14d","stillwater_preview_14d"),base.replace("social","private"),
+    base.replace("=x","=private%40example.org"),base.replace("relayfolio_14d","constructor"),
+    base.replace("website-handover-checklist","unrelated")]){
+    const h=harness({href,stored:"accepted"});
+    assert.doesNotMatch(JSON.stringify(h.events),/campaign_|utm_|private|@/);
+  }
+});
