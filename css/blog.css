@@ -17,3 +17,13 @@
   .journal-panel img { height:clamp(10rem,48vw,16rem); }
   .journal-top .eyebrow { font-size:.72rem; }
 }
+.journal-panel img { object-fit:contain; }
+.journal-post { max-width:52rem; margin:2rem auto; }
+.journal-post h1 { font-size:clamp(2.2rem,4.7vw,3.8rem); text-wrap:balance; }
+.journal-post img { width:100%; height:auto; border-radius:var(--radius-md); margin:2rem auto; }
+.journal-post .translation { color:var(--teal); font-style:italic; }
+.journal-post .byline { color:var(--text-muted); }
+.journal-copy { max-width:64ch; margin:2rem auto; font-size:clamp(1.1rem,2vw,1.25rem); line-height:1.75; }
+.journal-copy p { margin:0 0 1.25em; }
+.journal-copy p:last-child { font-weight:700; }
+@media(max-width:44rem) { .journal-panel img { height:auto; } }
