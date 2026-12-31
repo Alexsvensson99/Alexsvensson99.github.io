@@ -8,7 +8,8 @@
     "tools": "Verktyg",
     "guides": "Guider",
     "source": "Open source",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "blog": "Blogg"
   },
   "en": {
     "role": "IT lead & developer",
@@ -19,7 +20,8 @@
     "tools": "Tools",
     "guides": "Guides",
     "source": "Open source",
-    "contact": "Contact"
+    "contact": "Contact",
+    "blog": "Blog"
   },
   "ar": {
     "role": "قائد تقني ومطوّر",
@@ -30,7 +32,8 @@
     "tools": "الأدوات",
     "guides": "الأدلة",
     "source": "المصدر المفتوح",
-    "contact": "تواصل"
+    "contact": "تواصل",
+    "blog": "المدونة"
   },
   "cs": {
     "role": "Vedoucí IT a vývojář",
@@ -41,7 +44,8 @@
     "tools": "Nástroje",
     "guides": "Návody",
     "source": "Open source",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "blog": "Blog"
   },
   "da": {
     "role": "IT-leder og udvikler",
@@ -52,7 +56,8 @@
     "tools": "Værktøjer",
     "guides": "Guider",
     "source": "Open source",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "blog": "Blog"
   },
   "de": {
     "role": "IT-Leiter & Entwickler",
@@ -63,7 +68,8 @@
     "tools": "Werkzeuge",
     "guides": "Anleitungen",
     "source": "Open Source",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "blog": "Blog"
   },
   "de-de": {
     "role": "IT-Leiter & Entwickler",
@@ -74,7 +80,8 @@
     "tools": "Werkzeuge",
     "guides": "Anleitungen",
     "source": "Open Source",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "blog": "Blog"
   },
   "en-us": {
     "role": "IT lead & developer",
@@ -85,7 +92,8 @@
     "tools": "Tools",
     "guides": "Guides",
     "source": "Open source",
-    "contact": "Contact"
+    "contact": "Contact",
+    "blog": "Blog"
   },
   "es": {
     "role": "Líder de TI y desarrollador",
@@ -96,7 +104,8 @@
     "tools": "Herramientas",
     "guides": "Guías",
     "source": "Código abierto",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "blog": "Blog"
   },
   "es-es": {
     "role": "Líder de TI y desarrollador",
@@ -107,7 +116,8 @@
     "tools": "Herramientas",
     "guides": "Guías",
     "source": "Código abierto",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "blog": "Blog"
   },
   "fi": {
     "role": "IT-vetäjä ja kehittäjä",
@@ -118,7 +128,8 @@
     "tools": "Työkalut",
     "guides": "Oppaat",
     "source": "Avoin lähdekoodi",
-    "contact": "Yhteystiedot"
+    "contact": "Yhteystiedot",
+    "blog": "Blogi"
   },
   "fr": {
     "role": "Responsable IT et développeur",
@@ -129,7 +140,8 @@
     "tools": "Outils",
     "guides": "Guides",
     "source": "Open source",
-    "contact": "Contact"
+    "contact": "Contact",
+    "blog": "Blog"
   },
   "fr-fr": {
     "role": "Responsable IT et développeur",
@@ -140,7 +152,8 @@
     "tools": "Outils",
     "guides": "Guides",
     "source": "Open source",
-    "contact": "Contact"
+    "contact": "Contact",
+    "blog": "Blog"
   },
   "id": {
     "role": "Pimpinan TI dan pengembang",
@@ -151,7 +164,8 @@
     "tools": "Alat",
     "guides": "Panduan",
     "source": "Sumber terbuka",
-    "contact": "Kontak"
+    "contact": "Kontak",
+    "blog": "Blog"
   },
   "it": {
     "role": "Responsabile IT e sviluppatore",
@@ -162,7 +176,8 @@
     "tools": "Strumenti",
     "guides": "Guide",
     "source": "Open source",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "blog": "Blog"
   },
   "ja": {
     "role": "ITリーダー・開発者",
@@ -173,7 +188,8 @@
     "tools": "ツール",
     "guides": "ガイド",
     "source": "オープンソース",
-    "contact": "お問い合わせ"
+    "contact": "お問い合わせ",
+    "blog": "ブログ"
   },
   "ko": {
     "role": "IT 리더 겸 개발자",
@@ -184,7 +200,8 @@
     "tools": "도구",
     "guides": "가이드",
     "source": "오픈 소스",
-    "contact": "연락처"
+    "contact": "연락처",
+    "blog": "블로그"
   },
   "nb": {
     "role": "IT-leder og utvikler",
@@ -195,7 +212,8 @@
     "tools": "Verktøy",
     "guides": "Guider",
     "source": "Åpen kildekode",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "blog": "Blogg"
   },
   "nl": {
     "role": "IT-leider en ontwikkelaar",
@@ -206,7 +224,8 @@
     "tools": "Tools",
     "guides": "Handleidingen",
     "source": "Open source",
-    "contact": "Contact"
+    "contact": "Contact",
+    "blog": "Blog"
   },
   "pl": {
     "role": "Lider IT i programista",
@@ -217,7 +236,8 @@
     "tools": "Narzędzia",
     "guides": "Poradniki",
     "source": "Open source",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "blog": "Blog"
   },
   "pt-br": {
     "role": "Líder de TI e desenvolvedor",
@@ -228,7 +248,8 @@
     "tools": "Ferramentas",
     "guides": "Guias",
     "source": "Código aberto",
-    "contact": "Contato"
+    "contact": "Contato",
+    "blog": "Blog"
   },
   "pt-pt": {
     "role": "Líder de TI e programador",
@@ -239,7 +260,8 @@
     "tools": "Ferramentas",
     "guides": "Guias",
     "source": "Código aberto",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "blog": "Blog"
   },
   "th": {
     "role": "ผู้นำด้านไอทีและนักพัฒนา",
@@ -250,7 +272,8 @@
     "tools": "เครื่องมือ",
     "guides": "คู่มือ",
     "source": "โอเพนซอร์ส",
-    "contact": "ติดต่อ"
+    "contact": "ติดต่อ",
+    "blog": "บล็อก"
   },
   "tr": {
     "role": "BT lideri ve geliştirici",
@@ -261,7 +284,8 @@
     "tools": "Araçlar",
     "guides": "Rehberler",
     "source": "Açık kaynak",
-    "contact": "İletişim"
+    "contact": "İletişim",
+    "blog": "Blog"
   },
   "vi": {
     "role": "Trưởng nhóm CNTT và lập trình viên",
@@ -272,7 +296,8 @@
     "tools": "Công cụ",
     "guides": "Hướng dẫn",
     "source": "Mã nguồn mở",
-    "contact": "Liên hệ"
+    "contact": "Liên hệ",
+    "blog": "Blog"
   },
   "zh-hans": {
     "role": "IT 负责人兼开发者",
@@ -283,7 +308,8 @@
     "tools": "工具",
     "guides": "指南",
     "source": "开源项目",
-    "contact": "联系我"
+    "contact": "联系我",
+    "blog": "博客"
   },
   "zh-hant": {
     "role": "IT 主管兼開發者",
@@ -294,6 +320,7 @@
     "tools": "工具",
     "guides": "指南",
     "source": "開源專案",
-    "contact": "聯絡我"
+    "contact": "聯絡我",
+    "blog": "部落格"
   }
 }

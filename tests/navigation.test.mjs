@@ -63,7 +63,7 @@ test('all site-managed pages include the same header and one native menu control
     assert.ok('data-site-header' in header.attrs, route);
     assert.deepEqual(structure(header.outer), reference, route);
     assert.doesNotMatch(header.outer, /<(?:script|style|link|iframe)\b|\s(?:on\w+|style|src)\s*=/i, route);
-    assert.equal(elements(header.body, 'a').length, 7, route);
+    assert.equal(elements(header.body, 'a').length, 8, route);
     const brand = one(elements(header.body, 'a').filter(a => a.attrs.class === 'brand'), route);
     assert.equal(brand.attrs.href, '/', route);
     const button = one(elements(header.body, 'button'), route);
@@ -74,7 +74,7 @@ test('all site-managed pages include the same header and one native menu control
   }
 });
 
-test('six localized links point to the right hubs and identify the current section', () => {
+test('seven localized links point to the right hubs and identify the current section', () => {
   for (const [route, html] of sitePages) {
     const lang = attrs(html.match(/<html\b([^>]*)>/i)[1]).lang.toLowerCase();
     const copy = labels[lang];
@@ -93,7 +93,7 @@ test('six localized links point to the right hubs and identify the current secti
     const guides = lang === 'sv' ? '/guider/' : '/guides/';
     const expected = [
       ['/#experience', copy.cv], ['/apps/', copy.apps], [tools, copy.tools],
-      [guides, copy.guides], ['/#projects', copy.source], ['/#contact', copy.contact]
+      [guides, copy.guides], [lang === 'sv' ? '/blogg/' : '/blog/', copy.blog], ['/#projects', copy.source], ['/#contact', copy.contact]
     ];
     const links = elements(nav.body, 'a');
     assert.deepEqual(links.map(a => [a.attrs.href, text(a.body)]), expected, route);

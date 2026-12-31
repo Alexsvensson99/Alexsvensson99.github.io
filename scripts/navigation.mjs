@@ -4,7 +4,7 @@ const labels = JSON.parse(fs.readFileSync(new URL('../data/navigation.json', imp
 const escape = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export const navigationStyle = '<link rel="stylesheet" href="/css/navigation.css">';
 
-// Only the tools and guide libraries have separate Swedish and English hubs.
+// The tools, guide and blog libraries have separate Swedish and English hubs.
 // Use their English landing pages when the document has no matching hub.
 export function navigation(route, language) {
   const lang = language.toLowerCase();
@@ -15,11 +15,12 @@ export function navigation(route, language) {
     ['apps', '/apps/'],
     ['tools', lang === 'sv' ? '/verktyg/' : '/tools/'],
     ['guides', lang === 'sv' ? '/guider/' : '/guides/'],
+    ['blog', lang === 'sv' ? '/blogg/' : '/blog/'],
     ['source', '/#projects'],
     ['contact', '/#contact']
   ];
   const section = {
-    apps:'apps', tintward:'apps', verktyg:'tools', tools:'tools',
+    blogg:'blog', blog:'blog', apps:'apps', tintward:'apps', verktyg:'tools', tools:'tools',
     prova:'tools', guider:'guides', guides:'guides'
   }[route.split('/')[1]];
   const anchors = links.map(([key, href]) => {
