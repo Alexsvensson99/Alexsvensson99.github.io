@@ -4020,5 +4020,83 @@
       ],
       "alt": "Original Inside the Machine cover art, featuring previews from the film collection."
     }
+  },
+  {
+    "id": "WBLxVQ5vcWrvLAxEaef4Jg==",
+    "slug": "skerry-and-timber",
+    "name": "Skerry & Timber – Nordic Harbor Kit",
+    "category": "models",
+    "kind": "models",
+    "status": "Published",
+    "verifiedAt": "2026-12-31T17:20:00.000Z",
+    "price": 19,
+    "currency": "USD",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/xeghs",
+    "compatibility": "blend-glb-fbx",
+    "format": "ZIP",
+    "license": "end-products",
+    "thumbnail": "/tools/assets/thumbnails/skerry-and-timber-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/skerry-and-timber-720.webp",
+    "cover": "/tools/assets/skerry-and-timber-cover.jpg",
+    "coverWidth": 1920,
+    "coverHeight": 1080,
+    "sv": {
+      "title": "Skerry & Timber – Nordic Harbor Kit | 32 hamnmodeller i 3D",
+      "description": "Bygg en stiliserad västkusthamn med 32 statiska modeller för Blender, GLB och FBX. Redigerbar hamnscen och material ingår.",
+      "short": "Bygg en västkusthamn med 32 modeller, från bryggor och sjöbodar till båtar och klippor.",
+      "headline": "Bygg din egen bit av västkusten.",
+      "intro": "Lägg en träbrygga längs graniten, sväng runt hörnet med en L-modul och förtöj en båt. Börja i den redigerbara hamnscenen eller välj enstaka modeller till din egen miljö.",
+      "audience": "För dig som bygger spelmiljöer, dioramor eller bakgrunder till film och illustrationer.",
+      "benefits": [
+        "Kombinera sex byggnader och byggdelar med åtta brygg- och kajmoduler.",
+        "Placera ut sex naturmodeller, fyra maritima modeller och åtta mindre hamndetaljer.",
+        "Anpassa ytorna med 17 PBR-material med texturer i 512 × 512 pixlar."
+      ],
+      "steps": [
+        "Packa upp hela ZIP-filen och behåll mappstrukturen.",
+        "Öppna Skerry_Timber_Harbor_Demo.blend i Blender för att studera scenen.",
+        "Välj delar ur Blender-katalogen eller importera enskilda GLB- eller FBX-filer."
+      ],
+      "included": [
+        "32 modeller i både GLB och FBX, en Blender-katalog och en separat demoscen.",
+        "Sju förenklade varianter och 13 separata kollisionsmodeller.",
+        "Engelsk guide, bildkatalog, fillista och licens."
+      ],
+      "limits": [
+        "Statiska modeller utan riggar, animationer eller gångbara interiörer. Inget färdigt Unity- eller Unreal-projekt.",
+        "Du kopplar själv in kollisionsmodeller och detaljnivåer.",
+        "Modeller och texturer har skapats procedurmässigt med AI-stöd."
+      ],
+      "alt": "En stiliserad hamn med sjöbodar, träbryggor, granit och båtar i Blender."
+    },
+    "en": {
+      "title": "Skerry & Timber – Nordic Harbor Kit | 32 coastal 3D models",
+      "description": "Build a stylised Swedish coastal scene with 32 static models for Blender, GLB and FBX. Includes an editable harbour scene and materials.",
+      "short": "Build a Swedish harbour with 32 models, from piers and boathouses to boats and granite rocks.",
+      "headline": "Build your own stretch of the Swedish west coast.",
+      "intro": "Run a wooden pier along the granite, turn the corner with an L-shaped section and tie up a boat. Start with the editable harbour scene or pick individual models for your own environment.",
+      "audience": "For artists building game environments, dioramas, film backdrops and illustrations.",
+      "benefits": [
+        "Combine six structures and building modules with eight pier and quay sections.",
+        "Add six nature assets, four maritime models and eight small harbour props.",
+        "Adjust surfaces with 17 PBR material families and 512 × 512 texture maps."
+      ],
+      "steps": [
+        "Extract the entire ZIP and keep the folders together.",
+        "Open Skerry_Timber_Harbor_Demo.blend in Blender to explore the scene.",
+        "Choose assets from the Blender catalogue or import individual GLB or FBX files."
+      ],
+      "included": [
+        "32 models in both GLB and FBX, a Blender catalogue and a separate demo scene.",
+        "Seven reduced-detail variants and 13 separate collision proxies.",
+        "English guide, image catalogue, asset manifest and licence."
+      ],
+      "limits": [
+        "Static models without rigs, animations or walkable interiors. No native Unity or Unreal project.",
+        "Assign collision proxies and levels of detail yourself.",
+        "Models and textures were created procedurally with AI assistance."
+      ],
+      "alt": "A stylised Blender harbour with boathouses, wooden piers, granite and boats."
+    }
   }
 ]

@@ -11,10 +11,12 @@ export const categories = {
   mac: {sv:'Mac-verktyg', en:'Mac tools'},
   video: {sv:'4K-filmer', en:'4K videos'},
   water: {sv:'Vatten · 4K-filmer', en:'Water · 4K videos'},
-  computer: {sv:'Datorinteriörer · 4K-filmer', en:'Computer interiors · 4K videos'}
+  computer: {sv:'Datorinteriörer · 4K-filmer', en:'Computer interiors · 4K videos'},
+  models: {sv:'3D-modeller', en:'3D models'}
 };
 
 export const checkoutAliases = Object.freeze({
+  "skerry-and-timber": "xeghs",
   "stillwater-atlas": "fnzhfc",
   "tidal-horizon": "osqnsy",
   "rain-and-glass": "hlhecx",
@@ -52,8 +54,13 @@ export function validateTools(products, root) {
     check(p.gumroadUrl === 'https://itsjustmeal3x.gumroad.com/l/' + checkoutPath(slug), 'checkout');
     check((category === 'mac') === (p.compatibility === 'mac-chrome-safari'), 'Mac category');
     const video = p.kind === 'video';
-    check((p.kind === undefined || video) && video === videoCategories.includes(category), 'product type');
-    if (video) {
+    const models = p.kind === 'models';
+    check(models === (category === 'models'), '3D category');
+    check((p.kind === undefined || video || models) && video === videoCategories.includes(category), 'product type');
+    if (models) {
+      check(p.compatibility === 'blend-glb-fbx' && p.format === 'ZIP' && p.license === 'end-products'
+        && p.entryPoint === undefined && p.interfaceLanguage === undefined, '3D package');
+    } else if (video) {
       check(p.compatibility === 'mp4-4k' && p.format === 'MP4' && p.license === 'private-household'
         && p.entryPoint === undefined && p.interfaceLanguage === undefined, 'video package');
     } else {
@@ -66,7 +73,7 @@ export function validateTools(products, root) {
     const assets = {
       thumbnail: `/tools/assets/thumbnails/${slug}-360.webp`,
       thumbnailLarge: `/tools/assets/thumbnails/${slug}-720.webp`,
-      cover: `/tools/assets/${slug}-cover.${video ? 'jpg' : 'png'}`,
+      cover: `/tools/assets/${slug}-cover.${video || models ? 'jpg' : 'png'}`,
       ...(video ? {screenCover: `/tools/assets/${slug}-cover.webp`} : {})
     };
     for (const [field, url] of Object.entries(assets)) {

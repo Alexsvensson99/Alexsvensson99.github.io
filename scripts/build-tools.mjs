@@ -98,6 +98,19 @@ const text = {
   }
 };
 
+const modelText = {
+  sv: {
+    all:'Alla produkter', benefits:'Byggdelar och material', steps:'Så kommer du igång',
+    requirements:'Blender 4.3.2 eller kompatibel version för scenerna. Enskilda modeller kan importeras i program med stöd för GLB eller FBX.',
+    package:'ZIP, cirka 420 MB. En köpare får använda och anpassa modellerna i egna privata och kommersiella slutprodukter utan ensamrätt. Dela eller sälj inte källfiler, modeller eller texturer separat, inte heller i ändrad form.'
+  },
+  en: {
+    all:'All products', benefits:'Building blocks and materials', steps:'Getting started',
+    requirements:'Use Blender 4.3.2 or a compatible version for the scenes. Individual models require a GLB or FBX importer.',
+    package:'ZIP, about 420 MB. One purchaser may use and adapt the assets in their own personal and commercial end products under a non-exclusive licence. Do not share or resell source files, models or textures separately, even if modified.'
+  }
+};
+
 const videoText = {
   sv: {
     all: 'Alla produkter', benefits: 'Filmerna i kollektionen', steps: 'Så spelar du upp filmerna',
@@ -115,7 +128,7 @@ const videoText = {
 
 function buyLink(p, lang, position='page') {
  const url=new URL(p.gumroadUrl);
- url.search=new URLSearchParams({utm_source:'svensson-design',utm_medium:'website',utm_campaign:Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',utm_content:`${p.slug}_${lang}_${position}`});
+ url.search=new URLSearchParams({utm_source:'svensson-design',utm_medium:'website',utm_campaign:p.kind==='video' && Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',utm_content:`${p.slug}_${lang}_${position}`});
  return esc(url.href);
 }
 function head(lang, title, description, url, product, schema) {
@@ -235,6 +248,7 @@ function cover(p, lang) {
 }
 
 function compatibility(p, lang) {
+  if (p.kind === 'models') return modelText[lang].requirements;
   if (p.kind === 'video') return videoText[lang].playback;
   const t = text[lang];
   return p.compatibility === 'mac-chrome-safari' ? t.mac : t.chrome;
@@ -242,13 +256,14 @@ function compatibility(p, lang) {
 
 function productPage(p, lang) {
   const video = p.kind === 'video';
-  const t = video ? {...text[lang], ...videoText[lang], ...(p.category === 'video' ? {benefits:lang==='sv'?'De fem filmerna':'The five films'} : {})} : text[lang];
+  const models = p.kind === 'models';
+  const t = models ? {...text[lang], ...modelText[lang]} : video ? {...text[lang], ...videoText[lang], ...(p.category === 'video' ? {benefits:lang==='sv'?'De fem filmerna':'The five films'} : {})} : text[lang];
   const c = p[lang], url = route(lang,p.slug);
   const product = {
-    '@type':video ? 'Product' : 'SoftwareApplication',
-    '@id':origin+url+(video ? '#product' : '#software'),
+    '@type':video || models ? 'Product' : 'SoftwareApplication',
+    '@id':origin+url+(video || models ? '#product' : '#software'),
     name:p.name, description:c.intro, url:origin+url, image:origin+p.cover,
-    ...(!video && {
+    ...(!video && !models && {
       ...(p.compatibility === 'mac-chrome-safari' ? {operatingSystem:'macOS'} : {softwareRequirements:t.chrome}),
       ...(p.interfaceLanguage ? {inLanguage:p.interfaceLanguage} : {}),
       applicationCategory:'UtilitiesApplication'

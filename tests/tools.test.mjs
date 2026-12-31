@@ -12,6 +12,7 @@ const products=JSON.parse(fs.readFileSync(path.join(root,'data/tools.json'),'utf
 const store='https://itsjustmeal3x.gumroad.com/l/';
 // Public Gumroad cards cross-checked against the published USD catalog, 2026-12-27.
 const expected={
+  'skerry-and-timber': {id:'WBLxVQ5vcWrvLAxEaef4Jg==',name:'Skerry & Timber – Nordic Harbor Kit',price:19},
   'stillwater-atlas': {id:'fXzf4JQNwvhAdH4GjWC8eQ==', name:'Stillwater Atlas', price:12},
   'tidal-horizon': {id:'0KmUNxM2_2XgDpDqTjxwaA==', name:'Tidal Horizon', price:12},
   'rain-and-glass': {id:'aUWu3FRa2ZvWO4-8D6RFzQ==', name:'Rain & Glass', price:12},
@@ -65,7 +66,7 @@ const macTools=new Set(['shotlattice','tendercairn','brieflattice','relayfolio',
 const water=new Set(["stillwater-atlas", "tidal-horizon", "rain-and-glass", "river-and-ice", "liquid-geometry"]);
 const computer=new Set(["silicon-city", "thermal-flow", "circuit-depths", "storage-and-signal", "inside-the-machine"]);
 const legacyVideo=new Set(['the-slow-meridian-five-earth-loops','european-capitals-4k']);
-const checkoutAliases={"stillwater-atlas": "fnzhfc", "tidal-horizon": "osqnsy", "rain-and-glass": "hlhecx", "river-and-ice": "ixwfvkq", "liquid-geometry": "grgupx", "silicon-city": "cvbaa", "thermal-flow": "inyllp", "circuit-depths": "rwsifx", "storage-and-signal": "wprktl", "inside-the-machine": "nsvydz"};
+const checkoutAliases={"skerry-and-timber":"xeghs", "stillwater-atlas": "fnzhfc", "tidal-horizon": "osqnsy", "rain-and-glass": "hlhecx", "river-and-ice": "ixwfvkq", "liquid-geometry": "grgupx", "silicon-city": "cvbaa", "thermal-flow": "inyllp", "circuit-depths": "rwsifx", "storage-and-signal": "wprktl", "inside-the-machine": "nsvydz"};
 const destination=slug=>store+(Object.hasOwn(checkoutAliases,slug)?checkoutAliases[slug]:slug);
 const videos=new Set([...legacyVideo,...water,...computer]);
 const internalTools=new Set([
@@ -122,7 +123,7 @@ function coverSize(src){
 
 test('only the verified Gumroad listings appear in the manifest, with matching prices and images',()=>{
  validateTools(products,root);
- assert.equal(Object.keys(expected).length,48);
+ assert.equal(Object.keys(expected).length,49);
  assert.equal(products.filter(p=>p.compatibility==='mac-chrome-safari').length,6);
  assert.equal(products.filter(p=>p.compatibility==='desktop-chrome').length,30);
  assert.equal(products.filter(p=>p.kind==='video').length,12);
@@ -145,6 +146,8 @@ test('only the verified Gumroad listings appear in the manifest, with matching p
    assert.equal(p.format,'MP4',slug);
    assert.equal(p.license,'private-household',slug);
    assert.notEqual(p.entryPoint,'START.html',slug);
+  }else if(slug==='skerry-and-timber'){
+   assert.deepEqual([p.kind,p.category,p.format,p.license,p.compatibility],['models','models','ZIP','end-products','blend-glb-fbx']);
   }else{
    assert.equal(p.compatibility,macTools.has(slug)?'mac-chrome-safari':'desktop-chrome',slug);
    assert.equal(p.format,'ZIP',slug);
@@ -190,7 +193,7 @@ test('catalog validation rejects duplicate, unpublished, incomplete or misdirect
 
 function checkCount(html,sv){
  const visible=text(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]);
- assert.match(visible,sv?/\b48 digitala produkter\b/i:/\b48 digital products\b/i);
+ assert.match(visible,sv?/\b49 digitala produkter\b/i:/\b49 digital products\b/i);
  assert.doesNotMatch(visible,/\b(?:26|36|38) (?:offlineverktyg|verktyg|tools|offline tools)\b/i);
 }
 
@@ -327,11 +330,11 @@ test('localized offer, cover, test environment and checkout buttons match each v
   const lang=prefix==='/verktyg/'?'sv':'en';
   const {name,price}=expected[p.slug];
   const json=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  const video=videos.has(p.slug);
+  const video=videos.has(p.slug), models=p.slug==="skerry-and-timber";
   const entries=json['@graph'].filter(x=>['Product','SoftwareApplication'].includes(x['@type']));
   assert.equal(entries.length,1,url);
   const [app]=entries;
-  assert.equal(app['@type'],video?'Product':'SoftwareApplication',url);
+  assert.equal(app['@type'],video||models?'Product':'SoftwareApplication',url);
   assert.equal(app.name,name,url);
   assert.equal(app.url,origin+url,url);
   assert.equal(app.offers['@type'],'Offer',url);
@@ -339,7 +342,7 @@ test('localized offer, cover, test environment and checkout buttons match each v
   assert.equal(app.offers.priceCurrency,'USD',url);
   assert.equal(app.offers.url,destination(p.slug),url);
   assert.equal(app.operatingSystem,macTools.has(p.slug)?'macOS':undefined,url);
-  if(video){
+  if(video||models){
    assert.equal(app.softwareRequirements,undefined,url);
    assert.equal(app.applicationCategory,undefined,url);
   }else if(!macTools.has(p.slug))assert.match(app.softwareRequirements,/Google Chrome.*JavaScript/,url);
@@ -359,13 +362,17 @@ test('localized offer, cover, test environment and checkout buttons match each v
   const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
   const visible=text(main);
   assert.ok(visible.includes('$'+price+' USD'),url);
-  if(!video){
+  if(!video&&!models){
    assert.match(visible,/\bChrome\b/,url);
    assert.match(visible,/\bMac(?:OS)?\b/i,url);
   }
   if(video){
    checkFilm(main,lang,url);
    assert.equal(attr(cover,'srcset'),p.screenCover+' 1200w',url);
+  }else if(models){
+   assert.match(visible,/Blender 4.3.2/);
+   assert.match(visible,/kommersiella slutprodukter|commercial end products/);
+   assert.doesNotMatch(visible,/START.html|Chrome|JavaScript|4K/);
   }else if(macTools.has(p.slug)){
    assert.match(visible,/\bSafari\b/,url);
   }else{
@@ -388,7 +395,7 @@ test('localized offer, cover, test environment and checkout buttons match each v
    assert.equal(target.hash,'',url);
    assert.equal(target.searchParams.size,4,url);
    assert.deepEqual(Object.fromEntries(target.searchParams),{
-    utm_source:'svensson-design',utm_medium:'website',utm_campaign:Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',
+    utm_source:'svensson-design',utm_medium:'website',utm_campaign:video && Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',
     utm_content:[p.slug,lang,position].join('_')
    },url);
    assert.ok(decode(text(label)).includes(name),url);
