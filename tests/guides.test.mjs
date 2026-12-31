@@ -90,28 +90,28 @@ test('the handover guide puts the free checklist and sample ahead of the long ar
   assert.ok(html.indexOf(quick)<html.indexOf('<div class="guide-layout">'));
   assert.ok(quick.includes('href="/guides/assets/website-handover-checklist.md" download'));
   assert.ok(quick.includes('href="/guides/website-handover-example/"'));
-  assert.ok(quick.includes('href="/tools/relayfolio/"'));
+  assert.ok(quick.includes('href="/tools/handoffquay/"'));
   assert.match(quick,/One-time purchase: \$19 USD/);
   for(const name of ['website-handover-checklist','website-handover-example']){
     const md=fs.readFileSync(path.join(root,'guides/assets',name+'.md'),'utf8');
-    assert.match(md,/\[Relayfolio\]\(https:\/\/www\.svensson\.design\/tools\/relayfolio\/\)/);
-    assert.doesNotMatch(md,/Relayfolio:\s*\/tools/);
+    assert.match(md,/\[HandoffQuay\]\(https:\/\/www\.svensson\.design\/tools\/handoffquay\/\)/);
+    assert.doesNotMatch(md,/HandoffQuay:\s*\/tools/);
   }
   assert.doesNotMatch(read('/guides/website-handover-example/'),/id="quick-resources"/);
 });
 
-test('the checklist demo stays local, optional and reachable from both Relayfolio pages', () => {
+test('the checklist demo stays local, optional and reachable from both HandoffQuay pages', () => {
   const route = '/guides/website-handover-checklist/';
   const html = read(route);
-  const cta = '<a href="/tools/relayfolio/" data-analytics-placement="guide_demo">';
+  const cta = '<a href="/tools/handoffquay/" data-analytics-placement="guide_demo">';
   assert.equal(html.split(cta).length, 2);
   assert.match(html.slice(0, html.indexOf(cta)), /download>Download free checklist/);
-  assert.ok(html.indexOf(cta) < html.indexOf('id="relayfolio-demo"'));
-  assert.ok(html.indexOf('id="relayfolio-demo"') < html.indexOf('class="guide-layout"'));
+  assert.ok(html.indexOf(cta) < html.indexOf('id="handoffquay-demo"'));
+  assert.ok(html.indexOf('id="handoffquay-demo"') < html.indexOf('class="guide-layout"'));
   const player = html.match(/<video\b[\s\S]*?<\/video>/)?.[0];
   assert.ok(player);
   for (const token of ['controls', 'playsinline', 'preload="none"', 'width="960"', 'height="720"',
-    'poster="/guides/assets/relayfolio-handover.webp"', 'type="video/mp4"', 'kind="captions"', 'srclang="en"']) {
+    'poster="/guides/assets/handoffquay-handover.webp"', 'type="video/mp4"', 'kind="captions"', 'srclang="en"']) {
     assert.ok(player.includes(token), token);
   }
   assert.doesNotMatch(player, /autoplay|\bloop\b|https?:/);
@@ -119,12 +119,20 @@ test('the checklist demo stays local, optional and reachable from both Relayfoli
   for (const file of ['START-HANDBOOK.html', 'handoff.md', 'checklist.csv', 'CONTENTS.md']) {
     assert.ok(html.includes(`<code>${file}</code>`));
   }
-  const base = path.join(root, 'guides/assets/relayfolio-handover');
+  const base = path.join(root, 'guides/assets/handoffquay-handover');
   assert.ok(fs.statSync(base + '.mp4').size < 1_500_000);
   assert.ok(fs.statSync(base + '.webp').size < 80_000);
   assert.match(fs.readFileSync(base + '.vtt', 'utf8'), /^WEBVTT\s+00:00:00\.000[\s\S]*--> 00:00:54\.000/);
   for (const prefix of ['tools', 'verktyg']) {
-    assert.ok(read(`/${prefix}/relayfolio/`).includes(`href="${route}#relayfolio-demo" hreflang="en"`));
+    assert.ok(read(`/${prefix}/handoffquay/`).includes(`href="${route}#handoffquay-demo" hreflang="en"`));
   }
-  assert.doesNotMatch(read('/guides/website-handover-example/'), /relayfolio-handover\.mp4/);
+  assert.doesNotMatch(read('/guides/website-handover-example/'), /handoffquay-handover\.mp4/);
+});
+
+test('legacy handover links serve the full canonical product and retain fragment targets', () => {
+  for (const prefix of ['tools','verktyg']) {
+    assert.equal(read('/'+prefix+'/relayfolio/'),read('/'+prefix+'/handoffquay/'));
+  }
+  assert.ok(read('/guides/').includes('id="relayfolio-guides"'));
+  assert.ok(read('/guides/website-handover-checklist/').includes('id="relayfolio-demo"'));
 });

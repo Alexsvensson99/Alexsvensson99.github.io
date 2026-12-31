@@ -1063,28 +1063,28 @@
   },
   {
     "id": "Z7v9MP2Y9YFyutZZLNMDfw==",
-    "slug": "relayfolio",
-    "name": "Relayfolio",
+    "slug": "handoffquay",
+    "name": "HandoffQuay",
     "category": "mac",
     "status": "Published",
     "verifiedAt": "2026-12-26T11:59:19.000Z",
     "price": 19,
     "currency": "USD",
-    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/relayfolio",
+    "gumroadUrl": "https://itsjustmeal3x.gumroad.com/l/apoyl",
     "compatibility": "mac-chrome-safari",
     "format": "ZIP",
     "entryPoint": "START.html",
     "refundDays": 30,
-    "thumbnail": "/tools/assets/thumbnails/relayfolio-360.webp",
-    "thumbnailLarge": "/tools/assets/thumbnails/relayfolio-720.webp",
-    "cover": "/tools/assets/relayfolio-cover.png",
+    "thumbnail": "/tools/assets/thumbnails/handoffquay-360.webp",
+    "thumbnailLarge": "/tools/assets/thumbnails/handoffquay-720.webp",
+    "cover": "/tools/assets/handoffquay-cover.png",
     "coverWidth": 1440,
     "coverHeight": 1050,
     "sv": {
-      "title": "Kundhandbok för webböverlämning – Relayfolio",
+      "title": "Kundhandbok för webböverlämning – HandoffQuay",
       "description": "Samla webbprojektets instruktioner, ansvar och checklistor lokalt. Välj exakt vad kunden får i ett fristående överlämningspaket.",
       "headline": "Lämna över webbplatsen med en tydlig handbok.",
-      "intro": "Relayfolio hjälper dig att göra en tydlig kundversion av ett webbprojekt utan att blanda in interna anteckningar. Välj avsnitt, checklistpunkter och instruktioner, och exportera sedan ett lokalt paket för kundens nästa steg.",
+      "intro": "HandoffQuay hjälper dig att göra en tydlig kundversion av ett webbprojekt utan att blanda in interna anteckningar. Välj avsnitt, checklistpunkter och instruktioner, och exportera sedan ett lokalt paket för kundens nästa steg.",
       "audience": "För webbdesigners och byråer som vill lämna över ansvar, öppna frågor och praktiska instruktioner i ett utvalt kundpaket.",
       "benefits": [
         "Samla projektöversikt, ansvar, öppna frågor, instruktioner och supportomfattning lokalt.",
@@ -1098,14 +1098,14 @@
         "Exportera ZIP-paketet och öppna handboken lokalt; använd Skriv ut för en PDF vid behov."
       ],
       "included": [
-        "Den lokala Relayfolio-appen",
+        "Den lokala HandoffQuay-appen",
         "Engelska och svenska gränssnitt och handboksetiketter",
         "START-HANDBOOK.html, handoff.md, checklist.csv och CONTENTS.md i kundpaketet",
         "Sex ursprungliga, versionsneutrala instruktionsmallar",
         "Portabelt projekt, snabbstart och fiktiva exempel"
       ],
       "limits": [
-        "Relayfolio skannar eller certifierar inte webbplats, säkerhet, backup, lanseringsredo eller avtal. Den har inga fält för lösenord eller hemligheter; varningen för möjliga hemligheter är begränsad och måste kontrolleras före delning. Upp till åtta instruktionsbilder och en logotyp kan lagras, och det portabla projektet är begränsat till 40 MiB. WordPress-mallarna är versionsneutrala startpunkter, så kontrollera aktuella officiella instruktioner för webbplatsen. Testad lokalt på macOS i Chrome och Safari; andra miljöer är inte verifierade."
+        "HandoffQuay skannar eller certifierar inte webbplats, säkerhet, backup, lanseringsredo eller avtal. Den har inga fält för lösenord eller hemligheter; varningen för möjliga hemligheter är begränsad och måste kontrolleras före delning. Upp till åtta instruktionsbilder och en logotyp kan lagras, och det portabla projektet är begränsat till 40 MiB. WordPress-mallarna är versionsneutrala startpunkter, så kontrollera aktuella officiella instruktioner för webbplatsen. Testad lokalt på macOS i Chrome och Safari; andra miljöer är inte verifierade."
       ],
       "faq": [
         {
@@ -1125,10 +1125,10 @@
       "alt": "En kundhandbok med projektöversikt och instruktioner för en webbplats."
     },
     "en": {
-      "title": "Website Handover Builder for Mac – Relayfolio",
+      "title": "Website Handover Builder for Mac – HandoffQuay",
       "description": "Collect website instructions, responsibilities, and checklists locally. Choose exactly what a client receives in a standalone handover package.",
       "headline": "Hand over a website with a clear client handbook.",
-      "intro": "Relayfolio helps you make a clear client version of a website project without mixing in internal notes. Choose sections, checklist items, and instructions, then export a local package for the client's next steps.",
+      "intro": "HandoffQuay helps you make a clear client version of a website project without mixing in internal notes. Choose sections, checklist items, and instructions, then export a local package for the client's next steps.",
       "audience": "For web designers and agencies handing over responsibilities, open questions, and practical instructions in a selected client package.",
       "benefits": [
         "Collect a project overview, ownership, open questions, instructions, and support scope locally.",
@@ -1142,14 +1142,14 @@
         "Export the ZIP package and open the handbook locally; use Print when a PDF is needed."
       ],
       "included": [
-        "The local Relayfolio app",
+        "The local HandoffQuay app",
         "English and Swedish interface and handbook labels",
         "START-HANDBOOK.html, handoff.md, checklist.csv, and CONTENTS.md in the client package",
         "Six original, version-neutral instruction templates",
         "Portable project, quick-start guide, and fictional examples"
       ],
       "limits": [
-        "Relayfolio does not scan or certify a website, security, backups, launch readiness, or an agreement. It has no password or secret fields; its possible-secret warning is limited and must be reviewed before sharing. Store up to eight instruction images and one logo, and keep the portable project within 40 MiB. The WordPress templates are version-neutral starting points, so check current official instructions for the actual site. Tested locally on macOS in Chrome and Safari; other environments are not verified."
+        "HandoffQuay does not scan or certify a website, security, backups, launch readiness, or an agreement. It has no password or secret fields; its possible-secret warning is limited and must be reviewed before sharing. Store up to eight instruction images and one logo, and keep the portable project within 40 MiB. The WordPress templates are version-neutral starting points, so check current official instructions for the actual site. Tested locally on macOS in Chrome and Safari; other environments are not verified."
       ],
       "faq": [
         {

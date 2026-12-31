@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const products=JSON.parse(read('data/tools.json'));
-const guides=['data/guides-relayfolio.json','data/guides-shotlattice.json'].flatMap(file=>JSON.parse(read(file)));
+const guides=['data/guides-handoffquay.json','data/guides-shotlattice.json'].flatMap(file=>JSON.parse(read(file)));
 const oldSeller='Vox'+'lessa';
 
 test('store seller text is consistently Svensson.design on product pages and discovery routes',()=>{

@@ -54,7 +54,7 @@ const hubDescription = 'Practical walkthroughs for app screenshots, website hand
 const hubSchema = {'@context':'https://schema.org','@type':'CollectionPage',name:hubTitle,description:hubDescription,url:origin+'/guides/',inLanguage:'en',mainEntity:{'@type':'ItemList',itemListElement:[...guides.map(g=>({title:g.title,url:route(g)})),...discoveryGuides.filter(g=>g.lang==='en').map(g=>({title:g.title,url:g.route}))].map((g,i)=>({'@type':'ListItem',position:i+1,name:g.title,url:origin+g.url}))}};
 write('/guides/', head(hubTitle,hubDescription,'/guides/','/tools/assets/shotlattice-cover.png',hubSchema)+`
 <main id="main"><section class="shell guides-intro"><p class="eyebrow">Workflows &amp; free resources</p><h1>Make the next handoff easier.</h1><p class="tools-lead">From App Store screenshot sets to a client’s first website update. Work through a concrete example, take a template, and adapt it to your own project.</p><p class="subtle">Written by <a href="/#about-tools">Alexander Svensson</a>, creator of the tools used in these guides.</p></section>
-${products.filter(p=>guides.some(g=>g.product===p.slug)).map(p=>`<section class="shell guide-catalog" aria-labelledby="${p.slug}-guides"><h2 id="${p.slug}-guides">${esc(p.slug==='shotlattice'?'Prepare your app’s screenshot set':p.slug==='relayfolio'?'Give your client a usable handover':p.en.headline)}</h2><div class="guide-grid">${guides.filter(g=>g.product===p.slug).map(card).join('')}</div></section>`).join('')}
+${products.filter(p=>guides.some(g=>g.product===p.slug)).map(p=>`<section class="shell guide-catalog" aria-labelledby="${p.slug}-guides">${p.slug==='handoffquay'?'<span id="relayfolio-guides"></span>':''}<h2 id="${p.slug}-guides">${esc(p.slug==='shotlattice'?'Prepare your app’s screenshot set':p.slug==='handoffquay'?'Give your client a usable handover':p.en.headline)}</h2><div class="guide-grid">${guides.filter(g=>g.product===p.slug).map(card).join('')}</div></section>`).join('')}
 <section class="shell guide-catalog"><h2>Choose and use an app</h2><div class="guide-grid">${discoveryCards}</div></section><section class="shell guide-open-source"><p class="eyebrow">For native Xcode projects</p><h2>Moving from CocoaPods to Swift Package Manager?</h2><p>PkgLift’s documentation covers migration planning, compatibility and verification for supported native Xcode projects.</p><p><a class="text-link" href="/PkgLift/cocoapods-to-swiftpm/">Read the CocoaPods to SwiftPM guide →</a></p><p><a href="/PkgLift/case-study/">Explore the documented case study</a> · <a href="/PkgLift/troubleshooting/">Troubleshoot a migration</a></p></section>
 </main>`+foot);
 
@@ -66,13 +66,13 @@ function handoverResources(p) {
     <a class="button button-primary" href="/guides/assets/website-handover-checklist.md" download>Download free checklist (Markdown) ↓</a>
     <a class="button button-secondary" href="/guides/website-handover-example/">Read the filled example →</a>
   </div>
-  <p>Use the checklist on its own, or build a client ZIP offline with <a href="/tools/relayfolio/" data-analytics-placement="guide_demo">Relayfolio for Mac</a>. One-time purchase: $${p.price} ${esc(p.currency)}.</p>
-  <div class="handover-demo" id="relayfolio-demo">
-    <video controls playsinline preload="none" width="960" height="720" poster="/guides/assets/relayfolio-handover.webp"
-      aria-label="Relayfolio demo, from a blank checklist to a client ZIP" aria-describedby="demo-format">
-      <source src="/guides/assets/relayfolio-handover.mp4" type="video/mp4">
-      <track kind="captions" src="/guides/assets/relayfolio-handover.vtt" srclang="en" label="English">
-      <a href="/guides/assets/relayfolio-handover.mp4">Download the Relayfolio demo (MP4)</a>
+  <p>Use the checklist on its own, or build a client ZIP offline with <a href="/tools/handoffquay/" data-analytics-placement="guide_demo">HandoffQuay for Mac</a>. One-time purchase: $${p.price} ${esc(p.currency)}.</p>
+  <div class="handover-demo" id="handoffquay-demo">
+    <video id="relayfolio-demo" controls playsinline preload="none" width="960" height="720" poster="/guides/assets/handoffquay-handover.webp"
+      aria-label="HandoffQuay demo, from a blank checklist to a client ZIP" aria-describedby="demo-format">
+      <source src="/guides/assets/handoffquay-handover.mp4" type="video/mp4">
+      <track kind="captions" src="/guides/assets/handoffquay-handover.vtt" srclang="en" label="English">
+      <a href="/guides/assets/handoffquay-handover.mp4">Download the HandoffQuay demo (MP4)</a>
     </video>
     <div>
       <p class="eyebrow" id="demo-format">Silent demo · 54 seconds</p>
@@ -89,8 +89,8 @@ function handoverResources(p) {
     <details>
       <summary>Read the demo step by step</summary>
       <ol>
-        <li>Open <code>START.html</code> in Relayfolio and choose <strong>New project</strong>. The launch checklist is empty. Enter Harbor Loop Garden, its website address and the handover date in Project overview.</li>
-        <li>Add “Confirm the form recipient” and assign it to the garden committee. In this example the shared inbox received the test message, so I manually chose <strong>Confirmed</strong> and added the result as a client comment. Relayfolio does not test the site.</li>
+        <li>Open <code>START.html</code> in HandoffQuay and choose <strong>New project</strong>. The launch checklist is empty. Enter Harbor Loop Garden, its website address and the handover date in Project overview.</li>
+        <li>Add “Confirm the form recipient” and assign it to the garden committee. In this example the shared inbox received the test message, so I manually chose <strong>Confirmed</strong> and added the result as a client comment. HandoffQuay does not test the site.</li>
         <li>Put the studio review in the internal comment. Add “Approve the autumn photos” for the photo editor and leave it <strong>Unchecked</strong>.</li>
         <li>Add the team reminder under Internal notes. Use <strong>Save project</strong> to keep the private JSON on your device.</li>
         <li>In <strong>Client preview</strong>, check that only Project overview and Launch checklist are selected. Review Package files, then choose <strong>Export client ZIP</strong>.</li>
@@ -104,7 +104,7 @@ function handoverResources(p) {
 for (const g of guides) {
   const p = products.find(p=>p.slug===g.product);
   const url = route(g);
-  const image = g.product === 'shotlattice' ? '/tools/assets/shotlattice-cover.png' : '/tools/assets/relayfolio-preview.webp';
+  const image = g.product === 'shotlattice' ? '/tools/assets/shotlattice-cover.png' : '/tools/assets/handoffquay-preview.webp';
   const wordCount = g.sections.map(s=>s.title+' '+s.html.replace(/<[^>]+>/g,' ')).join(' ').split(/\s+/).length;
   const schema = {'@context':'https://schema.org','@graph':[
     {'@type':'Article','@id':origin+url+'#article',headline:g.title,description:g.description,url:origin+url,mainEntityOfPage:origin+url,inLanguage:'en',datePublished:published,dateModified:g.modified || published,image:[origin+image],author:{'@type':'Person','@id':origin+'/#alexander',name:'Alexander Svensson',url:origin+'/#about-tools'},publisher:{'@type':'Person','@id':origin+'/#alexander',name:'Alexander Svensson',url:origin+'/'},wordCount},

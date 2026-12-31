@@ -128,7 +128,7 @@ const videoText = {
 
 function buyLink(p, lang, position='page') {
  const url=new URL(p.gumroadUrl);
- url.search=new URLSearchParams({utm_source:'svensson-design',utm_medium:'website',utm_campaign:p.kind==='video' && Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',utm_content:`${p.slug}_${lang}_${position}`});
+ url.search=new URLSearchParams({utm_source:'svensson-design',utm_medium:'website',utm_campaign:p.kind==='video' && Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',utm_content:`${p.slug==='handoffquay'?'relayfolio':p.slug}_${lang}_${position}`});
  return esc(url.href);
 }
 function head(lang, title, description, url, product, schema) {
@@ -288,7 +288,7 @@ function productPage(p, lang) {
     <p class="product-benefit">${esc(c.headline)}</p>
     <p class="tools-lead">${esc(c.intro)}</p>
     <p class="product-price">$${p.price} <span>${p.currency} · ${t.once.toLowerCase()}</span></p>
-    <div class="tool-actions"><a class="button button-primary" href="${buyLink(p,lang,'hero')}">${purchase} ↗</a>${p.slug==='shotlattice'?`<a class="button button-secondary" href="/prova/shotlattice/">${t.demo}</a>`:''}${p.slug==='stillwater-atlas'?`<a class="button button-secondary" href="${route(lang,'stillwater-atlas/sample')}">${lang==='sv'?'Ladda ner gratisprov':'Download free sample'}</a>`:''}${p.slug==='relayfolio'?`<a class="button button-secondary" href="/guides/website-handover-checklist/#relayfolio-demo" hreflang="en">${lang==='sv'?'Se demon på engelska (54 s)':'Watch the demo (54 s)'}</a>`:''}</div>
+    <div class="tool-actions"><a class="button button-primary" href="${buyLink(p,lang,'hero')}">${purchase} ↗</a>${p.slug==='shotlattice'?`<a class="button button-secondary" href="/prova/shotlattice/">${t.demo}</a>`:''}${p.slug==='stillwater-atlas'?`<a class="button button-secondary" href="${route(lang,'stillwater-atlas/sample')}">${lang==='sv'?'Ladda ner gratisprov':'Download free sample'}</a>`:''}${p.slug==='handoffquay'?`<a class="button button-secondary" href="/guides/website-handover-checklist/#handoffquay-demo" hreflang="en">${lang==='sv'?'Se demon på engelska (54 s)':'Watch the demo (54 s)'}</a>`:''}</div>
     <p class="purchase-note">${t.tax}</p>
     <p class="subtle">${p.interfaceLanguage === 'en' ? `<strong>${t.language}</strong> ` : ''}${compatibility(p,lang)}</p>
   </div>
@@ -334,5 +334,7 @@ for (const lang of ['sv','en']) {
   catalog(lang);
   samplePage(lang);
   for (const product of products) productPage(product,lang);
+  // Serve the full page at old bookmarks, keeping its new canonical URL.
+  write(route(lang,'relayfolio'), fs.readFileSync(path.join(root,route(lang,'handoffquay'),'index.html'),'utf8'));
 }
 console.log(`Generated ${2 * (products.length + 1)} static product and catalog pages.`);

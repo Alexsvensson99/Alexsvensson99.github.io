@@ -16,6 +16,7 @@ export const categories = {
 };
 
 export const checkoutAliases = Object.freeze({
+  "handoffquay": "apoyl",
   "skerry-and-timber": "xeghs",
   "stillwater-atlas": "fnzhfc",
   "tidal-horizon": "osqnsy",

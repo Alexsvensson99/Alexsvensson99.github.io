@@ -57,16 +57,16 @@ const expected={
   'offcut-layout-planner': {id:'J09lcm1lovPQjlAfSwqkhA==', name:'Offcut Layout Planner', price:9},
   'captionweave': {id:'iw6e6yn_UaQB83NNHKoLsg==', name:'CaptionWeave', price:15},
   'overlayhearth': {id:'RTTvFlTbqRsMSU8B_OzQnA==', name:'OverlayHearth', price:12},
-  'relayfolio': {id:'Z7v9MP2Y9YFyutZZLNMDfw==', name:'Relayfolio', price:19},
+  'handoffquay': {id:'Z7v9MP2Y9YFyutZZLNMDfw==', name:'HandoffQuay', price:19},
   'brieflattice': {id:'HE8iqtNsNADPfg336b4fIA==', name:'BriefLattice', price:29},
   'tendercairn': {id:'3DaGRxk1lotxZsXzYpK1Zg==', name:'TenderCairn', price:19},
   'shotlattice': {id:'Yf7jJJaR7CfTl63HFaz9bw==', name:'ShotLattice', price:29},
 };
-const macTools=new Set(['shotlattice','tendercairn','brieflattice','relayfolio','overlayhearth','captionweave']);
+const macTools=new Set(['shotlattice','tendercairn','brieflattice','handoffquay','overlayhearth','captionweave']);
 const water=new Set(["stillwater-atlas", "tidal-horizon", "rain-and-glass", "river-and-ice", "liquid-geometry"]);
 const computer=new Set(["silicon-city", "thermal-flow", "circuit-depths", "storage-and-signal", "inside-the-machine"]);
 const legacyVideo=new Set(['the-slow-meridian-five-earth-loops','european-capitals-4k']);
-const checkoutAliases={"skerry-and-timber":"xeghs", "stillwater-atlas": "fnzhfc", "tidal-horizon": "osqnsy", "rain-and-glass": "hlhecx", "river-and-ice": "ixwfvkq", "liquid-geometry": "grgupx", "silicon-city": "cvbaa", "thermal-flow": "inyllp", "circuit-depths": "rwsifx", "storage-and-signal": "wprktl", "inside-the-machine": "nsvydz"};
+const checkoutAliases={"handoffquay":"apoyl","skerry-and-timber":"xeghs", "stillwater-atlas": "fnzhfc", "tidal-horizon": "osqnsy", "rain-and-glass": "hlhecx", "river-and-ice": "ixwfvkq", "liquid-geometry": "grgupx", "silicon-city": "cvbaa", "thermal-flow": "inyllp", "circuit-depths": "rwsifx", "storage-and-signal": "wprktl", "inside-the-machine": "nsvydz"};
 const destination=slug=>store+(Object.hasOwn(checkoutAliases,slug)?checkoutAliases[slug]:slug);
 const videos=new Set([...legacyVideo,...water,...computer]);
 const internalTools=new Set([
@@ -303,6 +303,7 @@ test('the only hosted video files are approved walkthroughs and one watermarked 
   }
  }
  assert.deepEqual([...media(root)].sort(),[
+  path.join('guides','assets','handoffquay-handover.mp4'),
   path.join('guides','assets','relayfolio-handover.mp4'),
   path.join('tools','assets','shotlattice-walkthrough.mp4'),
   path.join('tools','assets','stillwater-atlas-free-sample-4k.mp4')
@@ -396,7 +397,7 @@ test('localized offer, cover, test environment and checkout buttons match each v
    assert.equal(target.searchParams.size,4,url);
    assert.deepEqual(Object.fromEntries(target.searchParams),{
     utm_source:'svensson-design',utm_medium:'website',utm_campaign:video && Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',
-    utm_content:[p.slug,lang,position].join('_')
+    utm_content:[p.slug==='handoffquay'?'relayfolio':p.slug,lang,position].join('_')
    },url);
    assert.ok(decode(text(label)).includes(name),url);
    assert.match(text(label),lang==='sv'?/^Köp\b/:/^Buy\b/,url);

@@ -132,7 +132,7 @@ test('tool catalogs and detail pages keep reciprocal local language links outsid
     if (!/^\/(tools|verktyg)\//.test(route) || route === editor) continue;
     const sv = route.startsWith('/verktyg/');
     const lang = sv ? 'en' : 'sv';
-    const target = route.replace(/^\/(tools|verktyg)\//, sv ? '/tools/' : '/verktyg/');
+    const target = route.replace(/^\/(tools|verktyg)\//, sv ? '/tools/' : '/verktyg/').replace('/relayfolio/', '/handoffquay/');
     assert.ok(pages.has(target), target);
     const outside = html.replace(headerFor(route, html).outer, '');
     const alternate = elements(outside, 'a').find(a => a.attrs.href === target

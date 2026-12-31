@@ -4,14 +4,14 @@
     "title": "Website Handover Checklist & Free Template for Clients",
     "description": "Download a free editable website handover checklist and see a filled client example. Cover ownership, access, launch, support and acceptance.",
     "summary": "Prepare a useful client handover with a free editable Markdown checklist and filled example. Document ownership, access, support and what remains open.",
-    "product": "relayfolio",
+    "product": "handoffquay",
     "modified": "2026-12-28",
     "readingMinutes": 7,
     "sections": [
       {
         "id": "purpose",
         "title": "Create a handover the client can use",
-        "html": "<p>A website handover is the client-facing record of what was delivered, who owns the next decisions, and where to look before asking for help. It is most useful when it answers ordinary questions quickly: which service owns the domain, who updates event details, what is outside the agreed support period, and which open items still need a decision. A drive full of files can contain all of that information and still leave the client uncertain. The handover should select the pieces that matter to this website and explain why they matter.</p><p>Keep the editable working project separate from the package you give the client. Share references to accounts and access-request routes, never passwords, recovery codes, API keys, or private notes. The goal is a clear operating map, not a claim that the site has been audited or that every future issue is covered. For a local workflow that lets you select client sections and attachments before export, see <a href='/tools/relayfolio/'>Relayfolio</a>.</p>"
+        "html": "<p>A website handover is the client-facing record of what was delivered, who owns the next decisions, and where to look before asking for help. It is most useful when it answers ordinary questions quickly: which service owns the domain, who updates event details, what is outside the agreed support period, and which open items still need a decision. A drive full of files can contain all of that information and still leave the client uncertain. The handover should select the pieces that matter to this website and explain why they matter.</p><p>Keep the editable working project separate from the package you give the client. Share references to accounts and access-request routes, never passwords, recovery codes, API keys, or private notes. The goal is a clear operating map, not a claim that the site has been audited or that every future issue is covered. For a local workflow that lets you select client sections and attachments before export, see <a href='/tools/handoffquay/'>HandoffQuay</a>.</p>"
       },
       {
         "id": "checklist",
@@ -32,8 +32,8 @@
     ],
     "sources": [
       {
-        "url": "/tools/relayfolio/",
-        "title": "Relayfolio — local website handover builder"
+        "url": "/tools/handoffquay/",
+        "title": "HandoffQuay — local website handover builder"
       }
     ]
   },
@@ -42,7 +42,7 @@
     "title": "Website Handover Example: A Filled Client Package",
     "description": "A detailed fictional website handover example showing roles, decisions, editing notes, support boundaries, open issues, acceptance, and the files a client receives.",
     "summary": "See how a selected client package can describe a small website without exposing credentials, private contacts, or internal working notes.",
-    "product": "relayfolio",
+    "product": "handoffquay",
     "readingMinutes": 8,
     "sections": [
       {
@@ -63,7 +63,7 @@
       {
         "id": "open-issues-and-acceptance",
         "title": "Open issues, acceptance, and client files",
-        "html": "<h3>Open issues</h3><ul><li><strong>Autumn workshop date:</strong> owner: Volunteer coordinator. Next action: supply the final date and ticket wording by 25 September 2026 before the calendar entry is published.</li><li><strong>Photo permissions:</strong> owner: Garden committee. Next action: confirm the approved gallery image list by 30 September 2026.</li><li><strong>Supplier renewal contact:</strong> owner: Operations contact. Next action: confirm the organisation inbox for supplier notices by 22 September 2026.</li></ul><p>These are open decisions, not evidence of a broken website. They remain visible in the checklist until the named role completes the next action.</p><h3>What the client receives</h3><ul><li><code>harbor-loop-handover.md</code>: the client-facing handbook with roles, delivered pages, editing notes, open issues, and support boundary.</li><li><code>harbor-loop-checklist.csv</code>: the completion list, with open and completed items kept distinct.</li><li><code>event-card-image-guide.png</code>: the selected instruction image showing the landscape crop and alternative-text reminder for calendar cards.</li><li>The selected logo file. The private project and internal comments are not part of this fictional package.</li></ul><p>The client accepts receipt by replying that the listed files arrived and naming any missing item. That acknowledgement confirms receipt of the selected package. Use the companion <a href='/guides/website-handover-checklist/'>website handover checklist</a> to build your own version, or see <a href='/tools/relayfolio/'>Relayfolio</a> for a local tool that helps select client sections and attachments before export.</p>"
+        "html": "<h3>Open issues</h3><ul><li><strong>Autumn workshop date:</strong> owner: Volunteer coordinator. Next action: supply the final date and ticket wording by 25 September 2026 before the calendar entry is published.</li><li><strong>Photo permissions:</strong> owner: Garden committee. Next action: confirm the approved gallery image list by 30 September 2026.</li><li><strong>Supplier renewal contact:</strong> owner: Operations contact. Next action: confirm the organisation inbox for supplier notices by 22 September 2026.</li></ul><p>These are open decisions, not evidence of a broken website. They remain visible in the checklist until the named role completes the next action.</p><h3>What the client receives</h3><ul><li><code>harbor-loop-handover.md</code>: the client-facing handbook with roles, delivered pages, editing notes, open issues, and support boundary.</li><li><code>harbor-loop-checklist.csv</code>: the completion list, with open and completed items kept distinct.</li><li><code>event-card-image-guide.png</code>: the selected instruction image showing the landscape crop and alternative-text reminder for calendar cards.</li><li>The selected logo file. The private project and internal comments are not part of this fictional package.</li></ul><p>The client accepts receipt by replying that the listed files arrived and naming any missing item. That acknowledgement confirms receipt of the selected package. Use the companion <a href='/guides/website-handover-checklist/'>website handover checklist</a> to build your own version, or see <a href='/tools/handoffquay/'>HandoffQuay</a> for a local tool that helps select client sections and attachments before export.</p>"
       }
     ],
     "downloads": [
@@ -74,8 +74,8 @@
     ],
     "sources": [
       {
-        "url": "/tools/relayfolio/",
-        "title": "Relayfolio — local website handover builder"
+        "url": "/tools/handoffquay/",
+        "title": "HandoffQuay — local website handover builder"
       }
     ]
   }

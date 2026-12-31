@@ -193,10 +193,10 @@ test("every published tool shares one analytics slug across both languages and G
   for (const { slug, gumroadUrl } of products) {
     for (const route of ["tools", "verktyg"]) {
       click(h, `/${route}/${slug}/?secret=private#hidden`);
-      expected.push({ name: "product_click", parameters: { product: slug, placement: "other" } });
+      expected.push({ name: "product_click", parameters: { product: slug === "handoffquay" ? "relayfolio" : slug, placement: "other" } });
     }
     click(h, `${gumroadUrl}?utm_content=private#hidden`);
-    expected.push({ name: "outbound_click", parameters: { destination: "gumroad", product: slug, placement: "other" } });
+    expected.push({ name: "outbound_click", parameters: { destination: "gumroad", product: slug === "handoffquay" ? "relayfolio" : slug, placement: "other" } });
     click(h, `/apps/${slug}/`);
   }
   assert.deepEqual(JSON.parse(JSON.stringify(h.events.slice(1))), expected);
@@ -299,7 +299,7 @@ test('AI referral classification is opt-in and allow-listed, without search quer
   assert.deepEqual(denied.events,[]);
 });
 
-test("Relayfolio links emit one consented event per step without leaking URL or free text", () => {
+test("HandoffQuay links emit one consented event per step without leaking URL or free text", () => {
   const h = harness({ href: "https://www.svensson.design/guides/website-handover-checklist/?private=1#notes" });
   function activate(href, placement) {
     const anchor = link(href, selector => selector === "a[href]" ? anchor : null,
@@ -307,8 +307,8 @@ test("Relayfolio links emit one consented event per step without leaking URL or 
     h.document.dispatch("click", { target: anchor });
   }
   function followLinks() {
-    activate("/tools/relayfolio/?private=1", "guide_demo");
-    activate("https://itsjustmeal3x.gumroad.com/l/relayfolio?utm_content=private", "hero");
+    activate("/tools/handoffquay/?private=1", "guide_demo");
+    activate("https://itsjustmeal3x.gumroad.com/l/apoyl?utm_content=private", "hero");
   }
   followLinks();
   h.reject.dispatch("click");
@@ -317,8 +317,8 @@ test("Relayfolio links emit one consented event per step without leaking URL or 
   h.accept.dispatch("click");
   followLinks();
   activate("/guides/assets/website-handover-checklist.md");
-  activate("/guides/assets/relayfolio-handover.mp4");
-  activate("/tools/relayfolio/", "arbitrary private text");
+  activate("/guides/assets/handoffquay-handover.mp4");
+  activate("/tools/handoffquay/", "arbitrary private text");
   h.reject.dispatch("click");
   followLinks();
   assert.deepEqual(JSON.parse(JSON.stringify(h.events.slice(1))), [

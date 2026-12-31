@@ -4,7 +4,7 @@
     var measurementId = "G-HT5Y0FFG8L";
     var storageKey = "svensson-analytics-consent";
     // Generated from the public catalog by scripts/build-tool-tracking.mjs.
-    var gumroadProducts = {"app-store-copy-desk":"app-store-copy-desk","backlog-triage-desk":"backlog-triage-desk","bakery-day-planner":"bakery-day-planner","brieflattice":"brieflattice","captionweave":"captionweave","catalog-change-preview":"catalog-change-preview","chapter-cut-map":"chapter-cut-map","rwsifx":"circuit-depths","consignment-reconciliation":"consignment-reconciliation","elective-choice-matcher":"elective-choice-matcher","equipment-loan-desk":"equipment-loan-desk","european-capitals-4k":"european-capitals-4k","gpx-journey-atlas":"gpx-journey-atlas","hst-quilt-studio":"hst-quilt-studio","nsvydz":"inside-the-machine","jacket-tile-studio":"jacket-tile-studio","grgupx":"liquid-geometry","locale-review-exchange":"locale-review-exchange","maker-batch-planner":"maker-batch-planner","offcut-layout-planner":"offcut-layout-planner","overlayhearth":"overlayhearth","photo-pick-review":"photo-pick-review","picture-book-rehearsal":"picture-book-rehearsal","portrait-run-list":"portrait-run-list","print-crop-proofs":"print-crop-proofs","puzzle-reset-lab":"puzzle-reset-lab","hlhecx":"rain-and-glass","relayfolio":"relayfolio","ixwfvkq":"river-and-ice","rundown-recovery":"rundown-recovery","scene-continuity-check":"scene-continuity-check","seat-renewal-planner":"seat-renewal-planner","shared-market-booth":"shared-market-booth","shift-coverage-audit":"shift-coverage-audit","shotlattice":"shotlattice","cvbaa":"silicon-city","xeghs":"skerry-and-timber","sponsor-evidence-pack":"sponsor-evidence-pack","stage-changeover-map":"stage-changeover-map","fnzhfc":"stillwater-atlas","wprktl":"storage-and-signal","support-desk-drills":"support-desk-drills","tendercairn":"tendercairn","the-slow-meridian-five-earth-loops":"the-slow-meridian-five-earth-loops","inyllp":"thermal-flow","osqnsy":"tidal-horizon","two-ink-trap-lab":"two-ink-trap-lab","usability-test-studio":"usability-test-studio","workshop-rotation-cards":"workshop-rotation-cards"};
+    var gumroadProducts = {"app-store-copy-desk":"app-store-copy-desk","backlog-triage-desk":"backlog-triage-desk","bakery-day-planner":"bakery-day-planner","brieflattice":"brieflattice","captionweave":"captionweave","catalog-change-preview":"catalog-change-preview","chapter-cut-map":"chapter-cut-map","rwsifx":"circuit-depths","consignment-reconciliation":"consignment-reconciliation","elective-choice-matcher":"elective-choice-matcher","equipment-loan-desk":"equipment-loan-desk","european-capitals-4k":"european-capitals-4k","gpx-journey-atlas":"gpx-journey-atlas","apoyl":"handoffquay","hst-quilt-studio":"hst-quilt-studio","nsvydz":"inside-the-machine","jacket-tile-studio":"jacket-tile-studio","grgupx":"liquid-geometry","locale-review-exchange":"locale-review-exchange","maker-batch-planner":"maker-batch-planner","offcut-layout-planner":"offcut-layout-planner","overlayhearth":"overlayhearth","photo-pick-review":"photo-pick-review","picture-book-rehearsal":"picture-book-rehearsal","portrait-run-list":"portrait-run-list","print-crop-proofs":"print-crop-proofs","puzzle-reset-lab":"puzzle-reset-lab","hlhecx":"rain-and-glass","ixwfvkq":"river-and-ice","rundown-recovery":"rundown-recovery","scene-continuity-check":"scene-continuity-check","seat-renewal-planner":"seat-renewal-planner","shared-market-booth":"shared-market-booth","shift-coverage-audit":"shift-coverage-audit","shotlattice":"shotlattice","cvbaa":"silicon-city","xeghs":"skerry-and-timber","sponsor-evidence-pack":"sponsor-evidence-pack","stage-changeover-map":"stage-changeover-map","fnzhfc":"stillwater-atlas","wprktl":"storage-and-signal","support-desk-drills":"support-desk-drills","tendercairn":"tendercairn","the-slow-meridian-five-earth-loops":"the-slow-meridian-five-earth-loops","inyllp":"thermal-flow","osqnsy":"tidal-horizon","two-ink-trap-lab":"two-ink-trap-lab","usability-test-studio":"usability-test-studio","workshop-rotation-cards":"workshop-rotation-cards"};
     var toolSlugs = [
         "app-store-copy-desk",
         "backlog-triage-desk",
@@ -19,6 +19,7 @@
         "equipment-loan-desk",
         "european-capitals-4k",
         "gpx-journey-atlas",
+        "handoffquay",
         "hst-quilt-studio",
         "inside-the-machine",
         "jacket-tile-studio",
@@ -33,7 +34,6 @@
         "print-crop-proofs",
         "puzzle-reset-lab",
         "rain-and-glass",
-        "relayfolio",
         "river-and-ice",
         "rundown-recovery",
         "scene-continuity-check",
@@ -132,7 +132,7 @@
         var query = url.searchParams;
         var path = url.pathname;
         var relay = path === "/guides/website-handover-checklist/" ||
-            /^\/(tools|verktyg)\/relayfolio\/$/.test(path);
+            /^\/(tools|verktyg)\/(?:relayfolio|handoffquay)\/$/.test(path);
         var sample = /^\/(tools|verktyg)\/stillwater-atlas\/(sample\/)?$/.test(path);
         var campaigns = relay ? ["relayfolio_14d"] :
             sample ? ["stillwater_preview_14d", "4k_launch_2026_12"] : [];
@@ -469,6 +469,7 @@
     function productFromPath(pathname) {
         var match = String(pathname || "").match(/^\/(tools|verktyg|apps)\/([a-z0-9-]+)\/?$/);
         if (!match) return "";
+        if (match[1] !== "apps" && (match[2] === "handoffquay" || match[2] === "relayfolio")) return "relayfolio";
         var slugs = match[1] === "apps" ? appSlugs : toolSlugs;
         return slugs.indexOf(match[2]) !== -1 ? match[2] : "";
     }
@@ -522,7 +523,7 @@
         if (url.origin === "https://itsjustmeal3x.gumroad.com") {
             var gumroadMatch = url.pathname.match(/^\/l\/([a-z0-9-]+)\/?$/);
             if (!gumroadMatch || !Object.prototype.hasOwnProperty.call(gumroadProducts,gumroadMatch[1])) return null;
-            return { name: "outbound_click", parameters: { destination: "gumroad", product: gumroadProducts[gumroadMatch[1]], placement: placement } };
+            return { name: "outbound_click", parameters: { destination: "gumroad", product: gumroadProducts[gumroadMatch[1]] === "handoffquay" ? "relayfolio" : gumroadProducts[gumroadMatch[1]], placement: placement } };
         }
         if (url.origin === "https://apps.apple.com") {
             var appStoreMatch = url.pathname.match(/\/id(\d+)\/?$/);
