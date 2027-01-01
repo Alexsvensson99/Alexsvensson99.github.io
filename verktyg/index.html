@@ -55,6 +55,15 @@
 <a href="#water">Vatten · 4K-filmer <span>5</span></a>
 <a href="#computer">Datorinteriörer · 4K-filmer <span>5</span></a>
 <a href="#models">3D-modeller <span>1</span></a></nav>
+    <div class="catalog-filter" hidden>
+      <label for="catalog-query">Sök produkter</label>
+      <input id="catalog-query" type="search" autocomplete="off" placeholder="Namn eller användningsområde">
+      <label for="catalog-category">Kategori</label>
+      <select id="catalog-category"><option value="">Alla kategorier</option><option value="print">Tryck och hantverk</option><option value="planning">Planering</option><option value="production">Scen, film och spel</option><option value="publishing">Foto och publicering</option><option value="inventory">Lager och försäljning</option><option value="team">Test och support</option><option value="mac">Mac-verktyg</option><option value="video">4K-filmer</option><option value="water">Vatten · 4K-filmer</option><option value="computer">Datorinteriörer · 4K-filmer</option><option value="models">3D-modeller</option></select>
+      <button class="button button-quiet" id="catalog-reset" type="button">Rensa</button>
+      <p role="status" id="catalog-result" data-suffix="produkter"></p>
+    </div>
+    <script src="/js/catalog-filter.js" defer></script>
   </section>
   <section class="shell tool-catalog" aria-labelledby="print">
   <div class="category-heading">

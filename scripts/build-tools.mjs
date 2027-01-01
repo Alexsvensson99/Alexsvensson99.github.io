@@ -216,6 +216,15 @@ ${group.id === 'mac' ? `<p class="category-note">${t.mac} <a href="/prova/shotla
     <p class="category-note"><a href="${route(lang,'stillwater-atlas/sample')}">${lang==='sv'?'Prova en gratis 4K-film från Stillwater Atlas':'Try a free Stillwater Atlas 4K film'} →</a></p>
     <p class="category-note">${lang==='sv'?'Upptäck nya visuella kollektioner:':'Explore new visual collections:'} <a href="#water">${categories.water[lang]}</a> · <a href="#computer">${categories.computer[lang]}</a></p>
     <nav class="tool-jumps" aria-label="${t.categories}">${nav}</nav>
+    <div class="catalog-filter" hidden>
+      <label for="catalog-query">${lang==='sv'?'Sök produkter':'Search products'}</label>
+      <input id="catalog-query" type="search" autocomplete="off" placeholder="${lang==='sv'?'Namn eller användningsområde':'Name or use case'}">
+      <label for="catalog-category">${lang==='sv'?'Kategori':'Category'}</label>
+      <select id="catalog-category"><option value="">${lang==='sv'?'Alla kategorier':'All categories'}</option>${groups.map(g=>`<option value="${g.id}">${g.names[lang]}</option>`).join('')}</select>
+      <button class="button button-quiet" id="catalog-reset" type="button">${lang==='sv'?'Rensa':'Clear'}</button>
+      <p role="status" id="catalog-result" data-suffix="${lang==='sv'?'produkter':'products'}"></p>
+    </div>
+    <script src="/js/catalog-filter.js" defer></script>
   </section>
   ${sections}
   <p class="shell subtle catalog-note">${t.tax}</p>

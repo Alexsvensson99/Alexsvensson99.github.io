@@ -147,3 +147,13 @@
 .language-row + main > .tools-intro { padding-top: 0; }
 .language-row + main > .breadcrumbs { padding-top: 0; }
 @media print { .language-row, .demo-links { display: none; } }
+
+.catalog-filter:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:.45rem 1rem;margin-top:1.5rem;padding:1rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface-blue)}
+.catalog-filter label{font-weight:700}
+.catalog-filter label[for="catalog-query"]{grid-area:1/1}
+.catalog-filter label[for="catalog-category"]{grid-area:1/2}
+.catalog-filter input,.catalog-filter select{box-sizing:border-box;width:100%;min-width:0;padding:.65rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--ink);font:inherit}
+.catalog-filter .button{justify-self:start}
+#catalog-result{margin:0;text-align:right}
+.tool-catalog[hidden],.tool-card[hidden],.catalog-filter[hidden]{display:none!important}
+@media(max-width:600px){.catalog-filter:not([hidden]){grid-template-columns:1fr}.catalog-filter label[for="catalog-query"],.catalog-filter label[for="catalog-category"]{grid-area:auto}#catalog-result{text-align:left}}

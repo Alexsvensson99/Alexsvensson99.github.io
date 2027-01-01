@@ -39,3 +39,12 @@
 .rails-feature-actions{display:flex;flex-direction:column;align-items:stretch;gap:.75rem;min-width:0}
 @media(max-width:720px){.rails-feature-panel{grid-template-columns:1fr}.rails-feature-actions{align-items:flex-start}.rails-feature-actions .button{width:100%}}
 @media print{.rails-feature{display:none}}
+
+/* Task-first links sit beside the existing portfolio, using its theme tokens. */
+.need-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:0 0 2rem}
+.need-paths article{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;padding:clamp(1rem,2.4vw,1.55rem);background:var(--surface-blue);border:1px solid var(--line);border-radius:1rem;min-width:0}
+.need-paths h3,.need-paths p{margin:0}.need-paths h3{line-height:1.2;font-size:1.4rem}
+.need-paths .button{margin-top:auto;max-width:100%;text-align:center}
+.need-app-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto}
+@media(max-width:900px){.need-paths{grid-template-columns:1fr}}
+@media print{.need-paths{display:none}}

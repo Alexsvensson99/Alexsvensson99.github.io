@@ -55,6 +55,15 @@
 <a href="#water">Water · 4K videos <span>5</span></a>
 <a href="#computer">Computer interiors · 4K videos <span>5</span></a>
 <a href="#models">3D models <span>1</span></a></nav>
+    <div class="catalog-filter" hidden>
+      <label for="catalog-query">Search products</label>
+      <input id="catalog-query" type="search" autocomplete="off" placeholder="Name or use case">
+      <label for="catalog-category">Category</label>
+      <select id="catalog-category"><option value="">All categories</option><option value="print">Print and craft</option><option value="planning">Planning</option><option value="production">Stage, film and games</option><option value="publishing">Photo and publishing</option><option value="inventory">Stock and sales</option><option value="team">Testing and support</option><option value="mac">Mac tools</option><option value="video">4K videos</option><option value="water">Water · 4K videos</option><option value="computer">Computer interiors · 4K videos</option><option value="models">3D models</option></select>
+      <button class="button button-quiet" id="catalog-reset" type="button">Clear</button>
+      <p role="status" id="catalog-result" data-suffix="products"></p>
+    </div>
+    <script src="/js/catalog-filter.js" defer></script>
   </section>
   <section class="shell tool-catalog" aria-labelledby="print">
   <div class="category-heading">
