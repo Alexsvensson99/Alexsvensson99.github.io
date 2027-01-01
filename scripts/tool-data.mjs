@@ -15,7 +15,16 @@ export const categories = {
   models: {sv:'3D-modeller', en:'3D models'}
 };
 
+export const previousSlugs = Object.freeze({
+  "handoffquay": "relayfolio",
+  "rosterquay": "shift-coverage-audit",
+  "localeslate": "app-store-copy-desk",
+  "seatcairn": "seat-renewal-planner"
+});
 export const checkoutAliases = Object.freeze({
+  "rosterquay": "tfpqp",
+  "localeslate": "tynsos",
+  "seatcairn": "ngdoe",
   "handoffquay": "apoyl",
   "skerry-and-timber": "xeghs",
   "stillwater-atlas": "fnzhfc",

@@ -39,8 +39,8 @@ const expected={
   'chapter-cut-map': {id:'LlZeTnZCj1m2j3x644WDiA==', name:'Chapter Cut Map', price:9},
   'equipment-loan-desk': {id:'wFebgVJGYmvJcDcIDePHdg==', name:'Equipment Loan Desk', price:12},
   'sponsor-evidence-pack': {id:'V0rQHdlV1Sh6aRr2paPZUw==', name:'Sponsor Evidence Pack', price:9},
-  'shift-coverage-audit': {id:'4fed649DpLr2rolgGAzEPg==', name:'Shift Coverage Audit', price:9},
-  'app-store-copy-desk': {id:'_8lodg_vRJsX_n5U8nup6Q==', name:'App Store Copy Desk', price:12},
+  'rosterquay': {id:'4fed649DpLr2rolgGAzEPg==', name:'RosterQuay', price:9},
+  'localeslate': {id:'_8lodg_vRJsX_n5U8nup6Q==', name:'LocaleSlate', price:12},
   'consignment-reconciliation': {id:'NKUOzyqgnKjUHutHxEU7dw==', name:'Consignment Reconciliation', price:12},
   'maker-batch-planner': {id:'q4oNBpLSZaYqn1tXpsAXtg==', name:'Maker Batch Planner', price:9},
   'portrait-run-list': {id:'sTzRNQdnxleXK700gj874w==', name:'Portrait Run List', price:9},
@@ -53,7 +53,7 @@ const expected={
   'stage-changeover-map': {id:'0ig1U3DHEowGjIqFYImIxw==', name:'Stage Changeover Map', price:9},
   'scene-continuity-check': {id:'QGjnU9ZdEc56kmbx8wPpAQ==', name:'Scene Continuity Check', price:12},
   'bakery-day-planner': {id:'NsJ99z8dZhyecLv7KkfAKg==', name:'Bakery Day Planner', price:12},
-  'seat-renewal-planner': {id:'FTL_eI3Hs39W8ju7hx6Vpg==', name:'Seat Renewal Planner', price:12},
+  'seatcairn': {id:'FTL_eI3Hs39W8ju7hx6Vpg==', name:'SeatCairn', price:12},
   'offcut-layout-planner': {id:'J09lcm1lovPQjlAfSwqkhA==', name:'Offcut Layout Planner', price:9},
   'captionweave': {id:'iw6e6yn_UaQB83NNHKoLsg==', name:'CaptionWeave', price:15},
   'overlayhearth': {id:'RTTvFlTbqRsMSU8B_OzQnA==', name:'OverlayHearth', price:12},
@@ -66,7 +66,8 @@ const macTools=new Set(['shotlattice','tendercairn','brieflattice','handoffquay'
 const water=new Set(["stillwater-atlas", "tidal-horizon", "rain-and-glass", "river-and-ice", "liquid-geometry"]);
 const computer=new Set(["silicon-city", "thermal-flow", "circuit-depths", "storage-and-signal", "inside-the-machine"]);
 const legacyVideo=new Set(['the-slow-meridian-five-earth-loops','european-capitals-4k']);
-const checkoutAliases={"handoffquay":"apoyl","skerry-and-timber":"xeghs", "stillwater-atlas": "fnzhfc", "tidal-horizon": "osqnsy", "rain-and-glass": "hlhecx", "river-and-ice": "ixwfvkq", "liquid-geometry": "grgupx", "silicon-city": "cvbaa", "thermal-flow": "inyllp", "circuit-depths": "rwsifx", "storage-and-signal": "wprktl", "inside-the-machine": "nsvydz"};
+const previousSlugs={"handoffquay": "relayfolio", "rosterquay": "shift-coverage-audit", "localeslate": "app-store-copy-desk", "seatcairn": "seat-renewal-planner"};
+const checkoutAliases={"rosterquay": "tfpqp", "localeslate": "tynsos", "seatcairn": "ngdoe","handoffquay":"apoyl","skerry-and-timber":"xeghs", "stillwater-atlas": "fnzhfc", "tidal-horizon": "osqnsy", "rain-and-glass": "hlhecx", "river-and-ice": "ixwfvkq", "liquid-geometry": "grgupx", "silicon-city": "cvbaa", "thermal-flow": "inyllp", "circuit-depths": "rwsifx", "storage-and-signal": "wprktl", "inside-the-machine": "nsvydz"};
 const destination=slug=>store+(Object.hasOwn(checkoutAliases,slug)?checkoutAliases[slug]:slug);
 const videos=new Set([...legacyVideo,...water,...computer]);
 const internalTools=new Set([
@@ -74,7 +75,7 @@ const internalTools=new Set([
  'usability-test-studio','workshop-rotation-cards','hst-quilt-studio','backlog-triage-desk',
  'photo-pick-review','support-desk-drills','shared-market-booth','locale-review-exchange',
  'catalog-change-preview','chapter-cut-map','equipment-loan-desk','sponsor-evidence-pack',
- 'shift-coverage-audit','app-store-copy-desk','consignment-reconciliation','maker-batch-planner',
+ 'rosterquay','localeslate','consignment-reconciliation','maker-batch-planner',
  'portrait-run-list','rundown-recovery'
 ]);
 const routes=['/verktyg/','/tools/',...Object.keys(expected).flatMap(slug=>[`/verktyg/${slug}/`,`/tools/${slug}/`])];
@@ -397,7 +398,7 @@ test('localized offer, cover, test environment and checkout buttons match each v
    assert.equal(target.searchParams.size,4,url);
    assert.deepEqual(Object.fromEntries(target.searchParams),{
     utm_source:'svensson-design',utm_medium:'website',utm_campaign:video && Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',
-    utm_content:[p.slug==='handoffquay'?'relayfolio':p.slug,lang,position].join('_')
+    utm_content:[previousSlugs[p.slug] ?? p.slug,lang,position].join('_')
    },url);
    assert.ok(decode(text(label)).includes(name),url);
    assert.match(text(label),lang==='sv'?/^Köp\b/:/^Buy\b/,url);
@@ -483,5 +484,16 @@ test('the localized free sample links only to its exact verified web export, lic
    assert.match(target.searchParams.get('utm_content'),new RegExp('^stillwater-atlas_'+lang+'_sample(?:_details)?$'));
   }
   assert.doesNotMatch(html,/<video[^>]*autoplay/);
+ }
+});
+
+test('old product URLs serve the current localized page and stay out of the sitemap',()=>{
+ const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+ for(const [slug,old] of Object.entries(previousSlugs)){
+  for(const section of ['tools','verktyg']){
+   const legacy='/'+section+'/'+old+'/';
+   assert.equal(read(legacy),read('/'+section+'/'+slug+'/'));
+   assert.ok(!sitemap.includes(legacy));
+  }
  }
 });

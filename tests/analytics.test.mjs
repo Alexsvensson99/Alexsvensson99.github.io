@@ -187,16 +187,17 @@ test("catalog clicks never load analytics or queue events before opt-in or after
   assert.deepEqual(eventNames(), ["page_view", "outbound_click"]);
 });
 
+const previousSlugs={"handoffquay": "relayfolio", "rosterquay": "shift-coverage-audit", "localeslate": "app-store-copy-desk", "seatcairn": "seat-renewal-planner"};
 test("every published tool shares one analytics slug across both languages and Gumroad", () => {
   const h = harness({ stored: "accepted" });
   const expected = [];
   for (const { slug, gumroadUrl } of products) {
     for (const route of ["tools", "verktyg"]) {
       click(h, `/${route}/${slug}/?secret=private#hidden`);
-      expected.push({ name: "product_click", parameters: { product: slug === "handoffquay" ? "relayfolio" : slug, placement: "other" } });
+      expected.push({ name: "product_click", parameters: { product: previousSlugs[slug] ?? slug, placement: "other" } });
     }
     click(h, `${gumroadUrl}?utm_content=private#hidden`);
-    expected.push({ name: "outbound_click", parameters: { destination: "gumroad", product: slug === "handoffquay" ? "relayfolio" : slug, placement: "other" } });
+    expected.push({ name: "outbound_click", parameters: { destination: "gumroad", product: previousSlugs[slug] ?? slug, placement: "other" } });
     click(h, `/apps/${slug}/`);
   }
   assert.deepEqual(JSON.parse(JSON.stringify(h.events.slice(1))), expected);

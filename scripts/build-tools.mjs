@@ -1,6 +1,6 @@
 import {navigation, navigationStyle} from './navigation.mjs';
 import {buildToolTracking} from './build-tool-tracking.mjs';
-import {categories, checkoutAliases, loadTools} from './tool-data.mjs';
+import {categories, checkoutAliases, loadTools, previousSlugs} from './tool-data.mjs';
 import {loadGuides} from './guide-data.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -128,7 +128,7 @@ const videoText = {
 
 function buyLink(p, lang, position='page') {
  const url=new URL(p.gumroadUrl);
- url.search=new URLSearchParams({utm_source:'svensson-design',utm_medium:'website',utm_campaign:p.kind==='video' && Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',utm_content:`${p.slug==='handoffquay'?'relayfolio':p.slug}_${lang}_${position}`});
+ url.search=new URLSearchParams({utm_source:'svensson-design',utm_medium:'website',utm_campaign:p.kind==='video' && Object.hasOwn(checkoutAliases,p.slug)?'4k_launch_2026_12':'tools_launch_2026_09',utm_content:`${previousSlugs[p.slug] ?? p.slug}_${lang}_${position}`});
  return esc(url.href);
 }
 function head(lang, title, description, url, product, schema) {
@@ -335,6 +335,8 @@ for (const lang of ['sv','en']) {
   samplePage(lang);
   for (const product of products) productPage(product,lang);
   // Serve the full page at old bookmarks, keeping its new canonical URL.
-  write(route(lang,'relayfolio'), fs.readFileSync(path.join(root,route(lang,'handoffquay'),'index.html'),'utf8'));
+  for (const [slug, previous] of Object.entries(previousSlugs)) {
+    write(route(lang,previous), fs.readFileSync(path.join(root,route(lang,slug),'index.html'),'utf8'));
+  }
 }
 console.log(`Generated ${2 * (products.length + 1)} static product and catalog pages.`);

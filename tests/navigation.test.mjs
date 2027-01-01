@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const labels = JSON.parse(read('data/navigation.json'));
+const oldRoutes={"relayfolio": "handoffquay", "shift-coverage-audit": "rosterquay", "app-store-copy-desk": "localeslate", "seat-renewal-planner": "seatcairn"};
 const editor = '/tools/shotlattice/demo/';
 
 // Discover the real pages independently of both the generators and sitemap.
@@ -132,7 +133,7 @@ test('tool catalogs and detail pages keep reciprocal local language links outsid
     if (!/^\/(tools|verktyg)\//.test(route) || route === editor) continue;
     const sv = route.startsWith('/verktyg/');
     const lang = sv ? 'en' : 'sv';
-    const target = route.replace(/^\/(tools|verktyg)\//, sv ? '/tools/' : '/verktyg/').replace('/relayfolio/', '/handoffquay/');
+    const target = route.replace(/^\/(tools|verktyg)\//, sv ? '/tools/' : '/verktyg/').replace(/\/([^/]+)\/$/, (path,slug) => oldRoutes[slug] ? '/'+oldRoutes[slug]+'/' : path);
     assert.ok(pages.has(target), target);
     const outside = html.replace(headerFor(route, html).outer, '');
     const alternate = elements(outside, 'a').find(a => a.attrs.href === target
