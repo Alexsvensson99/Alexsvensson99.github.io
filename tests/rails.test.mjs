@@ -7,8 +7,16 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const dir=path.join(root,'games/rails-in-your-wake');
 const read=name=>fs.readFileSync(path.join(dir,name),'utf8');
-test('Rails standalone demo exactly matches the privately validated 1.0.6 artifact',()=>{
- const html=fs.readFileSync(path.join(dir,'index.html'));
+test('Rails web build preserves the privately validated 1.0.6 artifact',()=>{
+ const page=read('index.html');
+ const script=read('game-2b8e0d744542.js');
+ const tag='<script type="module" src="./game-2b8e0d744542.js"></script>';
+ const link='    <a class="textAction" href="/rails-in-your-wake/" style="display:inline-flex;align-items:center;min-height:44px">About Rails in Your Wake</a>\n';
+ assert.ok(Buffer.byteLength(page)<200000);
+ assert.ok(page.includes(tag) && page.includes(link));
+ assert.ok(fs.existsSync(path.join(root,'rails-in-your-wake/index.html')));
+ // Reassemble the original release and compare every byte, including the license.
+ const html=Buffer.from(page.replace(tag,()=>'<script type="module">'+script+'</script>').replace(link,''));
  assert.equal(html.length,3100059);
  assert.equal(createHash('sha256').update(html).digest('hex'),'e1a716a51a0cf32c7787a0e460852478c61f3b8c2951a5578853e08306fba2e0');
  assert.match(html.toString('utf8'), /<title>Rails in Your Wake<\/title>/);
@@ -16,7 +24,7 @@ test('Rails standalone demo exactly matches the privately validated 1.0.6 artifa
  assert.match(html.toString('utf8'), /Permission is hereby granted, free of charge/);
 });
 test('Rails publishes only the approved demo, provenance and dependency notice',()=>{
- assert.deepEqual(fs.readdirSync(dir).sort(),['THREE-LICENSE.txt','credits.html','index.html','prompt-history.html']);
+ assert.deepEqual(fs.readdirSync(dir).sort(),['THREE-LICENSE.txt','credits.html','game-2b8e0d744542.js','index.html','prompt-history.html']);
  for (const f of ['credits.html','prompt-history.html']) {
   const html=read(f);
   assert.match(html, /<html lang="en">/);
