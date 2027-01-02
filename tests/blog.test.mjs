@@ -35,3 +35,14 @@ for(const [slug,id] of [['perfeggtion','6757096463'],['bokstavsbrus','6757083326
     });
   }
 }
+for(const [hub,path,other] of [['/blogg/','/blogg/openai-i-sverige/','/blog/openai-in-sweden/'],['/blog/','/blog/openai-in-sweden/','/blogg/openai-i-sverige/']]){
+  test('Dots launch essay '+hub,()=>{
+    const page=read(path+'index.html');
+    assert.ok(read(hub+'index.html').includes('href="'+path+'"'));
+    assert.ok(page.includes('href="'+other+'"'));
+    assert.equal(page.split('Translated from Swedish').length,hub==='/blog/'?2:1);
+    assert.equal(page.split('<a href="https://openai.com/index/').length,3);
+    assert.ok(page.includes('datetime="2027-01-02"') && page.includes('Grok') && page.includes('/js/analytics.js'));
+    assert.doesNotMatch(page,/Utkast|Draft|\]\(https/);
+  });
+}

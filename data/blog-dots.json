@@ -1,0 +1,34 @@
+{
+  "sv": {
+    "title": "Kul! Men funkar det i Sverige?",
+    "excerpt": "Jag väntade på Dots i Sverige. Under tiden hann jag börja använda Grok.",
+    "paras": [
+      "Jag har kommit på mig själv med att ibland läsa OpenAI:s nyheter bakifrån. Jag scrollar ner till delen där det står vilka som får tillgång till det de precis har presenterat.",
+      "Sedan går jag tillbaka och läser vad det faktiskt är jag har blivit nyfiken på.",
+      "Jag använder ChatGPT och Codex i stort sett dagligen när jag bygger appar och testar idéer. Så när OpenAI [presenterade Dots den 29 september](https://openai.com/index/introducing-dots/) började jag ganska omgående fundera på vad jag skulle kunna använda det till.",
+      "En av de saker jag gärna ville slippa var att sitta och sortera mejl. Inte världens mest spännande användningsområde för AI kanske, men har du sett min inkorg så förstår du.",
+      "Jag betalar för ChatGPT Pro. Trots det fick jag som användare i Sverige vänta. Det dröjde till [den 2 december](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) innan OpenAI meddelade att Dots blev tillgängligt även här i EES. Det är 64 dagar mellan beskeden.",
+      "Under tiden började jag använda Grok.",
+      "Det tycker jag är lite intressant. Jag hade egentligen ingen större lust att byta tjänst. Jag ville ju bara komma igång.",
+      "Jag har full förståelse för att det inte alltid går att lansera allt i hela världen på samma dag. Men om vi i EU får vänta skulle jag uppskatta om OpenAI redan från början berättade ungefär hur länge. Vet man inte det än, säg gärna när vi kan förvänta oss nästa besked.",
+      "Då vet jag åtminstone om det är värt att vänta eller om jag ska lösa problemet på annat håll.",
+      "Inkorgen fyller ju på sig under tiden."
+    ]
+  },
+  "en": {
+    "title": "Sounds great! But does it work in Sweden?",
+    "excerpt": "While I waited for OpenAI’s Dots to reach Sweden, I started using Grok.",
+    "paras": [
+      "I’ve caught myself reading OpenAI’s announcements backwards. I scroll down to the bit about who gets access to whatever they’ve just announced.",
+      "Then I go back up and read about the thing that caught my eye in the first place.",
+      "I use ChatGPT and Codex pretty much every day to build apps and try out ideas. So when OpenAI [introduced Dots on September 29](https://openai.com/index/introducing-dots/), I started thinking about what I could use it for almost immediately.",
+      "For one thing, I’d happily give up sorting through my email. Maybe not the most exciting use of AI, but if you’ve seen my inbox, you’ll understand.",
+      "I pay for ChatGPT Pro. Living in Sweden, I still had to wait. It wasn’t until [December 2](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) that OpenAI announced Dots was available here in the European Economic Area too. That’s 64 days between announcements.",
+      "In the meantime, I started using Grok.",
+      "That’s the bit I find interesting. I wasn’t particularly keen to switch services. I just wanted to get started.",
+      "I get that you can’t always launch everything everywhere on the same day. But if those of us in the EU have to wait, I’d appreciate a rough idea of how long, right there in the announcement. If it’s too early to say, even a date for the next update would help.",
+      "At least then I can decide whether to wait or find another way to solve the problem.",
+      "My inbox keeps filling up either way."
+    ]
+  }
+}

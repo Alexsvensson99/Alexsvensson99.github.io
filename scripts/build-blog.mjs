@@ -3,6 +3,7 @@ import {navigation, navigationStyle} from './navigation.mjs';
 
 const origin = 'https://www.svensson.design';
 const body = JSON.parse(fs.readFileSync(new URL('../data/blog-ai.json', import.meta.url),'utf8'));
+const dots = JSON.parse(fs.readFileSync(new URL('../data/blog-dots.json', import.meta.url),'utf8'));
 const aiCover = '/img/borja-med-problemet.jpg';
 const aiPaths = {sv:'/blogg/borja-med-problemet-inte-med-ai/', en:'/blog/start-with-the-problem-not-with-ai/'};
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
@@ -26,10 +27,19 @@ for (const lang of ['sv', 'en']) {
   });
   const ai = {headline:aiHeadline,excerpt:aiExcerpt,cover:aiCover,image:aiImage,paragraphs:aiText,posts:aiPaths,thumbnail:aiImage};
   entries.push(ai);
-  const panels = entries.map(({headline,excerpt,posts,thumbnail}) => `
+  const dotsCover = '/img/dots-inbox.svg';
+  const illustration = `<img src="${dotsCover}" width="1200" height="675" alt="${sv?'Kalenderblad med siffran 64 och en hög kuvert.':'A calendar showing 64 and a stack of envelopes.'}">`;
+  const post = dots[lang];
+  entries.unshift({
+    headline:post.title, excerpt:post.excerpt, cover:dotsCover, image:illustration, thumbnail:illustration,
+    published:`<time datetime="2027-01-02">${sv?'2 januari 2027':'2 January 2027'}</time>`,
+    posts:{sv:'/blogg/openai-i-sverige/',en:'/blog/openai-in-sweden/'},
+    paragraphs:post.paras.map(t=>'<p>'+escape(t).replace(/\[([^\]]+)\]\((https:\/\/openai\.com\/index\/[a-z-]+\/)\)/g,'<a href="$2">$1</a>')+'</p>').join('\n')
+  });
+  const panels = entries.map(({headline,excerpt,posts,thumbnail,published}) => `
   <section class="journal-panel">
     <div>
-      <p>${date}</p>
+      <p>${published ?? date}</p>
       <h2>${headline}</h2>
       <p>${excerpt}</p>
       <a href="${posts[lang]}" aria-label="${sv?'Läs':'Read'}: ${headline}">${sv?'Läs inlägget':'Read the post'}</a>
@@ -81,7 +91,7 @@ ${navigation(route,lang)}
   ${article ? `<article class="journal-post">
     <h1>${headline}</h1>
 ${sv?'':'<p class="translation">Translated from Swedish with the help of AI.</p>'}
-    <p class="byline">Alexander Svensson · ${date}</p>
+    <p class="byline">Alexander Svensson · ${entry.published ?? date}</p>
 ${image ? "    " + image : ""}
     <div class="journal-copy">${paragraphs}</div>
     <a href="${hub}">${sv?'Tillbaka till bloggen':'Back to the blog'}</a>
