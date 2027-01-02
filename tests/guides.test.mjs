@@ -136,3 +136,20 @@ test('legacy handover links serve the full canonical product and retain fragment
   assert.ok(read('/guides/').includes('id="relayfolio-guides"'));
   assert.ok(read('/guides/website-handover-checklist/').includes('id="relayfolio-demo"'));
 });
+
+test('the checklist has targeted title and description consistently across search and share metadata',()=>{
+ const html=read('/guides/website-handover-checklist/');
+ const title='Website Handover Checklist: Free Document Template &amp; Example';
+ const description='Download a free, editable website handover document template in Markdown. See a filled-in example covering client access, ownership, support and open tasks.';
+ for(const expected of [
+  '<title>'+title+'</title>',
+  '<meta name="description" content="'+description+'">',
+  '<meta property="og:title" content="'+title+'">',
+  '<meta property="og:description" content="'+description+'">',
+  '<meta name="twitter:title" content="'+title+'">',
+  '<meta name="twitter:description" content="'+description+'">'
+ ]) assert.ok(html.includes(expected),expected);
+ const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ assert.equal(schema['@graph'].find(x=>x['@type']==='Article').description,description);
+ assert.ok(read('/guides/website-handover-example/').includes(' | Svensson.design</title>'));
+});

@@ -107,10 +107,10 @@ for (const g of guides) {
   const image = g.product === 'shotlattice' ? '/tools/assets/shotlattice-cover.png' : '/tools/assets/handoffquay-preview.webp';
   const wordCount = g.sections.map(s=>s.title+' '+s.html.replace(/<[^>]+>/g,' ')).join(' ').split(/\s+/).length;
   const schema = {'@context':'https://schema.org','@graph':[
-    {'@type':'Article','@id':origin+url+'#article',headline:g.title,description:g.description,url:origin+url,mainEntityOfPage:origin+url,inLanguage:'en',datePublished:published,dateModified:g.modified || published,image:[origin+image],author:{'@type':'Person','@id':origin+'/#alexander',name:'Alexander Svensson',url:origin+'/#about-tools'},publisher:{'@type':'Person','@id':origin+'/#alexander',name:'Alexander Svensson',url:origin+'/'},wordCount},
+    {'@type':'Article','@id':origin+url+'#article',headline:g.title,description:g.seoDescription ?? g.description,url:origin+url,mainEntityOfPage:origin+url,inLanguage:'en',datePublished:published,dateModified:g.modified || published,image:[origin+image],author:{'@type':'Person','@id':origin+'/#alexander',name:'Alexander Svensson',url:origin+'/#about-tools'},publisher:{'@type':'Person','@id':origin+'/#alexander',name:'Alexander Svensson',url:origin+'/'},wordCount},
     {'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Guides',item:origin+'/guides/'},{'@type':'ListItem',position:2,name:g.title,item:origin+url}]}
   ]};
-  write(url,head(g.title+' | Svensson.design',g.description,url,image,schema,true)+`
+  write(url,head(g.seoTitle ?? g.title+' | Svensson.design',g.seoDescription ?? g.description,url,image,schema,true)+`
 <main id="main"><div class="shell breadcrumbs"><a href="/guides/">Guides</a><span aria-hidden="true">/</span><span>${esc(p.name)}</span></div>
 <article class="shell guide-article"><header class="guide-heading"><p class="eyebrow">${esc(p.name)} workflow</p><h1>${esc(g.title)}</h1><p class="tools-lead">${esc(g.summary)}</p><p class="guide-byline">By <a href="/#about-tools">Alexander Svensson</a> · <time datetime="${published}">7 September 2026</time>${g.modified ? ` · Updated <time datetime="${esc(g.modified)}">${esc(g.modified)}</time>` : ''} · ${Math.ceil(wordCount/180)} min read</p></header>${g.slug==='website-handover-checklist' ? handoverResources(p) : ''}
 <div class="guide-layout"><aside class="guide-toc"><nav aria-label="On this page"><h2>On this page</h2><ol>${g.sections.map(s=>`<li><a href="#${s.id}">${esc(s.title)}</a></li>`).join('')}<li><a href="#downloads">Free resources</a></li></ol></nav></aside>
