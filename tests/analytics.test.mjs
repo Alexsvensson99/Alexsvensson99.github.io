@@ -28,6 +28,7 @@ function harness({ stored = null, href = "https://www.svensson.design/tools/shot
   const scripts = [];
   const frameWindow = {};
   const frame = { contentWindow: frameWindow };
+  const handoverVideo=eventTarget();
   const accept = makeButton();
   const reject = makeButton();
   const settings = makeButton();
@@ -49,6 +50,7 @@ function harness({ stored = null, href = "https://www.svensson.design/tools/shot
     querySelector(selector) {
       if (selector === "[data-consent-banner]") return banner;
       if (selector === 'iframe[data-product-demo="shotlattice"]') return frame;
+      if (selector === "#handoffquay-demo video") return handoverVideo;
       return null;
     },
     querySelectorAll(selector) {
@@ -78,7 +80,7 @@ function harness({ stored = null, href = "https://www.svensson.design/tools/shot
   const context = vm.createContext({ window, document, URL, console, encodeURIComponent, Date });
   vm.runInContext(source, context);
   document.dispatch("DOMContentLoaded");
-  return { window, document, banner, accept, reject, settings, events, scripts, frameWindow, stored: () => storageValue };
+  return { window, document, banner, accept, reject, settings, events, scripts, frameWindow, handoverVideo, stored: () => storageValue };
 }
 
 test("nothing is queued or emitted before an explicit acceptance", () => {
@@ -318,6 +320,9 @@ test("HandoffQuay links emit one consented event per step without leaking URL or
   h.accept.dispatch("click");
   followLinks();
   activate("/guides/assets/website-handover-checklist.md");
+  activate("/guides/assets/website-handover-checklist.docx");
+  h.handoverVideo.dispatch("play");
+  h.handoverVideo.dispatch("play");
   activate("/guides/assets/handoffquay-handover.mp4");
   activate("/tools/handoffquay/", "arbitrary private text");
   h.reject.dispatch("click");
@@ -325,6 +330,9 @@ test("HandoffQuay links emit one consented event per step without leaking URL or
   assert.deepEqual(JSON.parse(JSON.stringify(h.events.slice(1))), [
     { name: "product_click", parameters: { product: "relayfolio", placement: "guide_demo" } },
     { name: "outbound_click", parameters: { destination: "gumroad", product: "relayfolio", placement: "hero" } },
+    { name: "sample_download", parameters: { product: "relayfolio", format:"markdown", placement:"other" } },
+    { name: "sample_download", parameters: { product: "relayfolio", format:"word", placement:"other" } },
+    { name: "demo_start", parameters: { product: "relayfolio", placement:"guide_demo" } },
     { name: "product_click", parameters: { product: "relayfolio", placement: "other" } }
   ]);
   assert.doesNotMatch(JSON.stringify(h.events), /private|notes/);

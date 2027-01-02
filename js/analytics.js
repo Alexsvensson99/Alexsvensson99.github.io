@@ -65,6 +65,7 @@
     var consent = null;
     var pageViewSent = false;
     var demoStarted = false;
+    var handoverDemoStarted = false;
 
     function each(nodes, callback) {
         Array.prototype.forEach.call(nodes || [], callback);
@@ -523,6 +524,10 @@
             if (url.pathname === "/tools/assets/stillwater-atlas-free-sample-4k.mp4") {
                 return { name: "sample_download", parameters: { product: "stillwater-atlas", placement: placement } };
             }
+            if (window.location.pathname === "/guides/website-handover-checklist/" &&
+                /^\/guides\/assets\/website-handover-checklist\.(md|docx)$/.test(url.pathname)) {
+                return {name:"sample_download", parameters:{product:"relayfolio", format:url.pathname.endsWith(".md")?"markdown":"word", placement:placement}};
+            }
             product = productFromPath(url.pathname);
             return product ? { name: "product_click", parameters: { product: product, placement: placement } } : null;
         }
@@ -607,6 +612,10 @@
         setupControls();
         setupClicks();
         setupDemoMessages();
+        var handoverVideo = window.location.pathname === "/guides/website-handover-checklist/" && document.querySelector("#handoffquay-demo video");
+        if (handoverVideo) handoverVideo.addEventListener("play", function(){
+            if (!handoverDemoStarted && emit("demo_start", {product:"relayfolio", placement:"guide_demo"})) handoverDemoStarted = true;
+        });
         setupStorageSync();
     }
 

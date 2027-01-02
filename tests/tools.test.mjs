@@ -341,6 +341,7 @@ test('localized offer, cover, test environment and checkout buttons match each v
   assert.equal(app.name,name,url);
   assert.equal(app.url,origin+url,url);
   assert.equal(app.offers['@type'],'Offer',url);
+  assert.equal(app.offers.availability,'https://schema.org/InStock',url);
   assert.equal(Number(app.offers.price),price,url);
   assert.equal(app.offers.priceCurrency,'USD',url);
   assert.equal(app.offers.url,destination(p.slug),url);

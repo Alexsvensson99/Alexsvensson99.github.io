@@ -239,8 +239,8 @@
     "coverWidth": 1600,
     "coverHeight": 900,
     "sv": {
-      "title": "Kaplista med sparade restbitar – Offcut Layout Planner",
-      "description": "Jämför kaplistan med sparade restbitar och nya längder. Ta hänsyn till sågspår och skadade partier och skriv ut en plan med kapmått.",
+      "title": "Kaplista för reglar och lister med sågspår – Offcut Layout Planner",
+      "description": "Planera en kaplista för reglar och lister. Räkna med sågspår, restbitar och spill i ett konkret exempel innan du skriver ut kapmåtten.",
       "short": "Se vilka restbitar som räcker till kaplistan innan du tar en ny längd.",
       "headline": "Hitta restbitarna som räcker.",
       "intro": "Kan de sparade bitarna bli nästa omgång lister? Jämför dem med kaplistan och se hur många nya längder som behövs när sågspår och skador räknas in.",

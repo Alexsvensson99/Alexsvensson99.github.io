@@ -38,8 +38,8 @@ const text = {
     "demoText": "Prova ett exempel med en bild, ett språk och ett iPhone-format direkt i webbläsaren. Dina filer behandlas i din webbläsare. Fullversionen köps separat.",
     "sample": "Ladda ned exempel på färdiga exporter",
     "watch": "Se den korta genomgången",
-    "overviewTitle": "Offlineverktyg och 4K-filmer | Svensson.design",
-    "overviewDescription": "Jämför offlineverktyg för tryck, planering och support eller välj tysta 4K-filmer för privat visning. Se filformat, krav och priser före köp på Gumroad.",
+    "overviewTitle": "Digitala verktyg, mallar och 4K-filmer | Svensson.design",
+    "overviewDescription": "Hitta lokala verktyg, mallar, 3D-modeller och tysta 4K-filmer. Sök och filtrera efter behov, jämför filformat och se pris före köp på Gumroad.",
     "headline": "Verktyg och 4K-filmer",
     "intro": "Arbeta lokalt i webbläsaren eller ladda ner tysta filmer för privat visning. Engångsköp via Gumroad.",
     "eyebrow": "digitala produkter · Svensson.design",
@@ -277,7 +277,7 @@ function productPage(p, lang) {
       ...(p.interfaceLanguage ? {inLanguage:p.interfaceLanguage} : {}),
       applicationCategory:'UtilitiesApplication'
     }),
-    offers:{'@type':'Offer',price:String(p.price),priceCurrency:p.currency,url:p.gumroadUrl}
+    offers:{'@type':'Offer',price:String(p.price),priceCurrency:p.currency,url:p.gumroadUrl,availability:'https://schema.org/InStock'}
   };
   const schema = {'@context':'https://schema.org','@graph':[product,{
     '@type':'BreadcrumbList',itemListElement:[
@@ -303,7 +303,7 @@ function productPage(p, lang) {
   </div>
   ${cover(p,lang)}
 </section>
-<section class="shell product-detail"><div class="detail-copy"><section><p class="eyebrow">${t.who}</p><p class="audience">${esc(c.audience)}</p></section><section><h2>${t.benefits}</h2><ul class="benefit-list">${c.benefits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section><section><h2>${t.steps}</h2><ol class="step-list">${c.steps.map((x,i)=>`<li><span aria-hidden="true">0${i+1}</span><p>${esc(x)}</p></li>`).join('')}</ol></section>
+<section class="shell product-detail"><div class="detail-copy">${p.slug==='offcut-layout-planner'?`<section><h2>${lang==='sv'?'Räkneexempel: kaplista och spill':'Worked example: cut list and waste'}</h2><p>${lang==='sv'?'En bräda på 2 400 mm, tre längder på 700 mm och ett sågspår på 3 mm per kap. Förutsätt raka användbara ändar.':'One 2,400 mm board, three 700 mm pieces and a 3 mm blade kerf per cut. Assume square, usable ends.'}</p><ul><li>3 × 700 mm = 2 100 mm</li><li>${lang==='sv'?'Sågspår':'Kerf'}: 3 × 3 mm = 9 mm</li><li>${lang==='sv'?'Restbit':'Offcut'}: 2 400 − 2 100 − 9 = 291 mm</li></ul><p>${lang==='sv'?'Spara 291 mm om biten är användbar. Sågspåren förbrukar 9 mm. Om resten inte kan användas är den totala outnyttjade längden 300 mm. Kontrollera alltid faktiska mått och kapförutsättningar i verkstaden.':'Save the 291 mm offcut if useful. Kerf consumes 9 mm; if the remainder cannot be reused, total unused length is 300 mm. Check actual measurements and cutting conditions in your workshop.'}</p></section>`:''}<section><p class="eyebrow">${t.who}</p><p class="audience">${esc(c.audience)}</p></section><section><h2>${t.benefits}</h2><ul class="benefit-list">${c.benefits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section><section><h2>${t.steps}</h2><ol class="step-list">${c.steps.map((x,i)=>`<li><span aria-hidden="true">0${i+1}</span><p>${esc(x)}</p></li>`).join('')}</ol></section>
 ${p.license === 'internal-use' ? `<section><h2>${t.license}</h2><p>${t.terms}</p><p>${t.files}</p></section>
 ` : ''}${p.slug==='shotlattice'?`<section class="demo-section"><h2>${t.demo}</h2><p>${t.demoText}</p>${exportsExample(lang)}<a class="button button-primary" href="/prova/shotlattice/">${t.demo} →</a><p><a href="/tools/assets/shotlattice-sample-exports.zip" download>${t.sample} (.zip)</a></p><h3>${t.watch}</h3><video controls preload="none" poster="/tools/assets/shotlattice-cover.png" width="1280" height="720"><source src="/tools/assets/shotlattice-walkthrough.mp4" type="video/mp4"><track kind="captions" src="/tools/assets/shotlattice-walkthrough-${lang}.vtt" srclang="${lang}" label="${lang==='sv'?'Svenska':'English'}" default></video><p class="subtle">${lang==='sv'?'Stegvis genomgång med verkliga bilder från den begränsade demon.':'Step-by-step walkthrough using actual captures of the limited demo.'}</p></section>`:''}
 ${guides.some(g=>g.product===p.slug)?`<section class="product-guides"><h2>${lang==='sv'?'Guider och fria mallar':'Guides and free resources'}</h2><p>${lang==='sv'?'Praktiska genomgångar på engelska med exempel att använda i ditt eget arbete.':'Work through an example and take a template for your own project.'}</p><ul>${guides.filter(g=>g.product===p.slug).map(g=>`<li><a href="/guides/${g.slug}/" lang="en">${esc(g.title)}</a></li>`).join('')}</ul></section>`:''}

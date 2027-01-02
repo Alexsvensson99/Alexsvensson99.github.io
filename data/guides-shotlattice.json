@@ -2,6 +2,8 @@
   {
     "slug": "app-store-screenshots-mac",
     "title": "How to prepare App Store screenshots on a Mac",
+    "seoTitle": "App Store Screenshots on Mac: Prepare and Export",
+    "seoDescription": "Prepare App Store screenshots on your Mac: choose device sizes, review localized copy and export a PNG set for App Store Connect with ShotLattice.",
     "description": "A local-first workflow for preparing, reviewing, and exporting App Store screenshot sets on a Mac with ShotLattice.",
     "summary": "Prepare a deliberate screenshot set before App Store Connect: start with approved source captures, choose the required Apple device targets, review copy per locale, and export only after each combination is complete.",
     "product": "shotlattice",

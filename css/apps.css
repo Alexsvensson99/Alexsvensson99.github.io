@@ -51,3 +51,5 @@ html[dir="rtl"] .app-meta li::before{margin-right:0;margin-inline-end:.4rem}
 @media (max-width: 800px) {
     .app-hero, .app-layout { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
 }
+
+.word-grid{display:grid;grid-template-columns:repeat(3,3rem);gap:.35rem;margin:1rem 0}.word-cell,.word-empty{height:3rem;display:grid;place-items:center;border-radius:.45rem}.word-cell{border:2px solid var(--teal);background:var(--surface-blue);font-weight:700;color:var(--ink)}.word-empty{border:0}.word-grid + p{font-weight:700}#word-letters{margin-block:1rem}#word-letters button[aria-disabled="true"]{opacity:.55}
